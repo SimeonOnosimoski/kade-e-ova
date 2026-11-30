@@ -165,7 +165,7 @@ export default function GameMap({
   }, [actual, guess, ready]);
 
   return (
-    <div className={`relative ${className ?? ""}`}>
+    <div className={`relative isolate h-full w-full ${className ?? ""}`}>
       <div ref={containerRef} className="h-full w-full rounded-2xl" />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/80 text-sm text-fg-muted">

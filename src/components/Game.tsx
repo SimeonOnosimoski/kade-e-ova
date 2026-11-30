@@ -173,7 +173,7 @@ export default function Game() {
                     Денешен предизвик
                   </p>
                   <h1 className="text-lg font-bold text-fg sm:text-xl">
-                    Каде е ова во Северна Македонија?
+                    Каде е ова во Македонија?
                   </h1>
                 </div>
                 <div className="text-right text-sm text-fg-muted">

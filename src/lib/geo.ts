@@ -48,7 +48,7 @@ export function resultMessage(score: number): string {
   if (score >= 2000) return "Не лошо! Во правец сте! 🙂";
   if (score >= 1000) return "Погодок, но на добро растојание! 🤔";
   if (score > 0) return "Далечен погодок — пробај повторно утре! 😅";
-  return "Целосно промашено! Северна Македонија е поголема отколку што изгледа! 😄";
+  return "Целосно промашено! Македонија е поголема отколку што изгледа! 😄";
 }
 
 /** Five emoji squares visualising the score in 1,000-point bands. */
