@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0e13;
+  --surface: #12161d;
+  --surface2: #1a212b;
+  --border: rgba(255, 255, 255, 0.09);
+  --fg: #eef1f6;
+  --fg-muted: #8b94a3;
+  --accent: #f2c14e;
+  --accent-deep: #d9a32e;
+  --danger: #e05252;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: rgba(242, 193, 78, 0.3);
+}
+
+/* Leaflet dark-theme friendly chrome */
+.leaflet-container {
+  background: #0d1117;
+  font-family: inherit;
+  border-radius: 1rem;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 14, 19, 0.8) !important;
+  color: #8b94a3 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #b9c2cf !important;
+}
+
+.leaflet-bar a {
+  background: var(--surface2) !important;
+  color: var(--fg) !important;
+  border-color: var(--border) !important;
+}
+
+.leaflet-bar a:hover {
+  background: #232c38 !important;
+}
+
+/* Custom marker pins */
+.kade-marker {
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.kade-marker-guess {
+  background: #f2c14e;
+}
+
+.kade-marker-actual {
+  background: #e05252;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.6),
+    0 0 0 6px rgba(224, 82, 82, 0.25);
+}
+
+/* Subtle entrance animation */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
 }

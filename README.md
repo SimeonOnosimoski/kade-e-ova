@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# КАДЕ Е ОВА? 🇲🇰
 
-## Getting Started
+Дневна географска игра за Северна Македонија. Секој ден, сите играчи добиваат
+иста фотографија на локација од Северна Македонија. Задача: обележи каде е на
+мапата, на 5.000 поени.
 
-First, run the development server:
+## Поместување и градење
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # развоен сервер на http://localhost:3000
+npm run build      # производствена градба (Turbopack)
+npm run start      # производствен сервер
+npm run lint       # ESLint
+npm run test:logic # проверки на логиката (timezone, поени, содржина)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Како работи дневниот систем
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Ден #1 е `LAUNCH_DATE` во `src/data/challenges.ts`, според timezone
+  `Europe/Skopje`.
+- Дневниот број се пресметува од денешниот датум во Скопје (`src/lib/daily.ts`).
+- Предизвик: `CHALLENGES[(ден − 1) % CHALLENGES.length]` (`src/lib/rotation.ts`)
+  — детерминистички, ист за сите играчи, не се менува при refresh.
+- Официјалниот обид (еден на ден) се чува во `localStorage`
+  (`src/lib/storage.ts`). После потврда се прикажува само резултат.
+- Архивата нуди практика за минати денови — не влијае на официјалната
+  статистика.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Додавање нови предизвици
 
-## Learn More
+Види `content/ADDING-CHALLENGES.md`. Содржината е целосно одвоена од логиката:
+само додади entry во `src/data/challenges.ts` и пушти `npm run test:logic`.
 
-To learn more about Next.js, take a look at the following resources:
+## Архитектура
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  data/challenges.ts    ← содржина: 14 верификувани локации (координати, слики,
+                           наводоци, авторства, извори)
+  lib/
+    types.ts            ← типови
+    geo.ts              ← Haversine, поени, пораки, споделувачки квадрати
+    daily.ts            ← Europe/Skopje датум, дневен број, countdown
+    rotation.ts         ← дневен предизвик = f(ден)
+    storage.ts          ← localStorage: одговори, практика, статистика, серии
+    share.ts            ← текст за споделување (Web Share API / клипборд)
+    shareCard.ts        ← PNG картичка за споделување (canvas)
+  components/           ← Game, GameMap (Leaflet), PhotoPanel, HintsPanel,
+                           ResultPanel, Countdown, StatsModal, ArchiveModal
+  app/                  ← Next.js App Router (layout, page, стилови)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Технологии: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
+Leaflet + OpenStreetMap. Без API клучеви. Сликите се hot-link од Wikimedia
+Commons (1920px thumbnails) со наведено авторство и лиценца.
 
-## Deploy on Vercel
+## Ограничувања на MVP
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Еден обид на ден се спроведува само во рамки на еден прелистувач
+  (localStorage). За cross-device спроведување, рангирања и сметки е
+  предвидено надградба на Supabase — persistence слојот (`src/lib/storage.ts`)
+  е единственото место што треба да се замени.
