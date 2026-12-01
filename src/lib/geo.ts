@@ -4,12 +4,6 @@ export const MAX_ROUND_SCORE = 5000;
 export const MAX_DAILY_SCORE = 15000;
 export const ROUNDS_PER_DAY = 3;
 
-/**
- * Cumulative hint penalty per revealed hint:
- * hint 1 → 150, hint 2 → +250, hint 3 → +400 (max 800 per round).
- */
-export const HINT_PENALTIES = [150, 250, 400] as const;
-
 /** Distance scale (km) for the exponential decay curve. */
 const SCORE_SCALE_KM = 20;
 
@@ -30,24 +24,6 @@ export function haversineKm(a: Guess, b: Guess): number {
 /** score = max(0, round(5000 * exp(-distance_km / 20))) */
 export function scoreForDistance(distanceKm: number): number {
   return Math.max(0, Math.round(MAX_ROUND_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM)));
-}
-
-/** Total cumulative penalty for n sequentially revealed hints. */
-export function hintPenaltyFor(hintsUsed: number): number {
-  let total = 0;
-  for (let i = 0; i < Math.min(hintsUsed, HINT_PENALTIES.length); i++) {
-    total += HINT_PENALTIES[i];
-  }
-  return total;
-}
-
-export function scoreWithHints(
-  distanceKm: number,
-  hintsUsed: number
-): { baseScore: number; hintPenalty: number; finalScore: number } {
-  const baseScore = scoreForDistance(distanceKm);
-  const hintPenalty = Math.min(hintPenaltyFor(hintsUsed), baseScore);
-  return { baseScore, hintPenalty, finalScore: baseScore - hintPenalty };
 }
 
 export function roundResultMessage(score: number): string {
@@ -86,15 +62,13 @@ export function isNearPerfect(distanceKm: number): boolean {
 
 export function evaluateGuess(
   challenge: Pick<Challenge, "lat" | "lng">,
-  guess: Guess,
-  hintsUsed: number
-): { distanceKm: number; score: number; hintPenalty: number } {
+  guess: Guess
+): { distanceKm: number; score: number } {
   const distanceKm = haversineKm(guess, {
     lat: challenge.lat,
     lng: challenge.lng,
   });
-  const { hintPenalty, finalScore } = scoreWithHints(distanceKm, hintsUsed);
-  return { distanceKm, score: finalScore, hintPenalty };
+  return { distanceKm, score: scoreForDistance(distanceKm) };
 }
 
 /** Total score across all submitted rounds of a day. */
@@ -105,11 +79,6 @@ export function totalDailyScore(result: { rounds: Array<{ score: number }> }): n
 /** Total distance across all submitted rounds of a day. */
 export function totalDailyDistance(result: { rounds: Array<{ distanceKm: number }> }): number {
   return result.rounds.reduce((sum, r) => sum + r.distanceKm, 0);
-}
-
-/** Total hints used across all submitted rounds of a day. */
-export function totalDailyHints(result: { rounds: Array<{ hintsUsed: number }> }): number {
-  return result.rounds.reduce((sum, r) => sum + r.hintsUsed, 0);
 }
 
 /** Streak achievement tiers (name shown, days required). */

@@ -78,7 +78,6 @@ create table if not exists public.challenge_locations (
   name_en text,
   lat double precision not null,
   lng double precision not null,
-  hints text[] not null check (array_length (hints, 1) = 3),
   description text not null,
   image_url text not null,
   image_alt text,
@@ -104,8 +103,6 @@ create table if not exists public.player_round_results (
   guess_lat double precision not null,
   guess_lng double precision not null,
   distance_km double precision not null check (distance_km >= 0),
-  hints_used integer not null check (hints_used between 0 and 3),
-  hint_penalty integer not null check (hint_penalty between 0 and 800),
   score integer not null check (score between 0 and 5000),
   submitted_at timestamptz not null default now(),
   -- Enforces exactly one official submission per player per round per day.
@@ -128,7 +125,6 @@ create table if not exists public.daily_player_results (
   day_number integer not null references public.daily_challenges (day_number),
   total_score integer not null default 0 check (total_score between 0 and 15000),
   total_distance_km double precision not null default 0,
-  hints_used integer not null default 0,
   rounds_completed integer not null default 0 check (rounds_completed between 0 and 3),
   completed_at timestamptz,
   primary key (player_id, day_number)
@@ -164,12 +160,11 @@ select
   p.display_name,
   r.total_score,
   r.total_distance_km,
-  r.hints_used,
   r.rounds_completed
 from public.daily_player_results r
 join public.profiles p on p.id = r.player_id
 where r.rounds_completed = 3
-order by r.total_score desc, r.total_distance_km asc, r.hints_used asc;
+order by r.total_score desc, r.total_distance_km asc;
 
 create or replace view public.weekly_leaderboard as
 select

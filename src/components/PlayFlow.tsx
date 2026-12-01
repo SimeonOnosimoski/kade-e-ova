@@ -10,7 +10,6 @@ import {
 } from "@/lib/storage";
 import { submitRoundLocal, submitRoundOfficial, backendMode } from "@/lib/backend";
 import PhotoPanel from "./PhotoPanel";
-import HintsPanel from "./HintsPanel";
 import RoundResultPanel from "./RoundResultPanel";
 import DailyResultsView from "./DailyResultsView";
 
@@ -47,7 +46,6 @@ export default function PlayFlow({
 }: PlayFlowProps) {
   const [result, setResult] = useState<DailyResult | null>(officialResult);
   const [guess, setGuess] = useState<Guess | null>(null);
-  const [hintsUsed, setHintsUsed] = useState(0);
   const [lastRecord, setLastRecord] = useState<RoundResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -78,19 +76,17 @@ export default function PlayFlow({
           daily.dayNumber,
           currentRoundIndex,
           challenge.id,
-          guess,
-          hintsUsed
+          guess
         );
         ({ score, distanceKm } = res);
       } else {
-        const res = submitRoundLocal(challenge, guess, hintsUsed);
+        const res = submitRoundLocal(challenge, guess);
         ({ score, distanceKm } = res);
       }
       const record: RoundResult = {
         roundIndex: currentRoundIndex,
         challengeId: challenge.id,
         guess,
-        hintsUsed,
         distanceKm,
         score,
         submittedAt: new Date().toISOString(),
@@ -118,7 +114,6 @@ export default function PlayFlow({
 
   const nextRound = () => {
     setGuess(null);
-    setHintsUsed(0);
     setLastRecord(null);
   };
 
@@ -146,9 +141,17 @@ export default function PlayFlow({
               Локација {currentRoundIndex + 1} / {daily.rounds.length}
             </span>
           </div>
-          <PhotoPanel challenge={currentChallenge} revealed />
+          <PhotoPanel
+            photoUrl={currentChallenge.image.url}
+            alt={currentChallenge.image.alt}
+            revealed
+            author={currentChallenge.image.author}
+            license={currentChallenge.image.license}
+            sourceUrl={currentChallenge.image.sourceUrl}
+          />
           <div className="h-[320px] sm:h-[420px]">
             <GameMap
+              key={`reveal-${currentRoundIndex}`}
               guess={activeRecord.guess}
               actual={{ lat: currentChallenge.lat, lng: currentChallenge.lng }}
               interactive={false}
@@ -199,22 +202,27 @@ export default function PlayFlow({
             ))}
           </div>
         </div>
-        <PhotoPanel challenge={currentChallenge} revealed={false} />
-        <div>
-          <h3 className="mb-2 text-sm font-semibold text-fg-muted">
-            Индиции (по избор — секоја чини поени)
-          </h3>
-          <HintsPanel
-            hints={currentChallenge.hints}
-            revealed={hintsUsed}
-            onReveal={(i) => setHintsUsed(Math.max(hintsUsed, i + 1))}
-          />
-        </div>
+        {/* Pre-submission: only the photograph — no name, no coordinates,
+            no description, no source link. The photo is the only clue. */}
+        <PhotoPanel
+          photoUrl={currentChallenge.image.url}
+          alt="Загадочна локација во Македонија"
+          revealed={false}
+          license={currentChallenge.image.license}
+        />
       </div>
 
       <div className="flex flex-col gap-3 lg:pt-9">
         <div className="h-[340px] sm:h-[420px]">
-          <GameMap guess={guess} actual={null} interactive onGuessChange={setGuess} />
+          {/* Keyed per round: a fresh map instance guarantees the previous
+              round's correct marker can never survive into this round. */}
+          <GameMap
+            key={`play-${currentRoundIndex}`}
+            guess={guess}
+            actual={null}
+            interactive
+            onGuessChange={setGuess}
+          />
         </div>
         <button
           onClick={submit}

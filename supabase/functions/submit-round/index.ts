@@ -1,8 +1,8 @@
 // Supabase Edge Function: submit-round
 //
 // The single official write path for round results. Receives only the
-// player's guess and hint count; the coordinates, distance, penalty and
-// score are all computed here from server-side content. The unique
+// player's guess; the coordinates, distance and score are all computed
+// here from server-side content. The unique
 // constraint on (player_id, day_number, round_index) makes a second official
 // attempt for the same round impossible.
 //
@@ -16,7 +16,6 @@ const CORS = {
 };
 
 const MAX_ROUND_SCORE = 5000;
-const HINT_PENALTIES = [150, 250, 400];
 const SCORE_SCALE_KM = 20;
 // The day the challenge sequence started (Europe/Skopje).
 const LAUNCH_DATE = "2026-12-01";
@@ -47,12 +46,6 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-function hintPenaltyFor(hintsUsed: number): number {
-  let total = 0;
-  for (let i = 0; i < Math.min(hintsUsed, HINT_PENALTIES.length); i++) total += HINT_PENALTIES[i];
-  return total;
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: CORS });
@@ -81,14 +74,12 @@ Deno.serve(async (req) => {
     const roundIndex = Number(body.round_index);
     const lat = Number(body.lat);
     const lng = Number(body.lng);
-    const hintsUsed = Number(body.hints_used);
 
     if (
       !Number.isInteger(dayNumber) ||
       !Number.isInteger(roundIndex) || roundIndex < 0 || roundIndex > 2 ||
       !Number.isFinite(lat) || lat < -90 || lat > 90 ||
-      !Number.isFinite(lng) || lng < -180 || lng > 180 ||
-      !Number.isInteger(hintsUsed) || hintsUsed < 0 || hintsUsed > 3
+      !Number.isFinite(lng) || lng < -180 || lng > 180
     ) {
       return new Response(JSON.stringify({ error: "invalid_arguments" }), {
         status: 400,
@@ -121,10 +112,9 @@ Deno.serve(async (req) => {
 
     // Official score: computed here, never trusted from the client.
     const distanceKm = haversineKm(lat, lng, location.lat, location.lng);
-    const hintPenalty = Math.min(hintPenaltyFor(hintsUsed), MAX_ROUND_SCORE);
     const score = Math.max(
       0,
-      Math.min(MAX_ROUND_SCORE, Math.round(MAX_ROUND_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM)) - hintPenalty)
+      Math.min(MAX_ROUND_SCORE, Math.round(MAX_ROUND_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM)))
     );
 
     // One official attempt per player per round per day (unique constraint).
@@ -137,8 +127,6 @@ Deno.serve(async (req) => {
         guess_lat: lat,
         guess_lng: lng,
         distance_km: distanceKm,
-        hints_used: hintsUsed,
-        hint_penalty: hintPenalty,
         score,
       });
     if (insertError) {
@@ -154,7 +142,7 @@ Deno.serve(async (req) => {
     // Re-aggregate the day's totals from server-validated round rows.
     const { data: rounds } = await supabaseAdmin
       .from("player_round_results")
-      .select("distance_km, hints_used, score")
+      .select("distance_km, score")
       .eq("player_id", playerId)
       .eq("day_number", dayNumber);
 
@@ -162,7 +150,6 @@ Deno.serve(async (req) => {
     const totals = {
       total_score: all.reduce((s, r) => s + r.score, 0),
       total_distance_km: all.reduce((s, r) => s + r.distance_km, 0),
-      hints_used: all.reduce((s, r) => s + r.hints_used, 0),
       rounds_completed: all.length,
       completed_at: all.length >= 3 ? new Date().toISOString() : null,
     };
@@ -207,7 +194,6 @@ Deno.serve(async (req) => {
       JSON.stringify({
         score,
         distance_km: distanceKm,
-        hint_penalty: hintPenalty,
       }),
       { headers: { ...CORS, "Content-Type": "application/json" } }
     );

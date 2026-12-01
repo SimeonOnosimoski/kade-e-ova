@@ -1,15 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import type { Challenge } from "@/lib/types";
 
 interface PhotoPanelProps {
-  challenge: Challenge;
+  /** Direct image URL (Wikimedia Commons thumbnail). */
+  photoUrl: string;
+  /** Alt text — must be NEUTRAL before submission (no place names). */
+  alt: string;
+  /** True only AFTER the round has been submitted. */
   revealed: boolean;
+  /** License line (never reveals the location; safe pre-submit). */
+  license?: string;
+  /** Author + source page — only passed after submission. */
+  author?: string;
+  sourceUrl?: string;
 }
 
-/** Large location photo with attribution and graceful error state. */
-export default function PhotoPanel({ challenge, revealed }: PhotoPanelProps) {
+/**
+ * Large location photo with attribution. Before submission the component
+ * receives ONLY the image URL, a neutral alt text and the license — the
+ * location name, coordinates, description and source page are not passed
+ * in at all, so nothing can leak through the DOM.
+ */
+export default function PhotoPanel({
+  photoUrl,
+  alt,
+  revealed,
+  license,
+  author,
+  sourceUrl,
+}: PhotoPanelProps) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -25,8 +45,8 @@ export default function PhotoPanel({ challenge, revealed }: PhotoPanelProps) {
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={challenge.image.url}
-              alt={challenge.image.alt}
+              src={photoUrl}
+              alt={alt}
               onLoad={() => setLoaded(true)}
               onError={() => setFailed(true)}
               className={`h-full w-full object-cover transition-opacity duration-700 ${
@@ -40,25 +60,29 @@ export default function PhotoPanel({ challenge, revealed }: PhotoPanelProps) {
             <p className="text-sm text-fg-muted">
               Сликата не може да се вчита.
             </p>
-            <a
-              href={challenge.image.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-accent underline underline-offset-2"
-            >
-              Отвори на Wikimedia Commons
-            </a>
+            {/* The Commons file page is linked only after submission — the
+                file name itself would reveal the location. */}
+            {revealed && sourceUrl && (
+              <a
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-accent underline underline-offset-2"
+              >
+                Отвори на Wikimedia Commons
+              </a>
+            )}
           </div>
         )}
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pb-2 pt-8">
         <p className="text-right text-[10px] text-white/70">
-          {revealed ? (
+          {revealed && author ? (
             <>
-              📷 {challenge.image.author} · {challenge.image.license}
+              📷 {author} · {license}
             </>
           ) : (
-            <>📷 {challenge.image.license} · Wikimedia Commons</>
+            <>📷 {license ?? "Wikimedia Commons"} · Wikimedia Commons</>
           )}
         </p>
       </div>

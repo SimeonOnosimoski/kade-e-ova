@@ -8,7 +8,6 @@ import {
   formatDistance,
   formatScore,
   totalDailyDistance,
-  totalDailyHints,
   totalDailyScore,
 } from "@/lib/geo";
 import { shareResult } from "@/lib/share";
@@ -107,21 +106,13 @@ export default function DailyResultsView({
         ))}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid grid-cols-2 gap-2 text-center">
         <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
           <div className="text-[11px] uppercase tracking-wider text-fg-muted">
             Вкупно растојание
           </div>
           <div className="mt-0.5 text-lg font-bold text-fg">
             {formatDistance(totalDailyDistance(result))}
-          </div>
-        </div>
-        <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
-          <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-            Индиции
-          </div>
-          <div className="mt-0.5 text-lg font-bold text-fg">
-            {totalDailyHints(result)}/9
           </div>
         </div>
         <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">

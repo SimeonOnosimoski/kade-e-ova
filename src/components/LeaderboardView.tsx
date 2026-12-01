@@ -137,7 +137,6 @@ function DailyBoard({
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-3 text-sm">
-                <span className="text-fg-muted">{row.hintsUsed} 💡</span>
                 <span className="font-bold text-accent">
                   {formatScore(row.totalScore)}
                 </span>

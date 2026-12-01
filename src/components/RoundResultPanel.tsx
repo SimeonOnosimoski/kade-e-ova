@@ -52,7 +52,7 @@ export default function RoundResultPanel({
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid grid-cols-2 gap-2 text-center">
         <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
           <div className="text-[11px] uppercase tracking-wider text-fg-muted">
             Растојание
@@ -66,12 +66,6 @@ export default function RoundResultPanel({
             Прецизност
           </div>
           <div className="mt-0.5 text-lg font-bold text-fg">{scorePct}%</div>
-        </div>
-        <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
-          <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-            Индиции
-          </div>
-          <div className="mt-0.5 text-lg font-bold text-fg">{record.hintsUsed}/3</div>
         </div>
       </div>
 

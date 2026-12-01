@@ -15,7 +15,6 @@ import { getIdentity, setDisplayName, type PlayerIdentity } from "./storage";
 export interface SubmitRoundResponse {
   score: number;
   distanceKm: number;
-  hintPenalty: number;
   official: boolean;
 }
 
@@ -62,8 +61,7 @@ export async function submitRoundOfficial(
   dayNumber: number,
   roundIndex: number,
   challengeId: string,
-  guess: Guess,
-  hintsUsed: number
+  guess: Guess
 ): Promise<SubmitRoundResponse> {
   const supabase = getSupabase();
   if (!supabase) {
@@ -89,7 +87,6 @@ export async function submitRoundOfficial(
         challenge_id: challengeId,
         lat: guess.lat,
         lng: guess.lng,
-        hints_used: hintsUsed,
       }),
     }
   );
@@ -100,12 +97,10 @@ export async function submitRoundOfficial(
   const json = (await res.json()) as {
     score: number;
     distance_km: number;
-    hint_penalty: number;
   };
   return {
     score: json.score,
     distanceKm: json.distance_km,
-    hintPenalty: json.hint_penalty,
     official: true,
   };
 }
@@ -113,11 +108,10 @@ export async function submitRoundOfficial(
 /** Local-mode submission: same formula as the server, computed in-browser. */
 export function submitRoundLocal(
   challenge: { lat: number; lng: number },
-  guess: Guess,
-  hintsUsed: number
+  guess: Guess
 ): SubmitRoundResponse {
-  const { distanceKm, score, hintPenalty } = evaluateGuess(challenge, guess, hintsUsed);
-  return { score, distanceKm, hintPenalty, official: false };
+  const { distanceKm, score } = evaluateGuess(challenge, guess);
+  return { score, distanceKm, official: false };
 }
 
 /** Daily leaderboard for a day number. Empty in local mode. */
@@ -128,11 +122,10 @@ export async function fetchDailyLeaderboard(
   if (!supabase) return { official: false, rows: [] };
   const { data, error } = await supabase
     .from("daily_leaderboard")
-    .select("player_id, display_name, total_score, total_distance_km, hints_used, rounds_completed")
+    .select("player_id, display_name, total_score, total_distance_km, rounds_completed")
     .eq("day_number", dayNumber)
     .order("total_score", { ascending: false })
     .order("total_distance_km", { ascending: true })
-    .order("hints_used", { ascending: true })
     .limit(100);
   if (error || !data) return { official: true, rows: [] };
   return {
@@ -142,7 +135,6 @@ export async function fetchDailyLeaderboard(
       displayName: r.display_name,
       totalScore: r.total_score,
       totalDistanceKm: r.total_distance_km,
-      hintsUsed: r.hints_used,
       roundsCompleted: r.rounds_completed,
     })),
   };

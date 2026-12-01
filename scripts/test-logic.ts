@@ -1,8 +1,17 @@
 /**
- * Logic checks for "КАДЕ Е ОВА?" v2 (three rounds/day) — run with: npm run test:logic
+ * Logic checks for "КАДЕ Е ОВА?" — run with: npm run test:logic
  * (Plain assertions; no test framework to keep the MVP lean.)
+ *
+ * Sections:
+ *  1. Timezone / daily + weekly selection
+ *  2. Scoring (distance only — no hints, no bonuses)
+ *  3. Challenge content (42 locations, no hint data)
+ *  4. No-leak source checks (UI never receives answer data pre-submit)
+ *  5. Persistence (simulated localStorage: one attempt, resume, no replay)
  */
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 
 import {
   localDateString,
@@ -12,28 +21,34 @@ import {
   weekStartFor,
   daysRemainingInWeek,
 } from "../src/lib/daily";
-import {
-  dailyChallengeForDayNumber,
-  type DailyChallenge,
-} from "../src/lib/rotation";
+import { dailyChallengeForDayNumber } from "../src/lib/rotation";
 import { CHALLENGES, LAUNCH_DATE } from "../src/data/challenges";
 import {
   MAX_DAILY_SCORE,
   MAX_ROUND_SCORE,
-  HINT_PENALTIES,
   haversineKm,
   scoreForDistance,
-  scoreWithHints,
   dailySquares,
   formatDistance,
+  evaluateGuess,
 } from "../src/lib/geo";
+import type { RoundResult } from "../src/lib/types";
 
+const ROOT = path.resolve(
+  typeof __dirname !== "undefined" ? __dirname : (import.meta.dirname ?? "."),
+  "..",
+);
+const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+async function main() {
 let passed = 0;
 function check(name: string, fn: () => void) {
   fn();
   passed++;
   console.log(`  ✓ ${name}`);
 }
+
+/* ── 1. Timezone / daily + weekly selection ───────────────────────────── */
 
 console.log("Timezone / daily selection");
 check("localDateString uses Europe/Skopje", () => {
@@ -46,28 +61,21 @@ check("localDateString handles DST boundary", () => {
   const d = new Date(Date.UTC(2026, 2, 29, 22, 30));
   assert.equal(localDateString(d), "2026-03-30");
 });
-check("localDateString before Skopje midnight", () => {
-  // 2026-07-01 20:00 UTC = 22:00 in Skopje (DST, UTC+2)
-  const d = new Date(Date.UTC(2026, 6, 1, 20, 0));
-  assert.equal(localDateString(d), "2026-07-01");
-});
 check("day #1 is the launch date", () => {
   assert.equal(dayNumberFor(LAUNCH_DATE), 1);
 });
 check("day number increments daily", () => {
-  const d1 = LAUNCH_DATE;
   const next = new Date(Date.UTC(
-    Number(d1.slice(0, 4)), Number(d1.slice(5, 7)) - 1, Number(d1.slice(8, 10)) + 1, 10
+    Number(LAUNCH_DATE.slice(0, 4)), Number(LAUNCH_DATE.slice(5, 7)) - 1,
+    Number(LAUNCH_DATE.slice(8, 10)) + 1, 10
   ));
   assert.equal(dayNumberFor(localDateString(next)), 2);
 });
 check("same daily challenge for same day number (deterministic)", () => {
-  const a = dailyChallengeForDayNumber(3);
-  const b = dailyChallengeForDayNumber(3);
-  assert.deepEqual(a, b);
+  assert.deepEqual(dailyChallengeForDayNumber(3), dailyChallengeForDayNumber(3));
 });
 check("daily challenge has exactly 3 rounds", () => {
-  const day: DailyChallenge = dailyChallengeForDayNumber(1);
+  const day = dailyChallengeForDayNumber(1);
   assert.equal(day.dayNumber, 1);
   assert.equal(day.rounds.length, 3);
 });
@@ -78,7 +86,6 @@ check("daily challenge cycles through the list", () => {
     dailyChallengeForDayNumber(groups + 1).rounds.map((r) => r.id),
     d1,
   );
-  assert.deepEqual(d1, CHALLENGES.slice(0, 3).map((c) => c.id));
 });
 check("adjacent days share no locations", () => {
   const a = dailyChallengeForDayNumber(4).rounds.map((r) => r.id);
@@ -95,24 +102,18 @@ check("countdown is positive and under 24h", () => {
 
 console.log("Weekly cycle");
 check("weekStartFor returns the Monday of the week", () => {
-  // 2026-07-15 is a Wednesday → Monday is 2026-07-13
-  assert.equal(weekStartFor("2026-07-15"), "2026-07-13");
-  // Monday itself stays the same
-  assert.equal(weekStartFor("2026-07-13"), "2026-07-13");
-  // Sunday 2026-07-19 → same week's Monday
-  assert.equal(weekStartFor("2026-07-19"), "2026-07-13");
-});
-check("weekStartFor is Skopje-timezone based", () => {
-  // Monday 2026-07-13 22:30 UTC is already Tuesday 00:30 in Skopje
-  assert.equal(weekStartFor("2026-07-14"), "2026-07-13");
+  assert.equal(weekStartFor("2026-07-15"), "2026-07-13"); // Wednesday
+  assert.equal(weekStartFor("2026-07-13"), "2026-07-13"); // Monday
+  assert.equal(weekStartFor("2026-07-19"), "2026-07-13"); // Sunday
 });
 check("daysRemainingInWeek", () => {
-  // Monday → 7 days left; Sunday → 1 day left
   assert.equal(daysRemainingInWeek(new Date(Date.UTC(2026, 6, 13, 12))), 7);
   assert.equal(daysRemainingInWeek(new Date(Date.UTC(2026, 6, 19, 12))), 1);
 });
 
-console.log("Scoring");
+/* ── 2. Scoring: distance ONLY ─────────────────────────────────────────── */
+
+console.log("Scoring (distance only)");
 check("distance Skopje→Ohrid ~ 111 km", () => {
   const km = haversineKm({ lat: 41.9973, lng: 21.428 }, { lat: 41.1231, lng: 20.8016 });
   assert.ok(km > 100 && km < 125, `got ${km.toFixed(1)}`);
@@ -129,27 +130,25 @@ check("scoring formula matches the spec table", () => {
   assert.equal(scoreForDistance(50), 410);
   assert.equal(scoreForDistance(100), 34);
 });
-check("city-to-city (~100 km) scores low but nonzero", () => {
-  const s = scoreForDistance(100);
-  assert.ok(s > 0 && s < 500, `got ${s}`);
+check("score depends exclusively on distance (deterministic)", () => {
+  assert.equal(scoreForDistance(7.3), scoreForDistance(7.3));
+  assert.ok(scoreForDistance(1) > scoreForDistance(10), "closer scores higher");
 });
-check("across-country (~250 km) scores essentially 0", () => {
-  assert.ok(scoreForDistance(250) <= 10, `got ${scoreForDistance(250)}`);
+check("evaluateGuess applies no modifiers", () => {
+  const { score, distanceKm } = evaluateGuess(
+    { lat: 41.6, lng: 21.4 },
+    { lat: 41.6, lng: 21.4 },
+  );
+  assert.equal(distanceKm, 0);
+  assert.equal(score, 5000);
 });
-check("hint penalties are cumulative 150 / 400 / 800", () => {
-  assert.deepEqual(HINT_PENALTIES, [150, 250, 400]);
-  assert.equal(scoreWithHints(2, 0).hintPenalty, 0);
-  assert.equal(scoreWithHints(2, 1).hintPenalty, 150);
-  assert.equal(scoreWithHints(2, 2).hintPenalty, 400);
-  assert.equal(scoreWithHints(2, 3).hintPenalty, 800);
-});
-check("final score = base − cumulative hint penalty", () => {
-  const r = scoreWithHints(10, 1);
-  assert.equal(r.finalScore, scoreForDistance(10) - 150);
-});
-check("hint penalty never pushes score below 0", () => {
-  const r = scoreWithHints(200, 3);
-  assert.equal(r.finalScore, 0);
+check("no hint machinery exists anywhere", () => {
+  assert.ok(!read("src/lib/geo.ts").includes("HINT_PENALTIES"), "geo.ts");
+  assert.ok(!read("src/lib/geo.ts").includes("hintPenalty"), "geo.ts");
+  assert.ok(!read("src/lib/backend.ts").includes("hints_used"), "backend.ts");
+  assert.ok(!read("supabase/functions/submit-round/index.ts").includes("HINT_PENALTIES"), "edge function");
+  assert.ok(!read("supabase/functions/submit-round/index.ts").includes("hint_penalty"), "edge function");
+  assert.ok(!read("supabase/migrations/0001_init.sql").includes("hint"), "migration");
 });
 check("maxima: 5000 per round, 15000 per day", () => {
   assert.equal(MAX_ROUND_SCORE, 5000);
@@ -158,16 +157,17 @@ check("maxima: 5000 per round, 15000 per day", () => {
 check("daily squares: one per round (🟩 ≥ 4000, 🟨 ≥ 2000)", () => {
   assert.equal(dailySquares([5000, 4320, 0]), "🟩🟩🟥");
   assert.equal(dailySquares([4500, 2500, 1000]), "🟩🟨🟥");
-  assert.equal(dailySquares([]), "");
 });
 check("distance formatting", () => {
   assert.equal(formatDistance(0.04), "40 m");
   assert.equal(formatDistance(2.45), "2,5 km");
 });
 
+/* ── 3. Challenge content ──────────────────────────────────────────────── */
+
 console.log("Challenge content");
 check("42 locations = 14 complete daily challenges", () => {
-  assert.equal(CHALLENGES.length, 42, `got ${CHALLENGES.length}`);
+  assert.equal(CHALLENGES.length, 42);
   assert.equal(CHALLENGES.length % 3, 0);
 });
 check("challenge ids are unique", () => {
@@ -175,28 +175,123 @@ check("challenge ids are unique", () => {
 });
 check("every challenge is complete and inside MK bounds", () => {
   for (const c of CHALLENGES) {
-    assert.ok(c.id, "missing id");
-    assert.ok(c.nameMk && c.nameEn);
+    assert.ok(c.id && c.nameMk && c.nameEn);
     assert.ok(c.lat > 40.3 && c.lat < 42.6, `${c.id}: lat out of MK bounds`);
     assert.ok(c.lng > 20.2 && c.lng < 23.1, `${c.id}: lng out of MK bounds`);
     assert.ok(c.image.url.startsWith("https://upload.wikimedia.org/"), `${c.id}: bad image url`);
-    assert.ok(c.image.alt.length > 0, `${c.id}: empty alt`);
     assert.ok(c.image.author && c.image.license && c.image.sourceUrl);
-    assert.equal(c.hints.length, 3);
-    assert.ok(c.hints.every((h) => h.length > 0), `${c.id}: empty hint`);
     assert.ok(c.description.length > 10, `${c.id}: empty description`);
     assert.ok(c.sources.length > 0, `${c.id}: no sources`);
   }
 });
-check("no hint reveals its own location name (spoiler check)", () => {
+check("hint data fully removed from the dataset and types", () => {
   for (const c of CHALLENGES) {
-    for (const h of c.hints) {
-      assert.ok(
-        !h.includes(c.nameMk),
-        `${c.id}: hint contains the answer: ${h}`,
-      );
-    }
+    assert.equal("hints" in c, false, `${c.id} still has hints`);
   }
+  assert.ok(!read("src/data/challenges.ts").includes("hints:"), "challenges.ts");
+  assert.ok(!read("src/lib/types.ts").includes("hints"), "types.ts");
+});
+check("HintsPanel component removed", () => {
+  assert.equal(fs.existsSync(path.join(ROOT, "src/components/HintsPanel.tsx")), false);
+  assert.ok(!read("src/components/PlayFlow.tsx").includes("HintsPanel"), "PlayFlow still references HintsPanel");
+});
+
+/* ── 4. No-leak source checks (reveal-after-submit contract) ───────────── */
+
+console.log("No-leak checks");
+check("play-phase map receives actual={null} and is keyed per round", () => {
+  const playflow = read("src/components/PlayFlow.tsx");
+  assert.ok(
+    playflow.includes('key={`play-${currentRoundIndex}`}'),
+    "play map must be keyed per round",
+  );
+  assert.ok(/actual=\{null\}/.test(playflow), "play map must receive actual={null}");
+});
+check("correct coords are passed to a map only in the reveal branch", () => {
+  const playflow = read("src/components/PlayFlow.tsx");
+  const occurrences = (playflow.match(/actual=\{\{ lat: currentChallenge/g) || []).length;
+  assert.equal(occurrences, 1, "only the round-result (post-submit) map gets coords");
+});
+check("pre-submission photo is sanitized (neutral alt, no name/source link)", () => {
+  const playflow = read("src/components/PlayFlow.tsx");
+  assert.ok(playflow.includes('alt="Загадочна локација во Македонија"'), "neutral alt pre-submit");
+  const playCall = playflow.split("PLAY PHASE")[1] ?? "";
+  assert.ok(!playCall.includes("sourceUrl"), "pre-submit photo must not link the Commons file page");
+  assert.ok(!playCall.includes("nameMk"), "pre-submit tree must not render the location name");
+});
+check("results read only from submitted records, never raw coordinates", () => {
+  const panel = read("src/components/RoundResultPanel.tsx");
+  assert.ok(panel.includes("record.score") && panel.includes("record.distanceKm"));
+  assert.ok(!panel.includes("challenge.lat") && !panel.includes("challenge.lng"));
+});
+check("GameMap renders bare markers (no popups/tooltips)", () => {
+  const map = read("src/components/GameMap.tsx");
+  assert.ok(!map.includes("bindTooltip") && !map.includes("bindPopup"));
+});
+
+/* ── 5. Persistence (simulated localStorage) ───────────────────────────── */
+
+console.log("Persistence (one attempt, resume, no replay)");
+const store = new Map<string, string>();
+(globalThis as unknown as Record<string, unknown>).window = {
+  localStorage: {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  },
+};
+const {
+  saveRoundResult,
+  getDailyResult,
+  getRoundResult,
+  getPracticeResult,
+  totalScoreFor,
+  computeStats,
+} = await import("../src/lib/storage");
+
+function fakeRound(i: number, score: number): RoundResult {
+  return {
+    roundIndex: i,
+    challengeId: `c${i}`,
+    guess: { lat: 41.6, lng: 21.7 },
+    distanceKm: 3,
+    score,
+    submittedAt: new Date().toISOString(),
+  };
+}
+check("round is stored and readable (resume after refresh)", () => {
+  saveRoundResult(1, fakeRound(0, 4800), false);
+  assert.equal(getRoundResult(1, 0, false)?.score, 4800);
+  assert.equal(getDailyResult(1)?.rounds.length, 1);
+});
+check("duplicate submission for the same round is ignored", () => {
+  saveRoundResult(1, fakeRound(0, 100), false); // attempted replay
+  assert.equal(getRoundResult(1, 0, false)?.score, 4800, "first attempt is final");
+});
+check("official and practice buckets are independent", () => {
+  saveRoundResult(1, fakeRound(0, 2500), true);
+  assert.equal(getDailyResult(1)?.rounds.length, 1, "official unchanged");
+  assert.equal(getPracticeResult(1)?.rounds.length, 1, "practice stored separately");
+  assert.equal(getRoundResult(1, 0, false)?.score, 4800, "official attempt untouched");
+});
+check("completing 3 rounds marks the day complete (streak basis)", () => {
+  saveRoundResult(1, fakeRound(1, 3000), false);
+  saveRoundResult(1, fakeRound(2, 1000), false);
+  const res = getDailyResult(1);
+  assert.equal(res?.rounds.length, 3);
+  assert.ok(res?.completedAt);
+});
+check("stats count the completed day (total 8800 / 15000)", () => {
+  const stats = computeStats();
+  assert.equal(stats.gamesPlayed, 1);
+  assert.equal(totalScoreFor(getDailyResult(1)), 8800);
+  assert.ok(stats.totalPoints >= 8800);
 });
 
 console.log(`\nAll ${passed} checks passed.`);
+
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -22,8 +22,6 @@ export interface Challenge {
   lat: number;
   lng: number;
   image: ChallengeImage;
-  /** Three progressively revealing hints. */
-  hints: [string, string, string];
   /** Short description shown after the reveal. */
   description: string;
   /** Reference URLs backing the coordinates and facts. */
@@ -40,8 +38,6 @@ export interface RoundResult {
   roundIndex: number;
   challengeId: string;
   guess: Guess;
-  /** Number of hints that were revealed before submitting. */
-  hintsUsed: number;
   distanceKm: number;
   score: number;
   /** ISO timestamp of the submission. */
@@ -70,7 +66,6 @@ export interface DailyLeaderboardRow {
   displayName: string;
   totalScore: number;
   totalDistanceKm: number;
-  hintsUsed: number;
   roundsCompleted: number;
 }
 

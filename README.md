@@ -21,8 +21,8 @@ npm run test:logic # проверки на логиката (timezone, поен�
   според timezone `Europe/Skopje`. Тројката локации за денот:
   `CHALLENGES[(ден − 1) * 3 … +3]` (`src/lib/rotation.ts`) — детерминистички,
   иста за сите играчи, не се менува при refresh.
-- **Поени по рунда**: `max(0, round(5000 · e^(−км/20)) − казна_наводоци)`.
-  Казна за наводоци е кумулативна: −150 / −400 / −800 (макс. 800 по рунда).
+- **Поени по рунда**: `round(5000 · e^(−км/20))` — зависи исклучиво од
+  географското растојание (мин. 0, макс. 5.000; без казни и бонуси).
 - **Напредок**: секоја завршена рунда се запишува трајно (localStorage во
   локален режим, Supabase во официјален). Затворање/refresh не дозволува
   повторување — играта продолжува од следната рунда.
@@ -72,7 +72,7 @@ src/
   data/challenges.ts    ← содржина: 42 верификувани локации = 14 дена × 3 рунди
   lib/
     types.ts            ← типови
-    geo.ts              ← Haversine, поени, казна наводоци, квадрати, пораки
+    geo.ts              ← Haversine, поени (само растојание), квадрати, пораки
     daily.ts            ← Europe/Skopje датум, дневен број, недели, countdown
     rotation.ts         ← дневен предизвик (3 локации) = f(ден)
     storage.ts          ← localStorage: одговори, практика, статистика, серии
@@ -81,7 +81,7 @@ src/
     share.ts            ← текст за споделување (Web Share API / клипборд)
     shareCard.ts        ← PNG картичка за споделување (canvas)
   components/           ← Game (shell), PlayFlow (3 рунди), GameMap (Leaflet),
-                           PhotoPanel, HintsPanel, RoundResultPanel,
+                           PhotoPanel, RoundResultPanel,
                            DailyResultsView, LeaderboardView, StatsView,
                            ArchiveView, Countdown
   app/                  ← Next.js App Router (layout, page, стилови)
@@ -96,6 +96,16 @@ scripts/
 Технологии: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
 Leaflet + OpenStreetMap, @supabase/supabase-js. Сликите се hot-link од
 Wikimedia Commons (1920px thumbnails) со наведено авторство и лиценца.
+
+Игра без индиции: играчот гледа само фотографија и мапа. Точната локација
+се прикажува на мапата (маркер + линија + име + растојание) исклучиво по
+потврда на одговорот.
+
+Безбедносна напомена: во локалниот режим предизвиците (со точните
+координати) се статички спакувани во client bundle-от — технички
+оспособен играч може да ги прочита преку devtools. Ова е познато
+ограничување; комплетно сокривање на координатите бара Supabase режимот,
+каде што координатите живеат само server-side (таблица без SELECT RLS).
 
 ## Ограничувања
 
