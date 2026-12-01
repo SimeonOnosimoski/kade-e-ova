@@ -1,8 +1,8 @@
 # КАДЕ Е ОВА? 🇲🇰
 
-Дневна географска игра за Македонија. Секој ден, сите играчи добиваат
-иста фотографија на локација од Македонија. Задача: обележи каде е на
-мапата, на 5.000 поени.
+Дневна географска игра за Македонија. Секој ден, сите играчи добиваат **три
+локации** (три рунди). Задача во секоја рунда: обележи каде е на мапата —
+до 5.000 поени по рунда, максимум 15.000 поени на ден.
 
 ## Поместување и градење
 
@@ -15,49 +15,93 @@ npm run lint       # ESLint
 npm run test:logic # проверки на логиката (timezone, поени, содржина)
 ```
 
-## Како работи дневниот систем
+## Како работи играта
 
-- Ден #1 е `LAUNCH_DATE` во `src/data/challenges.ts`, според timezone
-  `Europe/Skopje`.
-- Дневниот број се пресметува од денешниот датум во Скопје (`src/lib/daily.ts`).
-- Предизвик: `CHALLENGES[(ден − 1) % CHALLENGES.length]` (`src/lib/rotation.ts`)
-  — детерминистички, ист за сите играчи, не се менува при refresh.
-- Официјалниот обид (еден на ден) се чува во `localStorage`
-  (`src/lib/storage.ts`). После потврда се прикажува само резултат.
-- Архивата нуди практика за минати денови — не влијае на официјалната
-  статистика.
+- **Три рунди на ден**: Ден #1 е `LAUNCH_DATE` во `src/data/challenges.ts`,
+  според timezone `Europe/Skopje`. Тројката локации за денот:
+  `CHALLENGES[(ден − 1) * 3 … +3]` (`src/lib/rotation.ts`) — детерминистички,
+  иста за сите играчи, не се менува при refresh.
+- **Поени по рунда**: `max(0, round(5000 · e^(−км/20)) − казна_наводоци)`.
+  Казна за наводоци е кумулативна: −150 / −400 / −800 (макс. 800 по рунда).
+- **Напредок**: секоја завршена рунда се запишува трајно (localStorage во
+  локален режим, Supabase во официјален). Затворање/refresh не дозволува
+  повторување — играта продолжува од следната рунда.
+- **Серии и достигнувања**: серијата расте само со завршени сите три рунди
+  во еден ден; достигнувања на 3/7/30/100/365 дена.
+- **Архивата** нуди практика за минати денови — не влијае на официјалниот
+  резултат ниту на рангирањето.
+
+## Ранг-листи (Supabase — официјален режим)
+
+Без конфигурација, играта работи во **локален режим** (localStorage, без
+ранг-листи). За национални дневни и неделни ранг-листи:
+
+1. Креирај проект на [supabase.com](https://supabase.com).
+2. Пушти ја миграцијата: SQL-от од `supabase/migrations/0001_init.sql`
+   (SQL Editor).
+3. Овозможи **Anonymous sign-ins** (Authentication → Providers → Anonymous).
+4. Деплојирај ја edge функцијата:
+   `supabase functions deploy submit-round --project-ref <REF>` (после
+   `supabase login`).
+5. Синхронизирај ги предизвиците во базата:
+   `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run supabase:sync`.
+6. Постави `.env.local`:
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://<REF>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+   ```
+
+Повеќе детали (безбедносен модел, шема, пријателски предизвици): види
+`supabase/README.md`.
+
+Безбедност: координатите не се испорачуваат до прелистувачот пред одговор
+(таблицата `challenge_locations` нема SELECT RLS политика), официјалните
+поени се пресметуваат server-side во edge функцијата, и уникатен индекс
+`(player_id, day_number, round_index)` спречува повеќекратни обиди.
 
 ## Додавање нови предизвици
 
 Види `content/ADDING-CHALLENGES.md`. Содржината е целосно одвоена од логиката:
-само додади entry во `src/data/challenges.ts` и пушти `npm run test:logic`.
+само додај тројка во `src/data/challenges.ts` и пушти `npm run test:logic`.
 
 ## Архитектура
 
 ```
 src/
-  data/challenges.ts    ← содржина: 14 верификувани локации (координати, слики,
-                           наводоци, авторства, извори)
+  data/challenges.ts    ← содржина: 42 верификувани локации = 14 дена × 3 рунди
   lib/
     types.ts            ← типови
-    geo.ts              ← Haversine, поени, пораки, споделувачки квадрати
-    daily.ts            ← Europe/Skopje датум, дневен број, countdown
-    rotation.ts         ← дневен предизвик = f(ден)
+    geo.ts              ← Haversine, поени, казна наводоци, квадрати, пораки
+    daily.ts            ← Europe/Skopje датум, дневен број, недели, countdown
+    rotation.ts         ← дневен предизвик (3 локации) = f(ден)
     storage.ts          ← localStorage: одговори, практика, статистика, серии
+    backend.ts          ← локален/официјален режим, праќање, ранг-листи
+    supabase.ts         ← опционален Supabase клиент (NEXT_PUBLIC_* променливи)
     share.ts            ← текст за споделување (Web Share API / клипборд)
     shareCard.ts        ← PNG картичка за споделување (canvas)
-  components/           ← Game, GameMap (Leaflet), PhotoPanel, HintsPanel,
-                           ResultPanel, Countdown, StatsModal, ArchiveModal
+  components/           ← Game (shell), PlayFlow (3 рунди), GameMap (Leaflet),
+                           PhotoPanel, HintsPanel, RoundResultPanel,
+                           DailyResultsView, LeaderboardView, StatsView,
+                           ArchiveView, Countdown
   app/                  ← Next.js App Router (layout, page, стилови)
+supabase/
+  migrations/0001_init.sql   ← шема, RLS, ранг-листа views
+  functions/submit-round/    ← server-side пресметка на поени
+scripts/
+  test-logic.ts              ← npm run test:logic
+  sync-challenges.ts         ← npm run supabase:sync
 ```
 
 Технологии: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
-Leaflet + OpenStreetMap. Без API клучеви. Сликите се hot-link од Wikimedia
-Commons (1920px thumbnails) со наведено авторство и лиценца.
+Leaflet + OpenStreetMap, @supabase/supabase-js. Сликите се hot-link од
+Wikimedia Commons (1920px thumbnails) со наведено авторство и лиценца.
 
-## Ограничувања на MVP
+## Ограничувања
 
-- Еден обид на ден се спроведува само во рамки на еден прелистувач
-  (localStorage). За cross-device спроведување, рангирања и сметки е
-  предвидено надградба на Supabase — persistence слојот (`src/lib/storage.ts`)
-  е единственото место што треба да се замени.
+- Во локален режим нема ранг-листи — намерно: никогаш не се измислуваат
+  резултати од податоци само од прелистувачот.
+- localStorage не може да спречи повеќекратни обиди на разни уреди; ова го
+  спроведува Supabase (официјален режим).
+- Пријателските предизвици се само подготвени архитектурно (види
+  `supabase/README.md`).

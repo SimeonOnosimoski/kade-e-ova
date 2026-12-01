@@ -1,12 +1,17 @@
 import type { Challenge, Guess } from "./types";
 
-export const MAX_SCORE = 5000;
-/** Points deducted per revealed hint. */
-export const HINT_PENALTY = 250;
+export const MAX_ROUND_SCORE = 5000;
+export const MAX_DAILY_SCORE = 15000;
+export const ROUNDS_PER_DAY = 3;
+
+/**
+ * Cumulative hint penalty per revealed hint:
+ * hint 1 → 150, hint 2 → +250, hint 3 → +400 (max 800 per round).
+ */
+export const HINT_PENALTIES = [150, 250, 400] as const;
+
 /** Distance scale (km) for the exponential decay curve. */
-const SCORE_SCALE_KM = 30;
-/** Guesses at least this close (km) count as a perfect 5,000. */
-const PERFECT_RADIUS_KM = 0.15;
+const SCORE_SCALE_KM = 20;
 
 /** Haversine great-circle distance in kilometres. */
 export function haversineKm(a: Guess, b: Guess): number {
@@ -22,14 +27,18 @@ export function haversineKm(a: Guess, b: Guess): number {
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-/**
- * Exponential decay curve: 5,000 points at 0 km, halves roughly every
- * ~21 km, approaching 0 at country-wide distances (~300 km).
- */
+/** score = max(0, round(5000 * exp(-distance_km / 20))) */
 export function scoreForDistance(distanceKm: number): number {
-  if (distanceKm <= PERFECT_RADIUS_KM) return MAX_SCORE;
-  const raw = MAX_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM);
-  return Math.max(0, Math.min(MAX_SCORE, Math.round(raw)));
+  return Math.max(0, Math.round(MAX_ROUND_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM)));
+}
+
+/** Total cumulative penalty for n sequentially revealed hints. */
+export function hintPenaltyFor(hintsUsed: number): number {
+  let total = 0;
+  for (let i = 0; i < Math.min(hintsUsed, HINT_PENALTIES.length); i++) {
+    total += HINT_PENALTIES[i];
+  }
+  return total;
 }
 
 export function scoreWithHints(
@@ -37,30 +46,28 @@ export function scoreWithHints(
   hintsUsed: number
 ): { baseScore: number; hintPenalty: number; finalScore: number } {
   const baseScore = scoreForDistance(distanceKm);
-  const hintPenalty = Math.min(hintsUsed * HINT_PENALTY, baseScore);
+  const hintPenalty = Math.min(hintPenaltyFor(hintsUsed), baseScore);
   return { baseScore, hintPenalty, finalScore: baseScore - hintPenalty };
 }
 
-export function resultMessage(score: number): string {
-  if (score >= MAX_SCORE) return "Перфектно! Точно сте на местото! 🎯";
+export function roundResultMessage(score: number): string {
+  if (score >= 4900) return "Перфектно! Точно сте на местото! 🎯";
   if (score >= 4000) return "Феноменално! Скоро погодок во срцето! 🌟";
   if (score >= 3000) return "Многу добро! Отлично познавање! 👏";
   if (score >= 2000) return "Не лошо! Во правец сте! 🙂";
   if (score >= 1000) return "Погодок, но на добро растојание! 🤔";
-  if (score > 0) return "Далечен погодок — пробај повторно утре! 😅";
+  if (score > 0) return "Далечен погодок — следната е поблиску! 😅";
   return "Целосно промашено! Македонија е поголема отколку што изгледа! 😄";
 }
 
-/** Five emoji squares visualising the score in 1,000-point bands. */
-export function scoreSquares(score: number): string {
-  let squares = "";
-  for (let i = 0; i < 5; i++) {
-    const bandStart = i * 1000;
-    if (score >= bandStart + 999) squares += "🟩";
-    else if (score >= bandStart + 200) squares += "🟨";
-    else squares += "🟥";
-  }
-  return squares;
+/**
+ * One square per round of the daily challenge:
+ * 🟩 ≥ 4000, 🟨 ≥ 2000, 🟥 otherwise.
+ */
+export function dailySquares(roundScores: number[]): string {
+  return roundScores
+    .map((s) => (s >= 4000 ? "🟩" : s >= 2000 ? "🟨" : "🟥"))
+    .join("");
 }
 
 export function formatDistance(km: number): string {
@@ -78,7 +85,7 @@ export function isNearPerfect(distanceKm: number): boolean {
 }
 
 export function evaluateGuess(
-  challenge: Challenge,
+  challenge: Pick<Challenge, "lat" | "lng">,
   guess: Guess,
   hintsUsed: number
 ): { distanceKm: number; score: number; hintPenalty: number } {
@@ -88,4 +95,32 @@ export function evaluateGuess(
   });
   const { hintPenalty, finalScore } = scoreWithHints(distanceKm, hintsUsed);
   return { distanceKm, score: finalScore, hintPenalty };
+}
+
+/** Total score across all submitted rounds of a day. */
+export function totalDailyScore(result: { rounds: Array<{ score: number }> }): number {
+  return result.rounds.reduce((sum, r) => sum + r.score, 0);
+}
+
+/** Total distance across all submitted rounds of a day. */
+export function totalDailyDistance(result: { rounds: Array<{ distanceKm: number }> }): number {
+  return result.rounds.reduce((sum, r) => sum + r.distanceKm, 0);
+}
+
+/** Total hints used across all submitted rounds of a day. */
+export function totalDailyHints(result: { rounds: Array<{ hintsUsed: number }> }): number {
+  return result.rounds.reduce((sum, r) => sum + r.hintsUsed, 0);
+}
+
+/** Streak achievement tiers (name shown, days required). */
+export const ACHIEVEMENTS: Array<{ id: string; name: string; days: number; emoji: string }> = [
+  { id: "streak-3", name: "Почетник", days: 3, emoji: "🌱" },
+  { id: "streak-7", name: "Истражувач", days: 7, emoji: "🧭" },
+  { id: "streak-30", name: "Познавач на Македонија", days: 30, emoji: "🏅" },
+  { id: "streak-100", name: "Легенда", days: 100, emoji: "👑" },
+  { id: "streak-365", name: "Македонија во мал прст", days: 365, emoji: "💎" },
+];
+
+export function achievementsForStreak(streak: number): string[] {
+  return ACHIEVEMENTS.filter((a) => streak >= a.days).map((a) => a.id);
 }

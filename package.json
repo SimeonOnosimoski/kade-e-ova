@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:logic": "tsx scripts/test-logic.ts"
+    "test:logic": "tsx scripts/test-logic.ts",
+    "supabase:sync": "tsx scripts/sync-challenges.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@types/leaflet": "^1.9.23",
     "leaflet": "^1.9.4",
     "next": "16.4.6",

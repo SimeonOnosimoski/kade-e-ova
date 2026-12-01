@@ -1,20 +1,35 @@
-import type { AnswerRecord, GameStats } from "./types";
-import { isNearPerfect } from "./geo";
-import { todayDayNumber } from "./daily";
+import type { DailyResult, GameStats, RoundResult } from "./types";
+import { isNearPerfect, ACHIEVEMENTS, achievementsForStreak } from "./geo";
+import { todayDayNumber, currentWeekStart, weekDays, localDateString, LAUNCH_DATE, dateFromDayString } from "./daily";
 
-const STORAGE_KEY = "kade-e-ova:v1";
-const VERSION = 1;
+const STORAGE_KEY = "kade-e-ova:v2";
+const VERSION = 2;
+
+export interface PlayerIdentity {
+  /** Stable local id (used as fallback id when Supabase is unavailable). */
+  localId: string;
+  displayName: string;
+}
 
 interface PersistedState {
   version: number;
-  /** Official daily answers, keyed by day number (1-based). */
-  answers: Record<string, AnswerRecord>;
-  /** Practice (archive) answers, keyed by day number. Not part of stats. */
-  practice: Record<string, AnswerRecord>;
+  /** Official daily results, keyed by day number (1-based). */
+  daily: Record<string, DailyResult>;
+  /** Practice (archive) results, keyed by day number. Not part of stats. */
+  practice: Record<string, DailyResult>;
+  identity: PlayerIdentity | null;
+  /** Unlocked achievement ids. */
+  achievements: string[];
 }
 
 function emptyState(): PersistedState {
-  return { version: VERSION, answers: {}, practice: {} };
+  return {
+    version: VERSION,
+    daily: {},
+    practice: {},
+    identity: null,
+    achievements: [],
+  };
 }
 
 export function loadState(): PersistedState {
@@ -22,12 +37,14 @@ export function loadState(): PersistedState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyState();
-    const parsed = JSON.parse(raw) as PersistedState;
-    if (parsed.version !== VERSION || typeof parsed !== "object") return emptyState();
+    const parsed = JSON.parse(raw) as Partial<PersistedState>;
+    if (parsed.version !== VERSION) return emptyState(); // pre-3-rounds data
     return {
       version: VERSION,
-      answers: parsed.answers ?? {},
+      daily: parsed.daily ?? {},
       practice: parsed.practice ?? {},
+      identity: parsed.identity ?? null,
+      achievements: parsed.achievements ?? [],
     };
   } catch {
     return emptyState();
@@ -44,68 +61,208 @@ function saveState(state: PersistedState): void {
   }
 }
 
-export function getOfficialAnswer(dayNumber: number): AnswerRecord | null {
-  return loadState().answers[String(dayNumber)] ?? null;
+/* ── Identity ──────────────────────────────────────────────────────────── */
+
+function randomId(): string {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return `p_${Date.now()}_${Math.floor(Math.random() * 1e9)}`;
 }
 
-export function getPracticeAnswer(dayNumber: number): AnswerRecord | null {
+export function getIdentity(): PlayerIdentity {
+  const state = loadState();
+  if (state.identity) return state.identity;
+  const identity: PlayerIdentity = {
+    localId: randomId(),
+    displayName: "",
+  };
+  const fresh = loadState();
+  fresh.identity = identity;
+  saveState(fresh);
+  return identity;
+}
+
+export function setDisplayName(name: string): void {
+  const state = loadState();
+  state.identity = { ...(state.identity ?? { localId: randomId() }), displayName: name };
+  saveState(state);
+}
+
+/* ── Daily results ─────────────────────────────────────────────────────── */
+
+export function getDailyResult(dayNumber: number): DailyResult | null {
+  return loadState().daily[String(dayNumber)] ?? null;
+}
+
+export function getPracticeResult(dayNumber: number): DailyResult | null {
   return loadState().practice[String(dayNumber)] ?? null;
 }
 
-/** Save an official daily answer. The record is immutable once stored. */
-export function saveOfficialAnswer(record: AnswerRecord): void {
-  const state = loadState();
-  const key = String(record.dayIndex);
-  if (state.answers[key]) return; // already answered — never overwrite
-  state.answers[key] = record;
-  saveState(state);
+export function getRoundResult(
+  dayNumber: number,
+  roundIndex: number,
+  practice: boolean
+): RoundResult | null {
+  const result = practice ? getPracticeResult(dayNumber) : getDailyResult(dayNumber);
+  return result?.rounds.find((r) => r.roundIndex === roundIndex) ?? null;
 }
 
-/** Save a practice (archive) answer. Overwrites freely. */
-export function savePracticeAnswer(record: AnswerRecord): void {
+/**
+ * Persist one finished round. Appends to the day's result; a round can only
+ * ever be written once per (mode, day, round) — retries are ignored, so a
+ * refresh can never create a second official attempt.
+ */
+export function saveRoundResult(
+  dayNumber: number,
+  round: RoundResult,
+  practice: boolean
+): void {
   const state = loadState();
-  state.practice[String(record.dayIndex)] = record;
+  const bucket = practice ? state.practice : state.daily;
+  const key = String(dayNumber);
+  const existing: DailyResult = bucket[key] ?? {
+    dayNumber,
+    rounds: [],
+    completedAt: null,
+  };
+  if (existing.rounds.some((r) => r.roundIndex === round.roundIndex)) return;
+  existing.rounds.push(round);
+  existing.rounds.sort((a, b) => a.roundIndex - b.roundIndex);
+  if (!practice && existing.rounds.length >= 3) {
+    existing.completedAt = new Date().toISOString();
+  }
+  bucket[key] = existing;
   saveState(state);
+
+  if (!practice && existing.rounds.length >= 3) {
+    unlockStreakAchievements();
+  }
 }
 
-export function computeStats(): GameStats {
-  const { answers } = loadState();
-  const records = Object.values(answers);
-  const gamesPlayed = records.length;
-  const totalPoints = records.reduce((sum, r) => sum + r.score, 0);
-  const bestScore = records.reduce((max, r) => Math.max(max, r.score), 0);
-  const perfectCount = records.filter((r) => isNearPerfect(r.distanceKm)).length;
+export function totalScoreFor(result: DailyResult | null): number {
+  return result?.rounds.reduce((sum, r) => sum + r.score, 0) ?? 0;
+}
 
+/* ── Streaks & achievements ────────────────────────────────────────────── */
+
+function completedDays(): number[] {
+  const { daily } = loadState();
+  return Object.values(daily)
+    .filter((r) => r.rounds.length >= 3)
+    .map((r) => r.dayNumber);
+}
+
+export function computeStreaks(): { current: number; longest: number } {
+  const answered = new Set(completedDays());
   const today = todayDayNumber();
-  const answered = new Set(Object.keys(answers).map(Number));
 
-  // Current streak: consecutive days ending today (or yesterday, since today
-  // may not be played yet).
-  let currentStreak = 0;
+  let current = 0;
   let start = answered.has(today) ? today : today - 1;
   while (answered.has(start)) {
-    currentStreak++;
+    current++;
     start--;
   }
 
-  // Longest streak across all answered days.
   const sorted = [...answered].sort((a, b) => a - b);
-  let longestStreak = 0;
+  let longest = 0;
   let run = 0;
   let prev = Number.NaN;
   for (const day of sorted) {
     run = day === prev + 1 ? run + 1 : 1;
     prev = day;
-    longestStreak = Math.max(longestStreak, run);
+    longest = Math.max(longest, run);
   }
+
+  return { current, longest };
+}
+
+function unlockStreakAchievements(): void {
+  const state = loadState();
+  const { current } = computeStreaks();
+  const earned = achievementsForStreak(current);
+  const fresh = earned.filter((id) => !state.achievements.includes(id));
+  if (fresh.length > 0) {
+    state.achievements.push(...fresh);
+    saveState(state);
+  }
+}
+
+/* ── Stats ─────────────────────────────────────────────────────────────── */
+
+export function computeStats(): GameStats {
+  const { daily } = loadState();
+  const results = Object.values(daily).filter((r) => r.rounds.length >= 3);
+  const gamesPlayed = results.length;
+  const dailyTotals = results.map((r) => totalScoreFor(r));
+  const totalPoints = dailyTotals.reduce((sum, s) => sum + s, 0);
+  const perfectCount = results.reduce(
+    (count, r) => count + r.rounds.filter((round) => isNearPerfect(round.distanceKm)).length,
+    0
+  );
+  const { current, longest } = computeStreaks();
 
   return {
     gamesPlayed,
     averageScore: gamesPlayed ? Math.round(totalPoints / gamesPlayed) : 0,
-    bestScore,
+    bestScore: dailyTotals.reduce((max, s) => Math.max(max, s), 0),
     totalPoints,
-    currentStreak,
-    longestStreak,
+    currentStreak: current,
+    longestStreak: longest,
     perfectCount,
   };
 }
+
+export function getAchievements(): string[] {
+  // Unlocked achievements stay unlocked even if the streak later breaks;
+  // re-check in case the stored list is stale.
+  const state = loadState();
+  const { current } = computeStreaks();
+  const earned = new Set([...state.achievements, ...achievementsForStreak(current)]);
+  return [...earned];
+}
+
+/* ── Weekly summary (local view) ───────────────────────────────────────── */
+
+export interface WeeklySummary {
+  weekStart: string;
+  totalScore: number;
+  daysCompleted: number;
+  daysRemaining: number;
+  perDay: Array<{ dayNumber: number; date: string; score: number | null }>;
+}
+
+export function computeWeeklySummary(now: Date = new Date()): WeeklySummary {
+  const state = loadState();
+  const weekStart = currentWeekStart(now);
+  const days = weekDays(weekStart);
+  const todayDate = localDateString(now);
+  const remaining = days.filter((d) => d >= todayDate).length;
+
+  const perDay = days.map((date) => {
+    const dayNumber = Object.values(state.daily).find(
+      (r) => dateFromResult(r) === date
+    )?.dayNumber;
+    const result = dayNumber ? state.daily[String(dayNumber)] : undefined;
+    return {
+      dayNumber: dayNumber ?? 0,
+      date,
+      score: result && result.rounds.length >= 3 ? totalScoreFor(result) : null,
+    };
+  });
+
+  return {
+    weekStart,
+    totalScore: perDay.reduce((sum, d) => sum + (d.score ?? 0), 0),
+    daysCompleted: perDay.filter((d) => d.score !== null).length,
+    daysRemaining: remaining,
+    perDay,
+  };
+}
+
+function dateFromResult(result: DailyResult): string {
+  // Derive the calendar date from the day number (deterministic, timezone-safe).
+  const epoch = dateFromDayString(LAUNCH_DATE);
+  epoch.setUTCDate(epoch.getUTCDate() + result.dayNumber - 1);
+  return localDateString(epoch);
+}
+
+export const ALL_ACHIEVEMENTS = ACHIEVEMENTS;

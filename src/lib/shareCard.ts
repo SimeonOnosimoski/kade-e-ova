@@ -1,17 +1,21 @@
-import type { AnswerRecord, Challenge } from "@/lib/types";
-import { formatDistance, formatScore, scoreSquares } from "./geo";
+import type { DailyResult } from "@/lib/types";
+import {
+  MAX_DAILY_SCORE,
+  dailySquares,
+  formatScore,
+  totalDailyScore,
+} from "./geo";
 
 const W = 1080;
 const H = 1350;
 
 /**
- * Renders a downloadable result card (PNG) on a canvas.
- * Wikimedia Commons sends permissive CORS headers, so the photo can be
- * drawn without tainting the canvas.
+ * Renders a downloadable daily result card (PNG) on a canvas.
+ * Deliberately contains no photo and no location names.
  */
-export async function buildCardImage(
-  record: AnswerRecord,
-  challenge: Challenge
+export async function buildDailyCardImage(
+  result: DailyResult,
+  streak: number
 ): Promise<Blob> {
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -19,97 +23,76 @@ export async function buildCardImage(
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas not supported");
 
-  // Background gradient.
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, "#101623");
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "#111827");
   grad.addColorStop(1, "#0a0d13");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // Photo panel.
-  const img = await loadImage(challenge.image.url).catch(() => null);
-  const pad = 64;
-  if (img) {
-    const photoH = 460;
-    const scale = Math.max(W / img.width, photoH / img.height);
-    const iw = img.width * scale;
-    const ih = img.height * scale;
-    ctx.save();
-    roundRect(ctx, pad, pad, W - pad * 2, photoH, 28);
-    ctx.clip();
-    ctx.drawImage(img, pad + (W - pad * 2 - iw) / 2, pad + (photoH - ih) / 2, iw, ih);
-    ctx.restore();
-  }
+  // Subtle sun rays accent (nod to the flag).
+  ctx.save();
+  ctx.globalAlpha = 0.08;
+  ctx.fillStyle = "#f2c14e";
+  ctx.beginPath();
+  ctx.arc(W / 2, 260, 340, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 
   ctx.textAlign = "center";
-  let y = img ? pad + 460 + 120 : pad + 120;
+  let y = 150;
 
-  // Title.
   ctx.fillStyle = "#eef1f6";
   ctx.font = "700 84px 'Segoe UI', system-ui, sans-serif";
   ctx.fillText("КАДЕ Е ОВА? 🇲🇰", W / 2, y);
-  y += 64;
+  y += 66;
 
-  // Day.
   ctx.fillStyle = "#8b94a3";
-  ctx.font = "500 44px 'Segoe UI', system-ui, sans-serif";
-  ctx.fillText(`Ден #${String(record.dayIndex).padStart(3, "0")}`, W / 2, y);
-  y += 140;
+  ctx.font = "600 46px 'Segoe UI', system-ui, sans-serif";
+  ctx.fillText(`ДНЕВЕН ПРЕДИЗВИК #${String(result.dayNumber).padStart(3, "0")}`, W / 2, y);
+  y += 170;
 
-  // Score.
   ctx.fillStyle = "#f2c14e";
-  ctx.font = "800 140px 'Segoe UI', system-ui, sans-serif";
-  ctx.fillText(formatScore(record.score), W / 2, y);
-  y += 56;
-  ctx.fillStyle = "#8b94a3";
-  ctx.font = "500 40px 'Segoe UI', system-ui, sans-serif";
-  ctx.fillText("од 5.000 поени", W / 2, y);
-  y += 130;
-
-  // Distance.
-  ctx.fillStyle = "#eef1f6";
-  ctx.font = "600 56px 'Segoe UI', system-ui, sans-serif";
-  ctx.fillText(`📍 ${formatDistance(record.distanceKm)} оддалеченост!`, W / 2, y);
-  y += 120;
-
-  // Squares.
-  ctx.font = "64px system-ui";
-  ctx.fillText(scoreSquares(record.score).split("").join(" "), W / 2, y);
-  y += 150;
-
-  // Footer.
+  ctx.font = "800 150px 'Segoe UI', system-ui, sans-serif";
+  ctx.fillText(formatScore(totalDailyScore(result)), W / 2, y);
+  y += 60;
   ctx.fillStyle = "#8b94a3";
   ctx.font = "500 42px 'Segoe UI', system-ui, sans-serif";
+  ctx.fillText(`од ${formatScore(MAX_DAILY_SCORE)} поени`, W / 2, y);
+  y += 160;
+
+  // Per-round breakdown.
+  ctx.font = "600 44px 'Segoe UI', system-ui, sans-serif";
+  result.rounds.forEach((round, i) => {
+    ctx.fillStyle = "#eef1f6";
+    ctx.fillText(
+      `ЛОКАЦИЈА ${i + 1}:  ${formatScore(round.score)} / 5.000`,
+      W / 2,
+      y + i * 62
+    );
+  });
+  y += result.rounds.length * 62 + 60;
+
+  // Squares.
+  ctx.font = "80px system-ui";
+  ctx.fillText(dailySquares(result.rounds.map((r) => r.score)).split("").join(" "), W / 2, y);
+  y += 140;
+
+  if (streak > 0) {
+    ctx.fillStyle = "#eef1f6";
+    ctx.font = "600 52px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText(`🔥 ${streak} ДЕНА СЕРИЈА`, W / 2, y);
+    y += 120;
+  }
+
+  ctx.fillStyle = "#8b94a3";
+  ctx.font = "500 44px 'Segoe UI', system-ui, sans-serif";
   ctx.fillText("Можеш ли подобро?", W / 2, y);
+  y += 80;
+  ctx.fillStyle = "#f2c14e";
+  ctx.font = "600 40px 'Segoe UI', system-ui, sans-serif";
+  ctx.fillText("kadeeova.mk", W / 2, y);
 
   return await toBlob(canvas);
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 
 function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {

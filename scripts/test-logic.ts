@@ -1,5 +1,5 @@
 /**
- * Logic checks for "КАДЕ Е ОВА?" — run with: npm run test:logic
+ * Logic checks for "КАДЕ Е ОВА?" v2 (three rounds/day) — run with: npm run test:logic
  * (Plain assertions; no test framework to keep the MVP lean.)
  */
 import assert from "node:assert/strict";
@@ -9,14 +9,22 @@ import {
   dayNumberFor,
   msUntilNextChallenge,
   formatCountdown,
+  weekStartFor,
+  daysRemainingInWeek,
 } from "../src/lib/daily";
-import { challengeForDayNumber } from "../src/lib/rotation";
+import {
+  dailyChallengeForDayNumber,
+  type DailyChallenge,
+} from "../src/lib/rotation";
 import { CHALLENGES, LAUNCH_DATE } from "../src/data/challenges";
 import {
+  MAX_DAILY_SCORE,
+  MAX_ROUND_SCORE,
+  HINT_PENALTIES,
   haversineKm,
   scoreForDistance,
   scoreWithHints,
-  scoreSquares,
+  dailySquares,
   formatDistance,
 } from "../src/lib/geo";
 
@@ -53,14 +61,29 @@ check("day number increments daily", () => {
   ));
   assert.equal(dayNumberFor(localDateString(next)), 2);
 });
-check("same challenge for same day number (deterministic)", () => {
-  const a = challengeForDayNumber(3);
-  const b = challengeForDayNumber(3);
-  assert.equal(a.id, b.id);
+check("same daily challenge for same day number (deterministic)", () => {
+  const a = dailyChallengeForDayNumber(3);
+  const b = dailyChallengeForDayNumber(3);
+  assert.deepEqual(a, b);
 });
-check("challenge cycles through the list", () => {
-  assert.equal(challengeForDayNumber(1).id, CHALLENGES[0].id);
-  assert.equal(challengeForDayNumber(CHALLENGES.length + 1).id, CHALLENGES[0].id);
+check("daily challenge has exactly 3 rounds", () => {
+  const day: DailyChallenge = dailyChallengeForDayNumber(1);
+  assert.equal(day.dayNumber, 1);
+  assert.equal(day.rounds.length, 3);
+});
+check("daily challenge cycles through the list", () => {
+  const groups = CHALLENGES.length / 3;
+  const d1 = dailyChallengeForDayNumber(1).rounds.map((r) => r.id);
+  assert.deepEqual(
+    dailyChallengeForDayNumber(groups + 1).rounds.map((r) => r.id),
+    d1,
+  );
+  assert.deepEqual(d1, CHALLENGES.slice(0, 3).map((c) => c.id));
+});
+check("adjacent days share no locations", () => {
+  const a = dailyChallengeForDayNumber(4).rounds.map((r) => r.id);
+  const b = dailyChallengeForDayNumber(5).rounds.map((r) => r.id);
+  assert.equal(a.filter((id) => b.includes(id)).length, 0);
 });
 check("countdown formats HH:MM:SS", () => {
   assert.equal(formatCountdown(((5 * 60 + 30) * 60 + 7) * 1000), "05:30:07");
@@ -68,6 +91,25 @@ check("countdown formats HH:MM:SS", () => {
 check("countdown is positive and under 24h", () => {
   const ms = msUntilNextChallenge(new Date(Date.UTC(2026, 5, 15, 12, 0, 0)));
   assert.ok(ms > 0 && ms <= 24 * 3600 * 1000 + 60000, `got ${ms}`);
+});
+
+console.log("Weekly cycle");
+check("weekStartFor returns the Monday of the week", () => {
+  // 2026-07-15 is a Wednesday → Monday is 2026-07-13
+  assert.equal(weekStartFor("2026-07-15"), "2026-07-13");
+  // Monday itself stays the same
+  assert.equal(weekStartFor("2026-07-13"), "2026-07-13");
+  // Sunday 2026-07-19 → same week's Monday
+  assert.equal(weekStartFor("2026-07-19"), "2026-07-13");
+});
+check("weekStartFor is Skopje-timezone based", () => {
+  // Monday 2026-07-13 22:30 UTC is already Tuesday 00:30 in Skopje
+  assert.equal(weekStartFor("2026-07-14"), "2026-07-13");
+});
+check("daysRemainingInWeek", () => {
+  // Monday → 7 days left; Sunday → 1 day left
+  assert.equal(daysRemainingInWeek(new Date(Date.UTC(2026, 6, 13, 12))), 7);
+  assert.equal(daysRemainingInWeek(new Date(Date.UTC(2026, 6, 19, 12))), 1);
 });
 
 console.log("Scoring");
@@ -78,12 +120,14 @@ check("distance Skopje→Ohrid ~ 111 km", () => {
 check("zero distance scores 5000", () => {
   assert.equal(scoreForDistance(0), 5000);
 });
-check("perfect radius scores 5000", () => {
-  assert.equal(scoreForDistance(0.1), 5000);
-});
-check("close guess (~2 km) scores well above 4000", () => {
-  const s = scoreForDistance(2);
-  assert.ok(s > 4000 && s < 5000, `got ${s}`);
+check("scoring formula matches the spec table", () => {
+  assert.equal(scoreForDistance(1), 4756);
+  assert.equal(scoreForDistance(5), 3894);
+  assert.equal(scoreForDistance(10), 3033);
+  assert.equal(scoreForDistance(20), 1839);
+  assert.equal(scoreForDistance(30), 1116);
+  assert.equal(scoreForDistance(50), 410);
+  assert.equal(scoreForDistance(100), 34);
 });
 check("city-to-city (~100 km) scores low but nonzero", () => {
   const s = scoreForDistance(100);
@@ -92,20 +136,29 @@ check("city-to-city (~100 km) scores low but nonzero", () => {
 check("across-country (~250 km) scores essentially 0", () => {
   assert.ok(scoreForDistance(250) <= 10, `got ${scoreForDistance(250)}`);
 });
-check("hint penalty subtracts 250 per hint", () => {
-  assert.deepEqual(scoreWithHints(2, 0), { baseScore: scoreForDistance(2), hintPenalty: 0, finalScore: scoreForDistance(2) });
-  const one = scoreWithHints(2, 1);
-  assert.equal(one.hintPenalty, 250);
-  assert.equal(one.finalScore, scoreForDistance(2) - 250);
+check("hint penalties are cumulative 150 / 400 / 800", () => {
+  assert.deepEqual(HINT_PENALTIES, [150, 250, 400]);
+  assert.equal(scoreWithHints(2, 0).hintPenalty, 0);
+  assert.equal(scoreWithHints(2, 1).hintPenalty, 150);
+  assert.equal(scoreWithHints(2, 2).hintPenalty, 400);
+  assert.equal(scoreWithHints(2, 3).hintPenalty, 800);
 });
-check("hint penalty never goes below 0", () => {
+check("final score = base − cumulative hint penalty", () => {
+  const r = scoreWithHints(10, 1);
+  assert.equal(r.finalScore, scoreForDistance(10) - 150);
+});
+check("hint penalty never pushes score below 0", () => {
   const r = scoreWithHints(200, 3);
   assert.equal(r.finalScore, 0);
 });
-check("score squares show bands", () => {
-  assert.equal(scoreSquares(5000), "🟩🟩🟩🟩🟩");
-  assert.equal(scoreSquares(4320), "🟩🟩🟩🟩🟨");
-  assert.equal(scoreSquares(0), "🟥🟥🟥🟥🟥");
+check("maxima: 5000 per round, 15000 per day", () => {
+  assert.equal(MAX_ROUND_SCORE, 5000);
+  assert.equal(MAX_DAILY_SCORE, 15000);
+});
+check("daily squares: one per round (🟩 ≥ 4000, 🟨 ≥ 2000)", () => {
+  assert.equal(dailySquares([5000, 4320, 0]), "🟩🟩🟥");
+  assert.equal(dailySquares([4500, 2500, 1000]), "🟩🟨🟥");
+  assert.equal(dailySquares([]), "");
 });
 check("distance formatting", () => {
   assert.equal(formatDistance(0.04), "40 m");
@@ -113,22 +166,36 @@ check("distance formatting", () => {
 });
 
 console.log("Challenge content");
-check("14 unique challenges", () => {
-  assert.equal(CHALLENGES.length >= 14, true);
+check("42 locations = 14 complete daily challenges", () => {
+  assert.equal(CHALLENGES.length, 42, `got ${CHALLENGES.length}`);
+  assert.equal(CHALLENGES.length % 3, 0);
+});
+check("challenge ids are unique", () => {
   assert.equal(new Set(CHALLENGES.map((c) => c.id)).size, CHALLENGES.length);
 });
-check("every challenge is complete", () => {
+check("every challenge is complete and inside MK bounds", () => {
   for (const c of CHALLENGES) {
-    assert.ok(c.id, `missing id: ${c.id}`);
+    assert.ok(c.id, "missing id");
     assert.ok(c.nameMk && c.nameEn);
     assert.ok(c.lat > 40.3 && c.lat < 42.6, `${c.id}: lat out of MK bounds`);
     assert.ok(c.lng > 20.2 && c.lng < 23.1, `${c.id}: lng out of MK bounds`);
     assert.ok(c.image.url.startsWith("https://upload.wikimedia.org/"), `${c.id}: bad image url`);
+    assert.ok(c.image.alt.length > 0, `${c.id}: empty alt`);
     assert.ok(c.image.author && c.image.license && c.image.sourceUrl);
     assert.equal(c.hints.length, 3);
     assert.ok(c.hints.every((h) => h.length > 0), `${c.id}: empty hint`);
     assert.ok(c.description.length > 10, `${c.id}: empty description`);
     assert.ok(c.sources.length > 0, `${c.id}: no sources`);
+  }
+});
+check("no hint reveals its own location name (spoiler check)", () => {
+  for (const c of CHALLENGES) {
+    for (const h of c.hints) {
+      assert.ok(
+        !h.includes(c.nameMk),
+        `${c.id}: hint contains the answer: ${h}`,
+      );
+    }
   }
 });
 

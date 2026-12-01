@@ -11,6 +11,7 @@ export interface ChallengeImage {
   sourceUrl: string;
 }
 
+/** One location (= one round of a daily challenge). */
 export interface Challenge {
   /** Stable unique id, e.g. "skopsko-kale". */
   id: string;
@@ -34,9 +35,10 @@ export interface Guess {
   lng: number;
 }
 
-/** A submitted (final) attempt for one daily challenge. */
-export interface AnswerRecord {
-  dayIndex: number;
+/** A submitted (final) attempt for one round. */
+export interface RoundResult {
+  roundIndex: number;
+  challengeId: string;
   guess: Guess;
   /** Number of hints that were revealed before submitting. */
   hintsUsed: number;
@@ -44,6 +46,13 @@ export interface AnswerRecord {
   score: number;
   /** ISO timestamp of the submission. */
   submittedAt: string;
+}
+
+/** All submitted rounds for one daily challenge. */
+export interface DailyResult {
+  dayNumber: number;
+  rounds: RoundResult[];
+  completedAt: string | null;
 }
 
 export interface GameStats {
@@ -54,4 +63,20 @@ export interface GameStats {
   currentStreak: number;
   longestStreak: number;
   perfectCount: number;
+}
+
+export interface DailyLeaderboardRow {
+  playerId: string;
+  displayName: string;
+  totalScore: number;
+  totalDistanceKm: number;
+  hintsUsed: number;
+  roundsCompleted: number;
+}
+
+export interface WeeklyLeaderboardRow {
+  playerId: string;
+  displayName: string;
+  totalScore: number;
+  daysCompleted: number;
 }

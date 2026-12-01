@@ -1,6 +1,6 @@
 "use client";
 
-import { HINT_PENALTY } from "@/lib/geo";
+import { HINT_PENALTIES } from "@/lib/geo";
 
 interface HintsPanelProps {
   hints: readonly [string, string, string];
@@ -33,9 +33,9 @@ export default function HintsPanel({
                 disabled={disabled}
                 className="group flex w-full items-center justify-between rounded-xl border border-dashed border-border px-3.5 py-2.5 text-sm text-fg-muted transition hover:border-accent/50 hover:text-fg"
               >
-                <span>📍 Совет {i + 1}</span>
+                <span>📍 Откриј индиција {i + 1}</span>
                 <span className="text-xs text-fg-muted/80 transition group-hover:text-accent">
-                  −{HINT_PENALTY} поени
+                  (−{HINT_PENALTIES[i]} поени)
                 </span>
               </button>
             ) : null}
