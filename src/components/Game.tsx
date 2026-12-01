@@ -9,6 +9,7 @@ import {
 import { ensurePlayer, backendMode } from "@/lib/backend";
 import { computeStreaks } from "@/lib/storage";
 import PlayFlow from "./PlayFlow";
+import PreLaunchView from "./PreLaunchView";
 import LeaderboardView from "./LeaderboardView";
 import StatsView from "./StatsView";
 import ArchiveView from "./ArchiveView";
@@ -67,7 +68,9 @@ export default function Game() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-5 sm:px-6">
-        {view === "play" && (
+        {view === "play" && (dayNumber < 1 && !inPractice ? (
+          <PreLaunchView />
+        ) : (
           <>
             {inPractice && practiceDaily ? (
               <div className="mx-auto mb-4 max-w-xl flex items-center justify-between rounded-xl bg-surface2 px-4 py-2.5 text-sm ring-1 ring-border">
@@ -107,7 +110,7 @@ export default function Game() {
               />
             )}
           </>
-        )}
+        ))}
 
         {view === "leaderboard" && <LeaderboardView />}
         {view === "stats" && <StatsView />}
@@ -156,7 +159,7 @@ function Header({
               КАДЕ Е ОВА? <span className="text-accent">🇲🇰</span>
             </span>
             <span className="hidden text-xs font-semibold text-fg-muted sm:inline">
-              Ден #{String(dayNumber).padStart(3, "0")}
+              {dayNumber < 1 ? "" : `Ден #${String(dayNumber).padStart(3, "0")}`}
             </span>
           </div>
           <span className="rounded-full bg-surface2 px-3 py-1.5 text-xs font-semibold text-fg ring-1 ring-border">

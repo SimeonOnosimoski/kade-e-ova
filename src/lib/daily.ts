@@ -82,6 +82,23 @@ export function formatCountdown(ms: number): string {
 }
 
 /**
+ * Milliseconds until the launch date's 00:00 in the challenge timezone.
+ * Returns 0 once the launch date has been reached (or passed).
+ */
+export function msUntilLaunch(now: Date = new Date()): number {
+  const [y, m, d] = LAUNCH_DATE.split("-").map(Number);
+  // Local midnight of the launch date falls between 20:00 and 23:59 UTC on
+  // the previous day depending on DST; probe candidate instants.
+  for (let hour = 20; hour <= 24; hour++) {
+    const candidate = Date.UTC(y, m - 1, d, 0, 0, 0) - (24 - hour) * 3_600_000;
+    if (candidate > now.getTime() && localDateString(new Date(candidate)) === LAUNCH_DATE) {
+      return candidate - now.getTime();
+    }
+  }
+  return 0;
+}
+
+/**
  * The Monday (YYYY-MM-DD, challenge timezone) that starts the week
  * containing the given date. Weeks run Mon 00:00 → Sun 23:59 Skopje.
  */

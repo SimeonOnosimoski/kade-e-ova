@@ -21,6 +21,7 @@ import {
   weekStartFor,
   daysRemainingInWeek,
 } from "../src/lib/daily";
+import { ROUNDS_PER_DAY } from "../src/lib/geo";
 import {
   challengeForRoundRecord,
   dailyChallengeForDayNumber,
@@ -67,6 +68,25 @@ check("localDateString handles DST boundary", () => {
 });
 check("day #1 is the launch date", () => {
   assert.equal(dayNumberFor(LAUNCH_DATE), 1);
+});
+check("LAUNCH_DATE matches the Edge Function copy (submit-round)", () => {
+  const fn = read("supabase/functions/submit-round/index.ts");
+  const clientMatch = read("src/data/challenges.ts").match(/LAUNCH_DATE = "(\d{4}-\d{2}-\d{2})"/);
+  const fnMatch = fn.match(/const LAUNCH_DATE = "(\d{4}-\d{2}-\d{2})"/);
+  assert.ok(clientMatch && fnMatch, "LAUNCH_DATE not found in one of the files");
+  assert.equal(clientMatch[1], fnMatch[1], "LAUNCH_DATE mismatch between client data and Edge Function");
+});
+check("pre-launch day numbers stay below 1 (no day-0 challenge)", () => {
+  // The day before launch must compute to day number 0; the UI guards
+  // everything < 1 with the pre-launch screen, never a playable challenge.
+  const dayBefore = new Date(Date.UTC(
+    Number(LAUNCH_DATE.slice(0, 4)), Number(LAUNCH_DATE.slice(5, 7)) - 1,
+    Number(LAUNCH_DATE.slice(8, 10)) - 1, 10
+  ));
+  const dn = dayNumberFor(localDateString(dayBefore));
+  assert.ok(dn < 1, `day before launch is ${dn}, expected < 1`);
+  const daily = dailyChallengeForDayNumber(dn);
+  assert.equal(daily.rounds.length, ROUNDS_PER_DAY); // rotation stays safe pre-launch
 });
 check("day number increments daily", () => {
   const next = new Date(Date.UTC(
@@ -182,7 +202,9 @@ check("every challenge is complete and inside MK bounds", () => {
     assert.ok(c.id && c.nameMk && c.nameEn);
     assert.ok(c.lat > 40.3 && c.lat < 42.6, `${c.id}: lat out of MK bounds`);
     assert.ok(c.lng > 20.2 && c.lng < 23.1, `${c.id}: lng out of MK bounds`);
-    assert.ok(c.image.url.startsWith("https://upload.wikimedia.org/"), `${c.id}: bad image url`);
+    assert.ok(c.image.url.startsWith("/challenges/"), `${c.id}: image url must be local /challenges/<id>.jpg`);
+    assert.ok(c.image.originalUrl.startsWith("https://upload.wikimedia.org/"), `${c.id}: missing originalUrl`);
+    assert.ok(fs.existsSync(path.join("public", c.image.url)), `${c.id}: local image file missing`);
     assert.ok(c.image.author && c.image.license && c.image.sourceUrl);
     assert.ok(c.description.length > 10, `${c.id}: empty description`);
     assert.ok(c.sources.length > 0, `${c.id}: no sources`);

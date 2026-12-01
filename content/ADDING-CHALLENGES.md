@@ -22,7 +22,8 @@
   nameEn: "English name",
   lat: 41.9973, lng: 21.428,     // проверени координати (Wikipedia/Wikidata)
   image: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/.../1920px-...",
+    url: "/challenges/unikatno-ime.jpg",   // ЛОКАЛНА датотека во public/challenges/
+    originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/.../1920px-...",
     alt: "Опис на фотографијата",
     author: "Автор",             // од страницата на датотеката
     license: "CC BY-SA 4.0",
@@ -38,8 +39,11 @@
 1. **Координатите мора да се проверени** од Wikipedia/Wikidata — никогаш не се
    погодуваат.
 2. **Фотографиите** се од Wikimedia Commons со слободна лиценца и мораат
-   реално да ја прикажуваат локацијата. Користи 1920px thumbnail (Wikimedia
-   сервира само одредени големини: 1920/1280/960).
+   реално да ја прикажуваат локацијата. Преземи ја (1920px thumbnail —
+   Wikimedia сервира само одредени големини: 1920/1280/960) и зачувај ја како
+   `public/challenges/<id>.jpg`. Полето `url` е локалната патека
+   `/challenges/<id>.jpg`, а `originalUrl` го чува далечинскиот URL
+   (атрибуција + враќање). Види `content/PHOTO-CATALOG.md`.
 3. **Нема индиции**: играта е без какви било текстуални наводоци —
    фотографијата е единствениот знак (полето `hints` не постои во шемата).
 4. **Ауторството е задолжително** — автор + лиценца + линк до страницата.
@@ -49,8 +53,9 @@
 ## Проверка пред пуштање
 
 Пушти `npm run test:logic` — ги проверува сите entries (бројот делив со 3,
-уникатни id-иња, координати во границите на Македонија, слика од
-upload.wikimedia.org, без податоци за индиции, извори).
+уникатни id-иња, координати во границите на Македонија, локална слика
+`/challenges/<id>.jpg` што физички постои во `public/challenges/`,
+`originalUrl` од upload.wikimedia.org, без податоци за индиции, извори).
 
 ## Supabase синхронизација (официјален режим)
 
@@ -58,5 +63,5 @@ upload.wikimedia.org, без податоци за индиции, извори)
 ранг-листи:
 
 ```bash
-SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run supabase:sync
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run supabase:sync
 ```

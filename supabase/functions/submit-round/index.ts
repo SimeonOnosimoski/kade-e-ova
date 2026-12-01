@@ -8,7 +8,29 @@
 //
 // Deploy: supabase functions deploy submit-round --no-verify-jwt=false
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+/**
+ * The hosted Edge Function runtime provides SUPABASE_SECRET_KEYS as a JSON
+ * dictionary of named secret keys. Only the "default" key is used, for the
+ * privileged admin client. The value is never logged or returned.
+ */
+function createAdminClient(): SupabaseClient | null {
+  const raw = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (!raw) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    const defaultKey =
+      typeof parsed === "object" && parsed !== null && "default" in parsed
+        ? (parsed as Record<string, unknown>)["default"]
+        : undefined;
+    if (typeof defaultKey !== "string" || defaultKey.length === 0) return null;
+    return createClient(Deno.env.get("SUPABASE_URL")!, defaultKey);
+  } catch {
+    // Malformed secret configuration — treated as missing, never logged.
+    return null;
+  }
+}
 
 const CORS = {
   "Access-Control-Allow-Origin": Deno.env.get("ALLOWED_ORIGIN") ?? "*",
@@ -18,7 +40,7 @@ const CORS = {
 const MAX_ROUND_SCORE = 5000;
 const SCORE_SCALE_KM = 20;
 // The day the challenge sequence started (Europe/Skopje).
-const LAUNCH_DATE = "2026-12-01";
+const LAUNCH_DATE = "2026-12-02";
 
 function skopjeDateStr(): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -52,10 +74,13 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const supabaseAdmin = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const supabaseAdmin = createAdminClient();
+    if (!supabaseAdmin) {
+      return new Response(JSON.stringify({ error: "server_configuration" }), {
+        status: 500,
+        headers: { ...CORS, "Content-Type": "application/json" },
+      });
+    }
 
     // Authenticate the player from the request JWT.
     const authHeader = req.headers.get("Authorization") ?? "";

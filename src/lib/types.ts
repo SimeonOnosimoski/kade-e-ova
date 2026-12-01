@@ -1,6 +1,8 @@
 export interface ChallengeImage {
-  /** Direct image URL (Wikimedia Commons thumbnail). */
+  /** Local image path served from /public, e.g. "/challenges/kamen-most.jpg". */
   url: string;
+  /** Original remote image URL (Wikimedia Commons) kept for attribution and restore. */
+  originalUrl: string;
   /** Alt text for accessibility. */
   alt: string;
   /** Author as stated on the Commons file page. */

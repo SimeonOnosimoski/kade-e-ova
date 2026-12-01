@@ -1,13 +1,20 @@
 /**
  * Pushes the verified challenge content from src/data/challenges.ts into
  * Supabase (daily_challenges + challenge_locations). Server-side only —
- * uses the service role key and must NEVER run in the browser.
+ * uses the secret key and must NEVER run in the browser.
  *
  * Usage:
  *   SUPABASE_URL=https://<project>.supabase.co \
- *   SUPABASE_SERVICE_ROLE_KEY=<service-role-key> \
+ *   SUPABASE_SECRET_KEY=<secret-key> \
  *   npm run supabase:sync
+ *
+ * Environment loading: a standalone Node/tsx script does not read Next.js
+ * .env.local automatically, so it is loaded explicitly via @next/env.
  */
+import { loadEnvConfig } from "@next/env";
+
+loadEnvConfig(process.cwd());
+
 import { createClient } from "@supabase/supabase-js";
 import { CHALLENGES, LAUNCH_DATE } from "../src/data/challenges";
 import { ROUNDS_PER_DAY } from "../src/lib/geo";
@@ -15,9 +22,11 @@ import { weekStartFor } from "../src/lib/daily";
 import { dateFromDayString } from "../src/lib/daily";
 
 const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const key = process.env.SUPABASE_SECRET_KEY;
 if (!url || !key) {
-  console.error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. See supabase/README.md.");
+  console.error(
+    "Set SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local (or the environment). See supabase/README.md."
+  );
   process.exit(1);
 }
 
@@ -75,7 +84,13 @@ async function upsertAll(table: string, rows: Array<Record<string, unknown>>, co
   console.log(`✓ ${table}: ${rows.length} rows`);
 }
 
-await upsertAll("daily_challenges", challenges, "day_number");
-await upsertAll("challenge_locations", locations, "day_number,round_index");
+async function main() {
+  await upsertAll("daily_challenges", challenges, "day_number");
+  await upsertAll("challenge_locations", locations, "day_number,round_index");
+  console.log(`Done. Days 1–${DAYS_TO_GENERATE} (${groupCount} unique challenges cycling).`);
+}
 
-console.log(`Done. Days 1–${DAYS_TO_GENERATE} (${groupCount} unique challenges cycling).`);
+main().catch((err: unknown) => {
+  console.error("Sync failed:", err instanceof Error ? err.message : err);
+  process.exit(1);
+});

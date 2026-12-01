@@ -4,7 +4,7 @@ import type { Challenge } from "@/lib/types";
  * First day of the daily challenge sequence (Europe/Skopje).
  * Day #1 = this date; the challenge list cycles from here.
  */
-export const LAUNCH_DATE = "2026-12-01";
+export const LAUNCH_DATE = "2026-12-02";
 
 /**
  * ── Adding a new challenge ────────────────────────────────────────────────
@@ -24,7 +24,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.996992,
     lng: 21.433071,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg/1920px-Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg",
+      url: "/challenges/kamen-most.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg/1920px-Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg",
       alt: "Камен Мост во Скопје при зајдисонце",
       author: "Adam Jones, Ph.D.",
       license: "CC BY-SA 3.0",
@@ -45,7 +46,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.7,
     lng: 20.76666667,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/LakeMavrovo.jpg/1920px-LakeMavrovo.jpg",
+      url: "/challenges/mavrovsko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/LakeMavrovo.jpg/1920px-LakeMavrovo.jpg",
       alt: "Мавровското Езеро меѓу шумовити планини",
       author: "Ishai Bar (Headrock)",
       license: "Public domain",
@@ -65,7 +67,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.60330556,
     lng: 20.59483333,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Duf_Waterfalls_in_Rostu%C5%A1e_12.JPG/1920px-Duf_Waterfalls_in_Rostu%C5%A1e_12.JPG",
+      url: "/challenges/dufski-vodopad.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Duf_Waterfalls_in_Rostu%C5%A1e_12.JPG/1920px-Duf_Waterfalls_in_Rostu%C5%A1e_12.JPG",
       alt: "Дуфскиот водопад кај Ростуше",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -88,7 +91,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.0289,
     lng: 21.335,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Bitola%2C_ulice_%C5%A0irok_Sokak.jpg/1920px-Bitola%2C_ulice_%C5%A0irok_Sokak.jpg",
+      url: "/challenges/sirok-sokak.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Bitola%2C_ulice_%C5%A0irok_Sokak.jpg/1920px-Bitola%2C_ulice_%C5%A0irok_Sokak.jpg",
       alt: "Пешачката улица Широк Сокак",
       author: "Aktron",
       license: "CC BY-SA 4.0",
@@ -109,7 +113,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.115,
     lng: 20.791,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Samuil's_Fortress_and_Ohrid_Lake.JPG/1920px-Samuil's_Fortress_and_Ohrid_Lake.JPG",
+      url: "/challenges/samoilova-tvrdina.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Samuil's_Fortress_and_Ohrid_Lake.JPG/1920px-Samuil's_Fortress_and_Ohrid_Lake.JPG",
       alt: "Самоиловата тврдина и Охридското Езеро",
       author: "Pudelek (Marcin Szala)",
       license: "CC BY-SA 3.0",
@@ -130,7 +135,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.56083333,
     lng: 20.72305556,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%BE_%D0%A2%D1%80%D0%B5%D1%81%D0%BE%D0%BD%D1%87%D0%B5_(2).jpg/1920px-%D0%92%D0%BE_%D0%A2%D1%80%D0%B5%D1%81%D0%BE%D0%BD%D1%87%D0%B5_(2).jpg",
+      url: "/challenges/tresonce.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%BE_%D0%A2%D1%80%D0%B5%D1%81%D0%BE%D0%BD%D1%87%D0%B5_(2).jpg/1920px-%D0%92%D0%BE_%D0%A2%D1%80%D0%B5%D1%81%D0%BE%D0%BD%D1%87%D0%B5_(2).jpg",
       alt: "Селото Тресонче со мијачка архитектура",
       author: "Petrovskyz",
       license: "CC BY-SA 4.0",
@@ -153,7 +159,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.0,
     lng: 21.4344,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Kale%2C_Skopje.JPG/1920px-Kale%2C_Skopje.JPG",
+      url: "/challenges/skopsko-kale.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Kale%2C_Skopje.JPG/1920px-Kale%2C_Skopje.JPG",
       alt: "Скопско Кале — тврдина на рид над Вардар",
       author: "Veraumka",
       license: "CC BY-SA 4.0",
@@ -173,7 +180,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.55222222,
     lng: 21.97555556,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Stobi.jpg/1920px-Stobi.jpg",
+      url: "/challenges/stobi.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Stobi.jpg/1920px-Stobi.jpg",
       alt: "Античкиот град Стоби",
       author: "Vaurien",
       license: "CC BY-SA 3.0 de",
@@ -193,7 +201,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.54388889,
     lng: 21.24972222,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Pe%C5%A1na_13.JPG/1920px-Pe%C5%A1na_13.JPG",
+      url: "/challenges/pesna.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Pe%C5%A1na_13.JPG/1920px-Pe%C5%A1na_13.JPG",
       alt: "Влезот на пештерата Пешна",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -215,7 +224,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.110833,
     lng: 20.788611,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ohrid%2C_North_Macedonia_Church_September_2022_-_Saint_John_the_Theologian.jpg/1920px-Ohrid%2C_North_Macedonia_Church_September_2022_-_Saint_John_the_Theologian.jpg",
+      url: "/challenges/sv-jovan-kaneo.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ohrid%2C_North_Macedonia_Church_September_2022_-_Saint_John_the_Theologian.jpg/1920px-Ohrid%2C_North_Macedonia_Church_September_2022_-_Saint_John_the_Theologian.jpg",
       alt: "Црквата Св. Јован Канео на карпа над Охридското Езеро",
       author: "Sharon Hahn Darlin",
       license: "CC BY 2.0",
@@ -236,7 +246,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.01108333,
     lng: 21.3425,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2011_Bitola%2C_Heraclea_Lyncestis_(07).jpg/1920px-2011_Bitola%2C_Heraclea_Lyncestis_(07).jpg",
+      url: "/challenges/herakleja-linkestis.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2011_Bitola%2C_Heraclea_Lyncestis_(07).jpg/1920px-2011_Bitola%2C_Heraclea_Lyncestis_(07).jpg",
       alt: "Античката Хераклеја Линкестис",
       author: "Marcin Konsek",
       license: "CC BY-SA 4.0",
@@ -257,7 +268,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.15333333,
     lng: 20.64916667,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Kalishta-monastery-complex.jpg/960px-Kalishta-monastery-complex.jpg",
+      url: "/challenges/kalishta.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Kalishta-monastery-complex.jpg/960px-Kalishta-monastery-complex.jpg",
       alt: "Манастирскиот комплекс кај Калишта",
       author: "anicapetkoska",
       license: "CC BY-SA 2.0",
@@ -280,7 +292,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.965098,
     lng: 21.394549,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Cruz_Milenaria%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_01.JPG/1920px-Cruz_Milenaria%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_01.JPG",
+      url: "/challenges/mileniumski-krst.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Cruz_Milenaria%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_01.JPG/1920px-Cruz_Milenaria%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_01.JPG",
       alt: "Милениумскиот Крст на врвот на Водно",
       author: "Diego Delso",
       license: "CC BY-SA 3.0",
@@ -301,7 +314,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.004109,
     lng: 20.957567,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Arabati_Baba_Tekke.jpg/1920px-Arabati_Baba_Tekke.jpg",
+      url: "/challenges/arabati-baba-teke.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Arabati_Baba_Tekke.jpg/1920px-Arabati_Baba_Tekke.jpg",
       alt: "Арабат Баба Теќе во Тетово",
       author: "Vaurien",
       license: "CC BY-SA 3.0 de",
@@ -321,7 +335,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.53583333,
     lng: 20.69361111,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lazaropole%2C_august_2012_(55).JPG/1920px-Lazaropole%2C_august_2012_(55).JPG",
+      url: "/challenges/lazaropole.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Lazaropole%2C_august_2012_(55).JPG/1920px-Lazaropole%2C_august_2012_(55).JPG",
       alt: "Селото Лазарополе",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -344,7 +359,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.94,
     lng: 21.3,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kanjon_Matka.jpg/1920px-Kanjon_Matka.jpg",
+      url: "/challenges/kanjon-matka.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kanjon_Matka.jpg/1920px-Kanjon_Matka.jpg",
       alt: "Кањонот Матка — стрмни карпи над мирна река",
       author: "Miljovska",
       license: "CC BY-SA 3.0",
@@ -364,7 +380,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.02351667,
     lng: 21.41873333,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Skopje_(%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5%2C_Shkupi)_-_aqueduct.JPG/1920px-Skopje_(%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5%2C_Shkupi)_-_aqueduct.JPG",
+      url: "/challenges/skopski-akvadukt.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Skopje_(%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5%2C_Shkupi)_-_aqueduct.JPG/1920px-Skopje_(%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5%2C_Shkupi)_-_aqueduct.JPG",
       alt: "Скопскиот аквадукт кај Визбегово",
       author: "Pudelek",
       license: "CC BY-SA 3.0",
@@ -385,7 +402,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.59416667,
     lng: 20.65305556,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Galichnik-View-Northern-Slope.jpg/1920px-Galichnik-View-Northern-Slope.jpg",
+      url: "/challenges/galicnik.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Galichnik-View-Northern-Slope.jpg/1920px-Galichnik-View-Northern-Slope.jpg",
       alt: "Поглед кон Галичник",
       author: "Мико",
       license: "CC BY-SA 3.0",
@@ -408,7 +426,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 40.91389,
     lng: 20.7405,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Macedonia_(Struga)_St.Naum_Monastery_(27327440830).jpg/1920px-Macedonia_(Struga)_St.Naum_Monastery_(27327440830).jpg",
+      url: "/challenges/manastir-sv-naum.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Macedonia_(Struga)_St.Naum_Monastery_(27327440830).jpg/1920px-Macedonia_(Struga)_St.Naum_Monastery_(27327440830).jpg",
       alt: "Манастирот Св. Наум на брегот на Охридското Езеро",
       author: "Güldem Üstün",
       license: "CC BY 2.0",
@@ -429,7 +448,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.06666667,
     lng: 22.18333333,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%D0%95%D0%B4%D0%BD%D0%B0_%D0%BE%D0%B4_%D0%BA%D1%83%D0%BB%D0%B8%D1%82%D0%B5_%D0%B2%D0%BE_%D0%9A%D1%80%D0%B0%D1%82%D0%BE%D0%B2%D0%BE.JPG/1920px-%D0%95%D0%B4%D0%BD%D0%B0_%D0%BE%D0%B4_%D0%BA%D1%83%D0%BB%D0%B8%D1%82%D0%B5_%D0%B2%D0%BE_%D0%9A%D1%80%D0%B0%D1%82%D0%BE%D0%B2%D0%BE.JPG",
+      url: "/challenges/kratovo.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%D0%95%D0%B4%D0%BD%D0%B0_%D0%BE%D0%B4_%D0%BA%D1%83%D0%BB%D0%B8%D1%82%D0%B5_%D0%B2%D0%BE_%D0%9A%D1%80%D0%B0%D1%82%D0%BE%D0%B2%D0%BE.JPG/1920px-%D0%95%D0%B4%D0%BD%D0%B0_%D0%BE%D0%B4_%D0%BA%D1%83%D0%BB%D0%B8%D1%82%D0%B5_%D0%B2%D0%BE_%D0%9A%D1%80%D0%B0%D1%82%D0%BE%D0%B2%D0%BE.JPG",
       alt: "Една од кулите во Кратово",
       author: "Cibrev",
       license: "CC BY-SA 4.0",
@@ -450,7 +470,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.3375,
     lng: 21.258,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/%D0%9C%D0%B5%D1%87%D0%BA%D0%B8%D0%BD_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD_(%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA)%2C_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.JPG/1920px-%D0%9C%D0%B5%D1%87%D0%BA%D0%B8%D0%BD_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD_(%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA)%2C_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.JPG",
+      url: "/challenges/mechkin-kamen.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/%D0%9C%D0%B5%D1%87%D0%BA%D0%B8%D0%BD_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD_(%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA)%2C_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.JPG/1920px-%D0%9C%D0%B5%D1%87%D0%BA%D0%B8%D0%BD_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD_(%D1%81%D0%BF%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D0%BA)%2C_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.JPG",
       alt: "Споменикот Мечкин Камен кај Крушево",
       author: "BlazeMKD86",
       license: "CC BY-SA 4.0",
@@ -473,7 +494,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.1125,
     lng: 20.791111,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Sveta-Bogorodica-Perivlepta-Ohrid-MK.jpg/1920px-Sveta-Bogorodica-Perivlepta-Ohrid-MK.jpg",
+      url: "/challenges/sv-bogorodica-perivlepta.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Sveta-Bogorodica-Perivlepta-Ohrid-MK.jpg/1920px-Sveta-Bogorodica-Perivlepta-Ohrid-MK.jpg",
       alt: "Црквата Св. Богородица Перивлепта во Охрид",
       author: "Ancienzed",
       license: "CC BY-SA 3.0",
@@ -494,7 +516,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.619459,
     lng: 20.608239,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Monastery_Sveti_Jovan_Bigorski_Church.JPG/1920px-Monastery_Sveti_Jovan_Bigorski_Church.JPG",
+      url: "/challenges/bigorski-manastir.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Monastery_Sveti_Jovan_Bigorski_Church.JPG/1920px-Monastery_Sveti_Jovan_Bigorski_Church.JPG",
       alt: "Црквата на Бигорскиот манастир",
       author: "Mazbln",
       license: "CC BY-SA 3.0",
@@ -515,7 +538,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.19827778,
     lng: 21.82816667,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Church_of_Saint_George%2C_Staro_Nagoricane%2C_Macedonia.jpg/1920px-The_Church_of_Saint_George%2C_Staro_Nagoricane%2C_Macedonia.jpg",
+      url: "/challenges/sv-djorgi-staro-nagoricane.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Church_of_Saint_George%2C_Staro_Nagoricane%2C_Macedonia.jpg/1920px-The_Church_of_Saint_George%2C_Staro_Nagoricane%2C_Macedonia.jpg",
       alt: "Црквата Св. Ѓорѓи во Старо Нагоричане",
       author: "BrankaVV",
       license: "CC BY-SA 4.0",
@@ -538,7 +562,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.33,
     lng: 21.54,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg/1920px-%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg",
+      url: "/challenges/markovi-kuli.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg/1920px-%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg",
       alt: "Маркови Кули над Прилеп",
       author: "Ehrlichkong",
       license: "CC BY-SA 4.0",
@@ -559,7 +584,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.000833,
     lng: 21.435833,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Church_of_the_Ascension_of_Christ_Skopje_2.jpg/1920px-Church_of_the_Ascension_of_Christ_Skopje_2.jpg",
+      url: "/challenges/crkva-sv-spas-skopje.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Church_of_the_Ascension_of_Christ_Skopje_2.jpg/1920px-Church_of_the_Ascension_of_Christ_Skopje_2.jpg",
       alt: "Црквата Св. Спас во Скопје",
       author: "Radosław Botev",
       license: "CC0",
@@ -580,7 +606,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.01333333,
     lng: 22.22833333,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/%D0%9F%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B5%D1%81%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%BE%D1%82_%D0%BC%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg/1920px-%D0%9F%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B5%D1%81%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%BE%D1%82_%D0%BC%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg",
+      url: "/challenges/lesnovski-manastir.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/%D0%9F%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B5%D1%81%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%BE%D1%82_%D0%BC%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg/1920px-%D0%9F%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B5%D1%81%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%BE%D1%82_%D0%BC%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg",
       alt: "Лесновскиот манастир",
       author: "Petrovskyz",
       license: "CC BY-SA 4.0",
@@ -603,7 +630,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.260278,
     lng: 22.023889,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Kokino_Observatory.jpg/1920px-Kokino_Observatory.jpg",
+      url: "/challenges/kokino.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Kokino_Observatory.jpg/1920px-Kokino_Observatory.jpg",
       alt: "Мегалитската опсерваторија Кокино",
       author: "Stojanov Ilija",
       license: "CC BY-SA 3.0",
@@ -623,7 +651,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.00194444,
     lng: 21.43541667,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Mustafa-Pasha-Mosque-Skopje.jpg/1920px-Mustafa-Pasha-Mosque-Skopje.jpg",
+      url: "/challenges/mustafa-pasina-dzamija.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Mustafa-Pasha-Mosque-Skopje.jpg/1920px-Mustafa-Pasha-Mosque-Skopje.jpg",
       alt: "Мустафа-пашина џамија во Скопје",
       author: "Svilen Enev",
       license: "CC BY-SA 3.0",
@@ -644,7 +673,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.02555556,
     lng: 20.95583333,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/%D0%A2%D0%B5%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE_%D0%9A%D0%B0%D0%BB%D0%B5_(53).JPG/1920px-%D0%A2%D0%B5%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE_%D0%9A%D0%B0%D0%BB%D0%B5_(53).JPG",
+      url: "/challenges/tetovsko-kale.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/%D0%A2%D0%B5%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE_%D0%9A%D0%B0%D0%BB%D0%B5_(53).JPG/1920px-%D0%A2%D0%B5%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%BE_%D0%9A%D0%B0%D0%BB%D0%B5_(53).JPG",
       alt: "Тетовското Кале на ридот Балтепе",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -667,7 +697,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.377363,
     lng: 21.244,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Makedonium_22.jpg/1920px-Makedonium_22.jpg",
+      url: "/challenges/makedonium.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Makedonium_22.jpg/1920px-Makedonium_22.jpg",
       alt: "Споменикот Македониум во Крушево",
       author: "Krispy1289",
       license: "CC BY-SA 4.0",
@@ -687,7 +718,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.16666667,
     lng: 20.66666667,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Drim_01.JPG/1920px-Drim_01.JPG",
+      url: "/challenges/crn-drim-struga.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Drim_01.JPG/1920px-Drim_01.JPG",
       alt: "Реката Црн Дрим низ Струга",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -707,7 +739,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.97694444,
     lng: 21.37388889,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Church_of_St._Panteleimon_(Nerezi).jpg/1920px-Church_of_St._Panteleimon_(Nerezi).jpg",
+      url: "/challenges/sv-pantelejmon-nerezi.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Church_of_St._Panteleimon_(Nerezi).jpg/1920px-Church_of_St._Panteleimon_(Nerezi).jpg",
       alt: "Црквата Св. Пантелејмон во Горно Нерези",
       author: "Dominik.Tefert at German Wikipedia",
       license: "Public domain",
@@ -730,7 +763,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.24,
     lng: 20.593,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg/1920px-Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg",
+      url: "/challenges/vevchani.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg/1920px-Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg",
       alt: "Поглед кон Вевчани",
       author: "Bgag",
       license: "CC BY-SA 3.0",
@@ -751,7 +785,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.11273611,
     lng: 20.79124444,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG/1920px-Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG",
+      url: "/challenges/plaoshnik.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG/1920px-Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG",
       alt: "Црквата Св. Климент и Пантелејмон на Плаошник",
       author: "Rašo",
       license: "CC BY-SA 3.0",
@@ -772,7 +807,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.345875,
     lng: 21.55502778,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg/1920px-Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg",
+      url: "/challenges/saat-kula-prilep.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg/1920px-Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg",
       alt: "Саат Кулата во Прилеп",
       author: "Делфина",
       license: "CC BY-SA 4.0",
@@ -795,7 +831,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 40.908889,
     lng: 20.966389,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Golem_Grad_2.jpg/1920px-Golem_Grad_2.jpg",
+      url: "/challenges/golem-grad.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Golem_Grad_2.jpg/1920px-Golem_Grad_2.jpg",
       alt: "Островот Голем Град на Преспанското Езеро",
       author: "Финч",
       license: "CC BY-SA 3.0",
@@ -815,7 +852,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 40.9,
     lng: 20.8,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ohrid_from_Galicica_National_Park_01.jpg/1920px-Ohrid_from_Galicica_National_Park_01.jpg",
+      url: "/challenges/np-galicica.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ohrid_from_Galicica_National_Park_01.jpg/1920px-Ohrid_from_Galicica_National_Park_01.jpg",
       alt: "Поглед кон Охрид од НП Галичица",
       author: "Explorer1940",
       license: "CC BY-SA 4.0",
@@ -836,7 +874,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.35,
     lng: 21.97,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/6/62/Tikvesh_lake_2.jpg",
+      url: "/challenges/tikveshko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/6/62/Tikvesh_lake_2.jpg",
       alt: "Тиквешкото Езеро на Црна Река",
       author: "Zoran dimitrusev",
       license: "CC BY-SA 3.0",
@@ -859,7 +898,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 42.000756,
     lng: 21.436955,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Skopje_OldBazaar.jpg/1920px-Skopje_OldBazaar.jpg",
+      url: "/challenges/stara-skopska-charshija.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Skopje_OldBazaar.jpg/1920px-Skopje_OldBazaar.jpg",
       alt: "Старата скопска чаршија",
       author: "Nikkyb",
       license: "Public domain",
@@ -880,7 +920,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.521,
     lng: 20.525,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Debar_Lake_1.jpg/1920px-Debar_Lake_1.jpg",
+      url: "/challenges/debarsko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Debar_Lake_1.jpg/1920px-Debar_Lake_1.jpg",
       alt: "Дебарското Езеро меѓу планини",
       author: "Mujo.babatov",
       license: "CC BY-SA 4.0",
@@ -900,7 +941,8 @@ export const CHALLENGES: Challenge[] = [
     lat: 41.21,
     lng: 22.74,
     image: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dojran_Lake_14.jpg/1920px-Dojran_Lake_14.jpg",
+      url: "/challenges/dojransko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dojran_Lake_14.jpg/1920px-Dojran_Lake_14.jpg",
       alt: "Дојранското Езеро",
       author: "Ksenija Putilin",
       license: "CC BY 2.0",

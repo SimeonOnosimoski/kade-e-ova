@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+await page.goto("http://localhost:3789/", { waitUntil: "networkidle" });
+const body = await page.locator("body").innerText();
+console.log("has pre-launch text:", body.includes("Играта започнува наскоро"));
+console.log("has launch date shown:", body.includes("02.12.2026"));
+console.log("no day-0 label:", !body.includes("Ден #000"));
+console.log("no challenge photo:", (await page.locator("img[alt]").count()) === 0);
+console.log("no submit button:", (await page.getByRole("button", { name: /Потврди/ }).count()) === 0);
+await page.screenshot({ path: "scripts/shots/prelaunch.png" });
+await browser.close();

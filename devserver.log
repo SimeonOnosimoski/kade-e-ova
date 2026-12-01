@@ -1,0 +1,19 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3457
+- Network:       http://172.25.160.1:3457
+✓ Ready in 851ms
+✓ Running next.config.ts took 66ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Cache Components enabled
+- Partial Prefetching enabled
+
+○ Compiling /dev/schedule ...
+ GET /dev/schedule 200 in 884ms (next.js: 427ms, application-code: 457ms)
+ GET /dev/schedule 200 in 132ms (next.js: 4ms, application-code: 128ms)
+ GET /dev/schedule 200 in 141ms (next.js: 3ms, application-code: 138ms)
+ GET /dev/schedule 200 in 83ms (next.js: 2ms, application-code: 81ms)
+[?25h
