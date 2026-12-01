@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import type { DailyResult, Guess, RoundResult } from "@/lib/types";
 import type { DailyChallenge } from "@/lib/rotation";
+import { challengeForRoundRecord } from "@/lib/rotation";
 import {
   getRoundResult,
   saveRoundResult,
@@ -47,25 +48,42 @@ export default function PlayFlow({
   const [result, setResult] = useState<DailyResult | null>(officialResult);
   const [guess, setGuess] = useState<Guess | null>(null);
   const [lastRecord, setLastRecord] = useState<RoundResult | null>(null);
+  /** challengeId of the result screen the player has dismissed ("Следна локација"). */
+  const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const roundsDone = result?.rounds.length ?? 0;
   const isComplete = roundsDone >= daily.rounds.length;
-  const currentRoundIndex = roundsDone;
+  /** Next PLAYABLE round — never used for the result screen's data. */
+  const playIndex = roundsDone;
 
   // The component remounts per day (see `key` in Game.tsx), so initial state
-  // covers resume; a stored practice round for the CURRENT round is derived
-  // during render. In practice mode a previously played round shows its result.
-  const storedPracticeRecord =
-    isPractice && !isComplete
-      ? getRoundResult(daily.dayNumber, currentRoundIndex, true)
-      : null;
-  const activeRecord = lastRecord ?? storedPracticeRecord;
+  // covers resume. The record shown on a result screen comes from the stored
+  // submission — NOT from the playable index — so a refresh (or a just-made
+  // submission) restores exactly that round's result. A dismissed record is
+  // filtered by its challengeId so the player advances to the next round.
+  const shownRecord =
+    [
+      lastRecord,
+      isPractice ? getRoundResult(daily.dayNumber, playIndex, true) : null,
+      !isPractice && roundsDone > 0 && !isComplete
+        ? getRoundResult(daily.dayNumber, playIndex - 1, false)
+        : null,
+    ].find((r) => r && r.challengeId !== dismissedId) ?? null;
+  const activeRecord = shownRecord;
+
+  /**
+   * The challenge belonging to the DISPLAYED result — resolved by the
+   * record's own challengeId, never by the next playable round index.
+   */
+  const shownChallenge = shownRecord
+    ? challengeForRoundRecord(daily, shownRecord)
+    : null;
 
   const submit = async () => {
     if (!guess || submitting) return;
-    const challenge = daily.rounds[currentRoundIndex];
+    const challenge = daily.rounds[playIndex];
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -74,7 +92,7 @@ export default function PlayFlow({
       if (backendMode === "official" && !isPractice) {
         const res = await submitRoundOfficial(
           daily.dayNumber,
-          currentRoundIndex,
+          playIndex,
           challenge.id,
           guess
         );
@@ -84,7 +102,7 @@ export default function PlayFlow({
         ({ score, distanceKm } = res);
       }
       const record: RoundResult = {
-        roundIndex: currentRoundIndex,
+        roundIndex: playIndex,
         challengeId: challenge.id,
         guess,
         distanceKm,
@@ -93,6 +111,7 @@ export default function PlayFlow({
       };
       saveRoundResult(daily.dayNumber, record, isPractice);
       setLastRecord(record);
+      setDismissedId(null);
       setResult((prev) => ({
         dayNumber: daily.dayNumber,
         rounds: [...(prev?.rounds ?? []).filter((r) => r.roundIndex !== record.roundIndex), record].sort(
@@ -114,10 +133,55 @@ export default function PlayFlow({
 
   const nextRound = () => {
     setGuess(null);
-    setLastRecord(null);
+    if (activeRecord) setDismissedId(activeRecord.challengeId);
   };
 
-  const currentChallenge = daily.rounds[Math.min(currentRoundIndex, daily.rounds.length - 1)];
+
+  if (activeRecord && shownChallenge) {
+    // Result screen for the SUBMITTED round only. Every piece of round data
+    // (name, photo, coordinates) comes from shownChallenge — resolved from
+    // the record's challengeId — never from the next playable round.
+    return (
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="space-y-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-lg font-bold text-fg sm:text-xl">
+              {shownChallenge.nameMk}
+            </h2>
+            <span className="text-sm font-semibold text-fg-muted">
+              Локација {shownRecord!.roundIndex + 1} / {daily.rounds.length}
+            </span>
+          </div>
+          <PhotoPanel
+            photoUrl={shownChallenge.image.url}
+            alt={shownChallenge.image.alt}
+            revealed
+            author={shownChallenge.image.author}
+            license={shownChallenge.image.license}
+            sourceUrl={shownChallenge.image.sourceUrl}
+          />
+          <div className="h-[320px] sm:h-[420px]">
+            <GameMap
+              key={`reveal-${shownChallenge.id}`}
+              guess={activeRecord.guess}
+              actual={{ lat: shownChallenge.lat, lng: shownChallenge.lng }}
+              interactive={false}
+            />
+          </div>
+        </div>
+        <div className="lg:pt-9">
+          <RoundResultPanel
+            record={activeRecord}
+            challenge={shownChallenge}
+            roundNumber={shownRecord!.roundIndex + 1}
+            totalRounds={daily.rounds.length}
+            isPractice={isPractice}
+            onNext={nextRound}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (isComplete) {
     return (
@@ -129,48 +193,7 @@ export default function PlayFlow({
     );
   }
 
-  if (activeRecord) {
-    return (
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="space-y-4">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-lg font-bold text-fg sm:text-xl">
-              {currentChallenge.nameMk}
-            </h2>
-            <span className="text-sm font-semibold text-fg-muted">
-              Локација {currentRoundIndex + 1} / {daily.rounds.length}
-            </span>
-          </div>
-          <PhotoPanel
-            photoUrl={currentChallenge.image.url}
-            alt={currentChallenge.image.alt}
-            revealed
-            author={currentChallenge.image.author}
-            license={currentChallenge.image.license}
-            sourceUrl={currentChallenge.image.sourceUrl}
-          />
-          <div className="h-[320px] sm:h-[420px]">
-            <GameMap
-              key={`reveal-${currentRoundIndex}`}
-              guess={activeRecord.guess}
-              actual={{ lat: currentChallenge.lat, lng: currentChallenge.lng }}
-              interactive={false}
-            />
-          </div>
-        </div>
-        <div className="lg:pt-9">
-          <RoundResultPanel
-            record={activeRecord}
-            challenge={currentChallenge}
-            roundNumber={currentRoundIndex + 1}
-            totalRounds={daily.rounds.length}
-            isPractice={isPractice}
-            onNext={nextRound}
-          />
-        </div>
-      </div>
-    );
-  }
+  const playChallenge = daily.rounds[playIndex];
 
   /* ---------- PLAY PHASE ---------- */
   return (
@@ -179,7 +202,7 @@ export default function PlayFlow({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-              Денешен предизвик · Локација {currentRoundIndex + 1} / {daily.rounds.length}
+              Денешен предизвик · Локација {playIndex + 1} / {daily.rounds.length}
             </p>
             <h1 className="text-lg font-bold text-fg sm:text-xl">
               Каде е ова во Македонија?
@@ -193,7 +216,7 @@ export default function PlayFlow({
                 className={`h-2.5 w-2.5 rounded-full transition ${
                   i < roundsDone
                     ? "bg-accent"
-                    : i === currentRoundIndex
+                    : i === playIndex
                       ? "bg-accent/50 ring-2 ring-accent"
                       : "bg-surface2 ring-1 ring-border"
                 }`}
@@ -205,10 +228,10 @@ export default function PlayFlow({
         {/* Pre-submission: only the photograph — no name, no coordinates,
             no description, no source link. The photo is the only clue. */}
         <PhotoPanel
-          photoUrl={currentChallenge.image.url}
+          photoUrl={playChallenge.image.url}
           alt="Загадочна локација во Македонија"
           revealed={false}
-          license={currentChallenge.image.license}
+          license={playChallenge.image.license}
         />
       </div>
 
@@ -217,7 +240,7 @@ export default function PlayFlow({
           {/* Keyed per round: a fresh map instance guarantees the previous
               round's correct marker can never survive into this round. */}
           <GameMap
-            key={`play-${currentRoundIndex}`}
+            key={`play-${playIndex}`}
             guess={guess}
             actual={null}
             interactive
@@ -231,7 +254,7 @@ export default function PlayFlow({
         >
           {submitting
             ? "Се праќа…"
-            : `Потврди го одговорот (Локација ${currentRoundIndex + 1})`}
+            : `Потврди го одговорот (Локација ${playIndex + 1})`}
         </button>
         {submitError && (
           <p className="text-center text-sm text-danger">{submitError}</p>

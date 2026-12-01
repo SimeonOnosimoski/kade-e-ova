@@ -43,3 +43,6 @@ next-env.d.ts
 
 # logs
 server.log
+
+# browser-verification artifacts
+scripts/shots/

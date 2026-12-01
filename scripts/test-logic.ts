@@ -21,7 +21,11 @@ import {
   weekStartFor,
   daysRemainingInWeek,
 } from "../src/lib/daily";
-import { dailyChallengeForDayNumber } from "../src/lib/rotation";
+import {
+  challengeForRoundRecord,
+  dailyChallengeForDayNumber,
+  type DailyChallenge,
+} from "../src/lib/rotation";
 import { CHALLENGES, LAUNCH_DATE } from "../src/data/challenges";
 import {
   MAX_DAILY_SCORE,
@@ -202,14 +206,14 @@ console.log("No-leak checks");
 check("play-phase map receives actual={null} and is keyed per round", () => {
   const playflow = read("src/components/PlayFlow.tsx");
   assert.ok(
-    playflow.includes('key={`play-${currentRoundIndex}`}'),
+    playflow.includes('key={`play-${playIndex}`}'),
     "play map must be keyed per round",
   );
   assert.ok(/actual=\{null\}/.test(playflow), "play map must receive actual={null}");
 });
 check("correct coords are passed to a map only in the reveal branch", () => {
   const playflow = read("src/components/PlayFlow.tsx");
-  const occurrences = (playflow.match(/actual=\{\{ lat: currentChallenge/g) || []).length;
+  const occurrences = (playflow.match(/actual=\{\{ lat: shownChallenge/g) || []).length;
   assert.equal(occurrences, 1, "only the round-result (post-submit) map gets coords");
 });
 check("pre-submission photo is sanitized (neutral alt, no name/source link)", () => {
@@ -285,6 +289,79 @@ check("stats count the completed day (total 8800 / 15000)", () => {
   assert.equal(stats.gamesPlayed, 1);
   assert.equal(totalScoreFor(getDailyResult(1)), 8800);
   assert.ok(stats.totalPoints >= 8800);
+});
+
+/* ── 6. Round isolation (regression: result screen must never reveal the
+       next round's correct location) ────────────────────────────────────── */
+
+console.log("Round isolation (result screen shows ONLY the submitted round)");
+const daily1: DailyChallenge = dailyChallengeForDayNumber(1);
+const [r1c, r2c, r3c] = daily1.rounds;
+
+check("Test A: round-1 result resolves round 1's challenge only", () => {
+  const shown = challengeForRoundRecord(daily1, { roundIndex: 0, challengeId: r1c.id });
+  assert.equal(shown.id, r1c.id);
+  assert.notEqual(shown.id, r2c.id, "must not show round 2");
+  assert.notEqual(shown.id, r3c.id, "must not show round 3");
+});
+check("Tests B–E: each round's record resolves its own challenge, never the next", () => {
+  daily1.rounds.forEach((c, i) => {
+    const shown = challengeForRoundRecord(daily1, { roundIndex: i, challengeId: c.id });
+    assert.equal(shown.id, c.id, `round ${i + 1} result must show round ${i + 1}`);
+    daily1.rounds.forEach((other, j) => {
+      if (j > i) assert.notEqual(shown.id, other.id, `result ${i + 1} must not reveal round ${j + 1}`);
+    });
+  });
+});
+check("a record is resolved by challengeId even after the playable index advanced", () => {
+  // Playable index is now 2, but the displayed record belongs to round 2.
+  const shown = challengeForRoundRecord(daily1, { roundIndex: 1, challengeId: r2c.id });
+  assert.equal(shown.id, r2c.id);
+  assert.notEqual(shown.id, r3c.id);
+});
+check("Test F: refresh restores the submitted round's record (official mode)", () => {
+  // Save round 1 with the REAL challenge id (fresh day slot to avoid the
+  // fake persistence rounds above).
+  const round: RoundResult = {
+    roundIndex: 0,
+    challengeId: r1c.id,
+    guess: { lat: 41.9, lng: 21.5 },
+    distanceKm: 5,
+    score: scoreForDistance(5),
+    submittedAt: new Date().toISOString(),
+  };
+  saveRoundResult(2, round, false);
+  // Simulated fresh load: the component derives the shown record from
+  // storage (playIndex - 1 = 0 after one stored round).
+  const restored = getRoundResult(2, 0, false);
+  assert.ok(restored, "result must survive a refresh");
+  const shown = challengeForRoundRecord(daily1, restored);
+  assert.equal(shown.id, r1c.id, "restored result must be round 1's");
+  assert.notEqual(shown.id, r2c.id, "round 2 must remain hidden after refresh");
+  assert.notEqual(shown.id, r3c.id, "round 3 must remain hidden after refresh");
+});
+check("PlayFlow result branch never touches the playable round", () => {
+  const pf = read("src/components/PlayFlow.tsx");
+  const resultBranch = pf.slice(
+    pf.indexOf("if (activeRecord && shownChallenge)"),
+    pf.indexOf("if (isComplete)"),
+  );
+  assert.ok(!/playIndex|playChallenge/.test(resultBranch), "result branch must not use playable round data");
+  assert.ok(resultBranch.includes("actual={{ lat: shownChallenge.lat, lng: shownChallenge.lng }}"),
+    "map must receive the submitted round's coordinates");
+  assert.ok(resultBranch.includes('key={`reveal-${shownChallenge.id}`}'),
+    "reveal map must be keyed by the submitted challenge");
+});
+check("play map starts empty and never receives coordinates", () => {
+  const pf = read("src/components/PlayFlow.tsx");
+  const playBranch = pf.slice(pf.indexOf("PLAY PHASE"));
+  assert.ok(playBranch.includes("actual={null}"), "play map must receive actual={null}");
+  assert.ok(playBranch.includes('key={`play-${playIndex}`}'), "play map must be keyed per round");
+});
+check("continue button dismisses by challengeId (advance, not replay)", () => {
+  const pf = read("src/components/PlayFlow.tsx");
+  assert.ok(pf.includes("setDismissedId(activeRecord.challengeId)"));
+  assert.ok(pf.includes("r.challengeId !== dismissedId"), "dismissed record is filtered by id");
 });
 
 console.log(`\nAll ${passed} checks passed.`);
