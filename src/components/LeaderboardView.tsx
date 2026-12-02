@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import type { DailyLeaderboardRow, WeeklyLeaderboardRow } from "@/lib/types";
 import {
-  backendMode,
   fetchDailyLeaderboard,
   fetchWeeklyLeaderboard,
   getMyPlayerId,
@@ -23,7 +22,6 @@ export default function LeaderboardView() {
   const [tab, setTab] = useState<"daily" | "weekly">("daily");
   const [dailyRows, setDailyRows] = useState<DailyLeaderboardRow[]>([]);
   const [weeklyRows, setWeeklyRows] = useState<WeeklyLeaderboardRow[]>([]);
-  const [official, setOfficial] = useState(backendMode === "official");
   const [me, setMe] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -42,7 +40,6 @@ export default function LeaderboardView() {
       if (cancelled) return;
       setDailyRows(daily.rows);
       setWeeklyRows(weekly.rows);
-      setOfficial(backendMode === "official");
       setMe(myId);
       setLoading(false);
     })();
@@ -72,23 +69,14 @@ export default function LeaderboardView() {
         ))}
       </div>
 
-      {!official && (
-        <div className="rounded-xl bg-surface2 px-4 py-3 text-sm text-fg-muted ring-1 ring-border">
-          🔒 Официјалните ранг-листи бараат поврзан Supabase backend (види
-          <code className="mx-1 rounded bg-bg px-1.5 py-0.5 text-xs">supabase/README.md</code>).
-          Долу е само твојот личен резултат — никому друг не му се прикажуваат
-          локални резултати.
-        </div>
-      )}
-
       {loading ? (
         <div className="flex justify-center py-10">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-accent" />
         </div>
       ) : tab === "daily" ? (
-        <DailyBoard rows={dailyRows} me={me} official={official} dayNumber={dayNumber} />
+        <DailyBoard rows={dailyRows} me={me} dayNumber={dayNumber} />
       ) : (
-        <WeeklyBoard rows={weeklyRows} me={me} official={official} />
+        <WeeklyBoard rows={weeklyRows} me={me} />
       )}
     </div>
   );
@@ -97,12 +85,10 @@ export default function LeaderboardView() {
 function DailyBoard({
   rows,
   me,
-  official,
   dayNumber,
 }: {
   rows: DailyLeaderboardRow[];
   me: string | null;
-  official: boolean;
   dayNumber: number;
 }) {
   return (
@@ -111,12 +97,10 @@ function DailyBoard({
         Ден #{String(dayNumber).padStart(3, "0")} · максимум{" "}
         {formatScore(MAX_DAILY_SCORE)} поени
       </h2>
-      {rows.length === 0 && official ? (
+      {rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-fg-muted">
           Сè уште нема завршени предизвици денес. Биди прв! 🚀
         </p>
-      ) : rows.length === 0 ? (
-        <LocalOnlyPlaceholder max={MAX_DAILY_SCORE} />
       ) : (
         <ul className="space-y-2">
           {rows.map((row, i) => (
@@ -152,11 +136,9 @@ function DailyBoard({
 function WeeklyBoard({
   rows,
   me,
-  official,
 }: {
   rows: WeeklyLeaderboardRow[];
   me: string | null;
-  official: boolean;
 }) {
   const summary = computeWeeklySummary();
   return (
@@ -192,12 +174,10 @@ function WeeklyBoard({
       <h2 className="text-center text-sm font-semibold text-fg-muted">
         Недела почнува {summary.weekStart} · максимум 105.000 поени
       </h2>
-      {rows.length === 0 && official ? (
+      {rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-fg-muted">
           Сè уште нема завршени денови оваа недела.
         </p>
-      ) : rows.length === 0 ? (
-        <LocalOnlyPlaceholder max={105000} />
       ) : (
         <ul className="space-y-2">
           {rows.map((row, i) => (
@@ -228,15 +208,5 @@ function WeeklyBoard({
         </ul>
       )}
     </div>
-  );
-}
-
-function LocalOnlyPlaceholder({ max }: { max: number }) {
-  return (
-    <p className="py-8 text-center text-sm text-fg-muted">
-      Официјалното рангирање не е достапно во локален режим. Твоите резултати
-      се чуваат само локално (максимум {formatScore(max)} поени) и никому
-      друг не му се прикажуваат.
-    </p>
   );
 }
