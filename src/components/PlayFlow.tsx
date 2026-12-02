@@ -30,7 +30,6 @@ interface PlayFlowProps {
   isPractice: boolean;
   /** Called when the official daily state changes (to refresh the shell). */
   onOfficialChange?: () => void;
-  streak: number;
 }
 
 /**
@@ -43,7 +42,6 @@ export default function PlayFlow({
   officialResult,
   isPractice,
   onOfficialChange,
-  streak,
 }: PlayFlowProps) {
   const [result, setResult] = useState<DailyResult | null>(officialResult);
   const [guess, setGuess] = useState<Guess | null>(null);
@@ -187,7 +185,6 @@ export default function PlayFlow({
     return (
       <DailyResultsView
         result={result!}
-        streak={streak}
         isPractice={isPractice}
       />
     );

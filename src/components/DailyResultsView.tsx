@@ -15,14 +15,12 @@ import Countdown from "./Countdown";
 
 interface DailyResultsViewProps {
   result: DailyResult;
-  streak: number;
   isPractice: boolean;
 }
 
 /** Final results screen after all three rounds are completed. */
 export default function DailyResultsView({
   result,
-  streak,
   isPractice,
 }: DailyResultsViewProps) {
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed" | "busy">("idle");
@@ -30,7 +28,7 @@ export default function DailyResultsView({
 
   const onShare = async () => {
     setShareState("busy");
-    const res = await shareResult(result, streak);
+    const res = await shareResult(result);
     if (res === "copied") {
       setShareState("copied");
       window.setTimeout(() => setShareState("idle"), 2500);
@@ -55,11 +53,6 @@ export default function DailyResultsView({
             / {formatScore(MAX_DAILY_SCORE)}
           </span>
         </div>
-        {!isPractice && (
-          <p className="mt-3 text-lg font-bold text-fg">
-            🔥 {streak} {streak === 1 ? "ден" : "дена"} серија
-          </p>
-        )}
         {isPractice && (
           <p className="mt-2 text-sm text-fg-muted">
             Практика — ова не влијае на официјалната статистика.

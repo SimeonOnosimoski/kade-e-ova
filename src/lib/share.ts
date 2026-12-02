@@ -10,29 +10,25 @@ import {
  * Builds the shareable text. Only ever called AFTER the full daily
  * challenge is completed — locations are deliberately never included.
  */
-export function buildShareText(result: DailyResult, streak: number): string {
+export function buildShareText(result: DailyResult): string {
   const day = String(result.dayNumber).padStart(3, "0");
   const scores = result.rounds.map((r) => r.score);
-  const lines = [
+  return [
     "КАДЕ Е ОВА? 🇲🇰",
     `ДНЕВЕН ПРЕДИЗВИК #${day}`,
     "",
     `⭐ ${formatScore(totalDailyScore(result))} / ${formatScore(MAX_DAILY_SCORE)}`,
     "",
     dailySquares(scores),
-  ];
-  if (streak > 0) {
-    lines.push("", `🔥 ${streak} ДЕНА СЕРИЈА`);
-  }
-  lines.push("", "Можеш ли подобро?", "kadeeova.mk");
-  return lines.join("\n");
+    "",
+    "Можеш ли подобро?",
+  ].join("\n");
 }
 
 export async function shareResult(
-  result: DailyResult,
-  streak: number
+  result: DailyResult
 ): Promise<"shared" | "copied" | "failed"> {
-  const text = buildShareText(result, streak);
+  const text = buildShareText(result);
   const title = "КАДЕ Е ОВА? 🇲🇰";
   if (typeof navigator !== "undefined" && navigator.share) {
     try {

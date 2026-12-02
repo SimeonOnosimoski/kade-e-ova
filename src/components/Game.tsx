@@ -97,7 +97,6 @@ export default function Game() {
                 daily={practiceDaily}
                 officialResult={practiceResult}
                 isPractice
-                streak={0}
               />
             ) : (
               <PlayFlow
@@ -106,7 +105,6 @@ export default function Game() {
                 officialResult={officialResult}
                 isPractice={false}
                 onOfficialChange={refreshOfficial}
-                streak={streak}
               />
             )}
           </>
