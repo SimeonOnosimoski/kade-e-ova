@@ -11,7 +11,6 @@ import {
   totalDailyScore,
 } from "@/lib/geo";
 import { shareResult } from "@/lib/share";
-import { buildDailyCardImage } from "@/lib/shareCard";
 import Countdown from "./Countdown";
 
 interface DailyResultsViewProps {
@@ -27,7 +26,6 @@ export default function DailyResultsView({
   isPractice,
 }: DailyResultsViewProps) {
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed" | "busy">("idle");
-  const [cardBusy, setCardBusy] = useState(false);
   const total = totalDailyScore(result);
 
   const onShare = async () => {
@@ -41,21 +39,6 @@ export default function DailyResultsView({
       window.setTimeout(() => setShareState("idle"), 2500);
     } else {
       setShareState("idle");
-    }
-  };
-
-  const onDownload = async () => {
-    setCardBusy(true);
-    try {
-      const blob = await buildDailyCardImage(result, streak);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `kade-e-ova-den-${String(result.dayNumber).padStart(3, "0")}.png`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } finally {
-      setCardBusy(false);
     }
   };
 
@@ -147,13 +130,6 @@ export default function DailyResultsView({
             : shareState === "failed"
               ? "Не успеа — обиди се повторно"
               : "Сподели резултат"}
-        </button>
-        <button
-          onClick={onDownload}
-          disabled={cardBusy}
-          className="rounded-xl border border-border bg-surface px-5 py-3.5 text-base font-semibold text-fg transition hover:border-accent/50 active:scale-[0.98] disabled:opacity-60"
-        >
-          {cardBusy ? "Се генерира…" : "🖼️ Преземи картичка"}
         </button>
       </div>
     </div>

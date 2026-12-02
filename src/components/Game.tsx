@@ -87,7 +87,7 @@ export default function Game() {
             ) : dailyComplete ? (
               <p className="mx-auto mb-4 max-w-xl rounded-xl bg-accent/10 px-4 py-2.5 text-center text-sm text-accent ring-1 ring-accent/30">
                 ✓ Денешниот предизвик е завршен. Резултатот е подолу — новиот
-                доаѓа во полноќ (Скопје).
+                доаѓа на полноќ.
               </p>
             ) : null}
 
