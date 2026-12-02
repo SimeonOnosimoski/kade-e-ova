@@ -47,7 +47,7 @@ export default function RoundResultPanel({
         </p>
         {isPractice && (
           <p className="mt-1 text-xs text-fg-muted">
-            Практика — ова не влијае на официјалната статистика.
+            Практика — ова не влијае врз официјалната статистика.
           </p>
         )}
       </div>

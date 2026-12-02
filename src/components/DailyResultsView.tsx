@@ -55,7 +55,7 @@ export default function DailyResultsView({
         </div>
         {isPractice && (
           <p className="mt-2 text-sm text-fg-muted">
-            Практика — ова не влијае на официјалната статистика.
+            Практика — ова не влијае врз официјалната статистика.
           </p>
         )}
       </div>
@@ -104,7 +104,7 @@ export default function DailyResultsView({
       {!isPractice && (
         <div className="rounded-2xl bg-surface px-5 py-4 text-center ring-1 ring-border">
           <p className="text-xs uppercase tracking-wider text-fg-muted">
-            Следен предизвик за
+            Следен предизвик за:
           </p>
           <p className="mt-1 text-2xl font-bold text-fg">
             <Countdown />
@@ -119,7 +119,7 @@ export default function DailyResultsView({
           className="flex-1 rounded-xl bg-accent px-5 py-3.5 text-base font-bold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
         >
           {shareState === "copied"
-            ? "Копирано во клипборд ✓"
+            ? "Копирано ✓"
             : shareState === "failed"
               ? "Не успеа — обиди се повторно"
               : "Сподели резултат"}

@@ -150,7 +150,7 @@ function WeeklyBoard({
               {formatScore(summary.totalScore)}
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              Твој неделив збир
+              Твој неделен збир
             </div>
           </div>
           <div>
@@ -158,7 +158,7 @@ function WeeklyBoard({
               {summary.daysCompleted}/7
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              Дена завршени
+              {summary.daysCompleted === 1 ? "Ден завршен" : "Дена завршени"}
             </div>
           </div>
           <div>
@@ -166,13 +166,13 @@ function WeeklyBoard({
               {summary.daysRemaining}
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              Дена до крај
+              {summary.daysRemaining === 1 ? "Ден до крај" : "Дена до крај"}
             </div>
           </div>
         </div>
       </div>
       <h2 className="text-center text-sm font-semibold text-fg-muted">
-        Недела почнува {summary.weekStart} · максимум 105.000 поени
+        Неделата почнува на {summary.weekStart} · максимум 105.000 поени
       </h2>
       {rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-fg-muted">

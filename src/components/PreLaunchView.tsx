@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatCountdown, msUntilLaunch, TIMEZONE } from "@/lib/daily";
+import { formatCountdown, msUntilLaunch } from "@/lib/daily";
 import { LAUNCH_DATE } from "@/data/challenges";
 
 /**
@@ -29,7 +29,7 @@ export default function PreLaunchView() {
           {LAUNCH_DATE.slice(8, 10)}.{LAUNCH_DATE.slice(5, 7)}.
           {LAUNCH_DATE.slice(0, 4)}
         </span>{" "}
-        во полноќ ({TIMEZONE}).
+        на полноќ.
       </p>
       <p className="mt-6 text-xs font-medium uppercase tracking-widest text-fg-muted">
         До првиот предизвик
@@ -38,7 +38,7 @@ export default function PreLaunchView() {
         {ms === null ? "--:--:--" : formatCountdown(ms)}
       </p>
       <p className="mt-6 text-xs text-fg-muted">
-        Секој ден по ред три нови локации низ Македонија. Врати се на денот на
+        Секој ден по ред, три нови локации низ Македонија. Врати се на денот на
         стартување!
       </p>
     </div>

@@ -28,10 +28,10 @@ export function scoreForDistance(distanceKm: number): number {
 
 export function roundResultMessage(score: number): string {
   if (score >= 4900) return "Перфектно! Точно сте на местото! 🎯";
-  if (score >= 4000) return "Феноменално! Скоро погодок во срцето! 🌟";
+  if (score >= 4000) return "Феноменално! Речиси совршено! 🌟";
   if (score >= 3000) return "Многу добро! Отлично познавање! 👏";
-  if (score >= 2000) return "Не лошо! Во правец сте! 🙂";
-  if (score >= 1000) return "Погодок, но на добро растојание! 🤔";
+  if (score >= 2000) return "Не е лошо! На добар пат сте! 🙂";
+  if (score >= 1000) return "Погодок, но доста далеку! 🤔";
   if (score > 0) return "Далечен погодок — следната е поблиску! 😅";
   return "Целосно промашено! Македонија е поголема отколку што изгледа! 😄";
 }
