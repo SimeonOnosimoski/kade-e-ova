@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import type { DailyResult, Guess, RoundResult } from "@/lib/types";
 import type { DailyChallenge } from "@/lib/rotation";
@@ -79,6 +79,20 @@ export default function PlayFlow({
     ? challengeForRoundRecord(daily, shownRecord)
     : null;
 
+  /**
+   * Mobile UX: whenever the PLAYING phase moves to a new location, bring the
+   * page back to the top so the new photo is immediately visible. The result
+   * screen keeps its position; scrolling happens only after it is dismissed
+   * (or when the playable round changes while no result is shown).
+   */
+  const playChallengeId = daily.rounds[playIndex]?.id;
+  const activeRecordId = activeRecord?.challengeId ?? null;
+  useEffect(() => {
+    if (!activeRecordId && playChallengeId) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [playChallengeId, activeRecordId]);
+
   const submit = async () => {
     if (!guess || submitting) return;
     const challenge = daily.rounds[playIndex];
@@ -132,6 +146,8 @@ export default function PlayFlow({
   const nextRound = () => {
     setGuess(null);
     if (activeRecord) setDismissedId(activeRecord.challengeId);
+    // Mobile UX: the next round starts at the top of the page.
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
 

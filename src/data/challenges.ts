@@ -25,12 +25,12 @@ export const CHALLENGES: Challenge[] = [
     lng: 21.433071,
     image: {
       url: "/challenges/kamen-most.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg/1920px-Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/2/2a/Skopje_%E2%80%93_Vardar_Bridge_%282017%29.jpg",
       alt: "Камен Мост во Скопје при зајдисонце",
-      author: "Adam Jones, Ph.D.",
+      author: "Julian Nyča",
       license: "CC BY-SA 3.0",
       sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Sundown_on_Kamen_Most_(Stone_Bridge)_-_Skopje_-_Macedonia.jpg",
+        "https://commons.wikimedia.org/wiki/File:Skopje_%E2%80%93_Vardar_Bridge_(2017).jpg",
     },
     description:
       "Камен Мост е мост од масивни камени блокови преку реката Вардар во Скопје, долг 214 метри и потпрен на 12 полукружни лакови. Сегашниот мост е изграден во периодот 1451–1469 година. Се смета за симбол на Скопје и го поврзува плоштадот Македонија со Старата чаршија.",
@@ -265,16 +265,16 @@ export const CHALLENGES: Challenge[] = [
     id: "kalishta",
     nameMk: "Калишта",
     nameEn: "Kališta",
-    lat: 41.15333333,
-    lng: 20.64916667,
+    lat: 41.14480556,
+    lng: 20.65038889,
     image: {
       url: "/challenges/kalishta.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Kalishta-monastery-complex.jpg/960px-Kalishta-monastery-complex.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/0/05/%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%E2%80%9E%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%BD%D0%B0_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D0%B5%D1%82%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%B0%E2%80%9C_-_%D0%9A%D0%B0%D0%BB%D0%B8%D1%88%D1%82%D0%B0.jpg",
       alt: "Манастирскиот комплекс кај Калишта",
-      author: "anicapetkoska",
-      license: "CC BY-SA 2.0",
+      author: "Kiril Simeonovski",
+      license: "CC BY-SA 4.0",
       sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Kalishta-monastery-complex.jpg",
+        "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%E2%80%9E%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%BD%D0%B0_%D0%9F%D1%80%D0%B5%D1%81%D0%B2%D0%B5%D1%82%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%B0%E2%80%9C_-_%D0%9A%D0%B0%D0%BB%D0%B8%D1%88%D1%82%D0%B0.jpg",
     },
     description:
       "Калишта е село во областа Дримкол, во Општина Струга, сместено на северозападниот брег на Охридското Езеро. Познато е по манастирот Св. Богородица, сместен веднаш до езерото.",
@@ -559,16 +559,15 @@ export const CHALLENGES: Challenge[] = [
     id: "markovi-kuli",
     nameMk: "Маркови Кули",
     nameEn: "Marko's Towers",
-    lat: 41.33,
-    lng: 21.54,
+    lat: 41.3616,
+    lng: 21.538475,
     image: {
       url: "/challenges/markovi-kuli.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg/1920px-%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/2/29/Markovi_Kuli_Prilep.JPG",
       alt: "Маркови Кули над Прилеп",
-      author: "Ehrlichkong",
-      license: "CC BY-SA 4.0",
-      sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8_%D0%9A%D1%83%D0%BB%D0%B8.jpg",
+      author: "Risto Rolevski",
+      license: "CC BY-SA 3.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Markovi_Kuli_Prilep.JPG",
     },
     description:
       "Маркови Кули е природно-утврден предел кај Прилеп. Наречени се по кралот Марко, чиешто име е поврзано со стариот утврден град на карпите.",
@@ -627,15 +626,16 @@ export const CHALLENGES: Challenge[] = [
     id: "kokino",
     nameMk: "Кокино",
     nameEn: "Kokino",
-    lat: 42.260278,
-    lng: 22.023889,
+    lat: 42.26361111,
+    lng: 21.95361111,
     image: {
       url: "/challenges/kokino.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Kokino_Observatory.jpg/1920px-Kokino_Observatory.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Ancient_observatory_Kokino%2C_Macedonia.jpg",
       alt: "Мегалитската опсерваторија Кокино",
-      author: "Stojanov Ilija",
-      license: "CC BY-SA 3.0",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Kokino_Observatory.jpg",
+      author: "BrankaVV",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Ancient_observatory_Kokino%2C_Macedonia.jpg",
     },
     description:
       "Кокино е бронзено време археолошко наоѓалиште и древна опсерваторија во североисточниот дел на земјата, старо околу 3.800 години. Откриено е во 2001 година и е меѓу најстарите мегалитски опсерватории во светот.",
@@ -694,15 +694,16 @@ export const CHALLENGES: Challenge[] = [
     id: "makedonium",
     nameMk: "Македониум",
     nameEn: "Makedonium (Kruševo)",
-    lat: 41.377363,
-    lng: 21.244,
+    lat: 41.3774,
+    lng: 21.2484,
     image: {
       url: "/challenges/makedonium.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Makedonium_22.jpg/1920px-Makedonium_22.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fe/%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%83%D0%BC_-_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.jpg",
       alt: "Споменикот Македониум во Крушево",
-      author: "Krispy1289",
-      license: "CC BY-SA 4.0",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Makedonium_22.jpg",
+      author: "Марјан Петковски",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%83%D0%BC_-_%D0%9A%D1%80%D1%83%D1%88%D0%B5%D0%B2%D0%BE.jpg",
     },
     description:
       "Македониум е споменик посветен на борците од Илинденското востание од 1903 година. Се наоѓа на рид над Крушево, градот на Крушевската република, и е отворен во 1974 година.",
@@ -760,16 +761,15 @@ export const CHALLENGES: Challenge[] = [
     id: "vevchani",
     nameMk: "Вевчани",
     nameEn: "Vevčani",
-    lat: 41.24,
-    lng: 20.593,
+    lat: 41.24027778,
+    lng: 20.59305556,
     image: {
       url: "/challenges/vevchani.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg/1920px-Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Vevcani-panorama.jpg",
       alt: "Поглед кон Вевчани",
-      author: "Bgag",
-      license: "CC BY-SA 3.0",
-      sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Vevchani_Village_%D0%92%D0%B5%D0%B2%D1%87%D0%B0%D0%BD%D0%B8.jpg",
+      author: "MacedonianBoy at English Wikipedia",
+      license: "CC BY 3.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Vevcani-panorama.jpg",
     },
     description:
       "Вевчани е село во Општина Струга, сместено во подножјето на планината Јабланица. Познато е по Вевчанските извори и по карневалот што се одржува секоја година на 13 и 14 јануари.",
@@ -786,12 +786,12 @@ export const CHALLENGES: Challenge[] = [
     lng: 20.79124444,
     image: {
       url: "/challenges/plaoshnik.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG/1920px-Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/2/23/Sv._Kliment_i_Pantelejmon_na_Plao%C5%A1nik_%2810%29.JPG",
       alt: "Црквата Св. Климент и Пантелејмон на Плаошник",
       author: "Rašo",
       license: "CC BY-SA 3.0",
       sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Sv._Kliment_i_Pantelejmon_Plao%C5%A1nik_01.JPG",
+        "https://commons.wikimedia.org/wiki/File:Sv._Kliment_i_Pantelejmon_na_Plao%C5%A1nik_(10).JPG",
     },
     description:
       "Плаошник е месност на јужната страна од ридот на стариот град Охрид, на околу 250 метри јужно од Самоиловата тврдина. На неа се наоѓа црквата Св. Климент и Пантелејмон.",
@@ -875,12 +875,12 @@ export const CHALLENGES: Challenge[] = [
     lng: 21.97,
     image: {
       url: "/challenges/tikveshko-ezero.jpg",
-      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/6/62/Tikvesh_lake_2.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/c/c5/%D0%A2%D0%B8%D0%BA%D0%B2%D0%B5%D1%88%D0%BA%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE_%D0%BE%D0%B4_%D0%9E%D1%80%D0%BB%D0%BE%D0%B2_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD.jpg",
       alt: "Тиквешкото Езеро на Црна Река",
-      author: "Zoran dimitrusev",
-      license: "CC BY-SA 3.0",
+      author: "IMarkovacev",
+      license: "CC BY-SA 4.0",
       sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Tikvesh_lake_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D0%BA%D0%B2%D0%B5%D1%88%D0%BA%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE_%D0%BE%D0%B4_%D0%9E%D1%80%D0%BB%D0%BE%D0%B2_%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD.jpg",
     },
     description:
       "Тиквешкото Езеро е вештачко езеро на Црна Река, на 12 километри југозападно од Кавадарци. Настанато е во 1968 година со брана висока 104 метри.",
@@ -1155,6 +1155,208 @@ export const CHALLENGES: Challenge[] = [
     sources: [
       "https://mk.wikipedia.org/wiki/Осоговски_манастир",
       "https://commons.wikimedia.org/wiki/File:Monastery_of_St._Joakim_Osogovski_08.jpg",
+    ],
+  },
+
+  /* ── Ден 18 ────────────────────────────────────────────────────────── */
+  {
+    id: "plostad-makedonija-skopje",
+    nameMk: "Плоштад Македонија — Скопје",
+    nameEn: "Macedonia Square, Skopje",
+    lat: 41.996123,
+    lng: 21.431698,
+    image: {
+      url: "/challenges/plostad-makedonija-skopje.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/6/67/Plaza_de_Macedonia%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_70.JPG",
+      alt: "Плоштадот Македонија во Скопје",
+      author: "Diego Delso",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Plaza_de_Macedonia%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_70.JPG",
+    },
+    description:
+      "Плоштадот Македонија е централниот плоштад на Скопје, на десниот брег на Вардар спроти Камениот мост. Познат е по големиот споменик „Воин на коњ“ и фонтаната во неговата основа.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Macedonia_Square,_Skopje",
+      "https://commons.wikimedia.org/wiki/File:Plaza_de_Macedonia%2C_Skopie%2C_Macedonia%2C_2014-04-17%2C_DD_70.JPG",
+    ],
+  },
+  {
+    id: "kolesinski-vodopad",
+    nameMk: "Колешински водопад",
+    nameEn: "Kolešino Waterfall",
+    lat: 41.36861111,
+    lng: 22.80694444,
+    image: {
+      url: "/challenges/kolesinski-vodopad.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/3/39/Kole%C5%A1ino_Waterfall_2018_%281%29.jpg",
+      alt: "Колешинскиот водопад на Беласица",
+      author: "Тиверополник",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Kole%C5%A1ino_Waterfall_2018_(1).jpg",
+    },
+    description:
+      "Колешинскиот водопад се наоѓа на планината Беласица, кај селото Колешино во Струмичко. Водата паѓа по карпести тераси во шумска околина и е омилена излетничка цел во југоисточниот дел на земјата.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Колешински_Водопад",
+      "https://commons.wikimedia.org/wiki/File:Kole%C5%A1ino_Waterfall_2018_(1).jpg",
+    ],
+  },
+  {
+    id: "manastir-zrze",
+    nameMk: "Манастир Зрзе",
+    nameEn: "Zrze Monastery",
+    lat: 41.52138889,
+    lng: 21.34166667,
+    image: {
+      url: "/challenges/manastir-zrze.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/6/62/%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%97%D1%80%D0%B7%D0%B5_-_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B8_%D0%BF%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4.JPG",
+      alt: "Манастирот Зрзе кај Прилеп",
+      author: "Андреја Котески",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%97%D1%80%D0%B7%D0%B5_-_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B8_%D0%BF%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4.JPG",
+    },
+    description:
+      "Манастирот Зрзе е посветен на Преображението Христово и се наоѓа на карпеста висорамнина кај Прилеп. Познат е по средновековната црква со вредни фрески и по впечатливиот поглед кон Пелагонија.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Zrze_Monastery",
+      "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%97%D1%80%D0%B7%D0%B5_-_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B8_%D0%BF%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4.JPG",
+    ],
+  },
+
+  /* ── Ден 19 ────────────────────────────────────────────────────────── */
+  {
+    id: "saat-kula-bitola",
+    nameMk: "Саат-кула — Битола",
+    nameEn: "Clock Tower, Bitola",
+    lat: 41.03083333,
+    lng: 21.33388889,
+    image: {
+      url: "/challenges/saat-kula-bitola.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/2/2c/%D0%A1%D0%B0%D1%85%D0%B0%D1%82_%D0%BA%D1%83%D0%BB%D0%B0_%D0%B2%D0%BE_%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0_%28Clock_tower%2C_Bitola%29.jpg",
+      alt: "Саат-кулата во Битола",
+      author: "Petar Milošević",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D1%85%D0%B0%D1%82_%D0%BA%D1%83%D0%BB%D0%B0_%D0%B2%D0%BE_%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0_(Clock_tower%2C_Bitola).jpg",
+    },
+    description:
+      "Саат-кулата во Битола е изградена во XIX век и се издига над старата чаршија. Таа е еден од препознатливите симболи на градот и на културното наследство од османлискиот период.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Clock_Tower_(Bitola)",
+      "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D1%85%D0%B0%D1%82_%D0%BA%D1%83%D0%BB%D0%B0_%D0%B2%D0%BE_%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0_(Clock_tower%2C_Bitola).jpg",
+    ],
+  },
+  {
+    id: "kozjak-ezero",
+    nameMk: "Езеро Козјак",
+    nameEn: "Lake Kozjak",
+    lat: 41.8116,
+    lng: 21.1661,
+    image: {
+      url: "/challenges/kozjak-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/2/21/Kozjak_lake.jpg",
+      alt: "Езерото Козјак на реката Треска",
+      author: "Geograf208",
+      license: "CC BY-SA 4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Kozjak_lake.jpg",
+    },
+    description:
+      "Езерото Козјак е вештачко акумулационо езеро на реката Треска, во северозападниот дел на земјата. Сместено е длабоко меѓу ридови и е едно од најголемите вештачки езера во Македонија.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Козјак_(езеро)",
+      "https://commons.wikimedia.org/wiki/File:Kozjak_lake.jpg",
+    ],
+  },
+  {
+    id: "trpejca",
+    nameMk: "Трпејца",
+    nameEn: "Trpejca",
+    lat: 40.96,
+    lng: 20.78361111,
+    image: {
+      url: "/challenges/trpejca.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d5/%D0%A2%D1%80%D0%BF%D0%B5%D1%98%D1%86%D0%B0_%D1%81%D0%BE_%D0%9E%D1%85%D1%80%D0%B8%D0%B4%D1%81%D0%BA%D0%BE%D1%82%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+      alt: "Селото Трпејца на Охридското Езеро",
+      author: "Kiril Simeonovski",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BF%D0%B5%D1%98%D1%86%D0%B0_%D1%81%D0%BE_%D0%9E%D1%85%D1%80%D0%B8%D0%B4%D1%81%D0%BA%D0%BE%D1%82%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+    },
+    description:
+      "Трпејца е мало рибарско село на источниот брег на Охридското Езеро, во подножјето на Галичица. Познато е по старите куќи, тесните улички и каменитата плажа веднаш до езерото.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Trpejca",
+      "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BF%D0%B5%D1%98%D1%86%D0%B0_%D1%81%D0%BE_%D0%9E%D1%85%D1%80%D0%B8%D0%B4%D1%81%D0%BA%D0%BE%D1%82%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+    ],
+  },
+
+  /* ── Ден 20 ────────────────────────────────────────────────────────── */
+  {
+    id: "prespansko-ezero",
+    nameMk: "Преспанско Езеро",
+    nameEn: "Lake Prespa",
+    lat: 40.9,
+    lng: 21.05,
+    image: {
+      url: "/challenges/prespansko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/4/47/Beautiful_Prespa_lake.JPG",
+      alt: "Преспанското Езеро со островот Голем Град",
+      author: "Dodi mk",
+      license: "CC BY-SA 4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Beautiful_Prespa_lake.JPG",
+    },
+    description:
+      "Преспанското Езеро е големо тектонско езеро што го делат Македонија, Албанија и Грција. На македонскиот брег се наоѓа островот Голем Град, а езерото е опкружено со планините Галичица и Пелистер.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Lake_Prespa",
+      "https://commons.wikimedia.org/wiki/File:Beautiful_Prespa_lake.JPG",
+    ],
+  },
+  {
+    id: "spomenik-sloboda-kocani",
+    nameMk: "Споменик на слободата — Кочани",
+    nameEn: "Freedom Monument, Kočani",
+    lat: 41.91888889,
+    lng: 22.40694444,
+    image: {
+      url: "/challenges/spomenik-sloboda-kocani.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Monument_to_Freedom_in_Kocani_05.JPG",
+      alt: "Споменикот на слободата во Кочани",
+      author: "Rašo",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Monument_to_Freedom_in_Kocani_05.JPG",
+    },
+    description:
+      "Споменикот на слободата во Кочани е подигнат во спомен на борците од овој крај. Сместен е во централното градско подрачје и е еден од препознатливите обележја на Кочани.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Споменик_на_слободата_(Кочани)",
+      "https://commons.wikimedia.org/wiki/File:Monument_to_Freedom_in_Kocani_05.JPG",
+    ],
+  },
+  {
+    id: "pelisterski-oci",
+    nameMk: "Пелистерски Очи",
+    nameEn: "Pelister Eyes",
+    lat: 40.96777778,
+    lng: 21.20472222,
+    image: {
+      url: "/challenges/pelisterski-oci.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fa/%D0%93%D0%BE%D0%BB%D0%B5%D0%BC%D0%BE_%D0%9F%D0%B5%D0%BB%D0%B8%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+      alt: "Големото Езеро на Пелистер",
+      author: "Sentimentalna",
+      license: "CC0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%B5%D0%BC%D0%BE_%D0%9F%D0%B5%D0%BB%D0%B8%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+    },
+    description:
+      "Пелистерските Очи се леднички езера на планината Баба, во Националниот парк Пелистер. Големото Езеро се наоѓа на околу 2.218 метри надморска височина и е позната планинарска цел.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Пелистерски_Очи",
+      "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%B5%D0%BC%D0%BE_%D0%9F%D0%B5%D0%BB%D0%B8%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE_%D0%95%D0%B7%D0%B5%D1%80%D0%BE.jpg",
     ],
   },
 ];
