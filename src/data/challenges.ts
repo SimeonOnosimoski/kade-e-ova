@@ -956,4 +956,205 @@ export const CHALLENGES: Challenge[] = [
       "https://commons.wikimedia.org/wiki/File:Dojran_Lake_14.jpg",
     ],
   },
+
+  /* ── Ден 15 ────────────────────────────────────────────────────────── */
+  {
+    id: "anticki-teatar-ohrid",
+    nameMk: "Антички театар — Охрид",
+    nameEn: "Ancient Theatre of Ohrid",
+    lat: 41.114711,
+    lng: 20.793894,
+    image: {
+      url: "/challenges/anticki-teatar-ohrid.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/6/62/Ancient_Macedonian_Theatre_of_Ohrid_1.jpg",
+      alt: "Античкиот театар во Охрид",
+      author: "kallerna",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Ancient_Macedonian_Theatre_of_Ohrid_1.jpg",
+    },
+    description:
+      "Античкиот театар во Охрид е хеленистички амфитеатар изграден околу 200 година пред н.е., вкопан во ридот под Самоиловата тврдина. Откриен и реставриран во XX век, денес се користи за концерти и фестивали како Охридско лето.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Ancient_Theatre_of_Ohrid",
+      "https://commons.wikimedia.org/wiki/File:Ancient_Macedonian_Theatre_of_Ohrid_1.jpg",
+    ],
+  },
+  {
+    id: "sarena-dzamija-tetovo",
+    nameMk: "Шарена џамија — Тетово",
+    nameEn: "Šarena (Painted) Mosque, Tetovo",
+    lat: 42.00583333,
+    lng: 20.96666667,
+    image: {
+      url: "/challenges/sarena-dzamija-tetovo.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Alaca_Cami%2C_exterior_view%2C_July_2025-2.jpg",
+      alt: "Шарената џамија во Тетово",
+      author: "Sezenkerem",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Alaca_Cami%2C_exterior_view%2C_July_2025-2.jpg",
+    },
+    description:
+      "Шарената (Алаџа) џамија во Тетово е изградена во 1438 година, а обновена во 1833 година од Абдурахман-паша. Позната е по шарениот украс на фасадата и внатрешноста, изведен со природни бои.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Šarena_Mosque",
+      "https://commons.wikimedia.org/wiki/File:Alaca_Cami%2C_exterior_view%2C_July_2025-2.jpg",
+    ],
+  },
+  {
+    id: "kuklica",
+    nameMk: "Камени Кукли (Куклица)",
+    nameEn: "Kuklica Stone Dolls",
+    lat: 42.1052,
+    lng: 22.0551,
+    image: {
+      url: "/challenges/kuklica.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/1/17/Stone_dolls_%28Kuklica%2C_Kratovo%29_12.jpg",
+      alt: "Камените кукли кај Куклица",
+      author: "Geograf208",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Stone_dolls_(Kuklica%2C_Kratovo)_12.jpg",
+    },
+    description:
+      "Камените кукли кај Куклица се природни карпести столбови настанати со ерозија на вулкански туф. Според месната легенда тие се скаменета свадба, а локалитетот е меѓу најпознатите природни знаменитости во Кратовско.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Камени_Кукли",
+      "https://commons.wikimedia.org/wiki/File:Stone_dolls_(Kuklica%2C_Kratovo)_12.jpg",
+    ],
+  },
+
+  /* ── Ден 16 ────────────────────────────────────────────────────────── */
+  {
+    id: "sv-sofija-ohrid",
+    nameMk: "Црква „Св. Софија“ — Охрид",
+    nameEn: "Church of Saint Sophia, Ohrid",
+    lat: 41.11208889,
+    lng: 20.79411389,
+    image: {
+      url: "/challenges/sv-sofija-ohrid.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Ohrid%2C_Church_of_Saint_Sophia_101_8204.jpg",
+      alt: "Црквата Св. Софија во Охрид",
+      author: "Alex Iva",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Ohrid%2C_Church_of_Saint_Sophia_101_8204.jpg",
+    },
+    description:
+      "Црквата „Св. Софија“ во Охрид е изградена во XI век како катедрала, а подоцна била претворена во џамија во време на османлиското владеење. Позната е по средновековните фрески и по архитектурата со три кораби.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Church_of_Saint_Sophia,_Ohrid",
+      "https://commons.wikimedia.org/wiki/File:Ohrid%2C_Church_of_Saint_Sophia_101_8204.jpg",
+    ],
+  },
+  {
+    id: "smolarski-vodopad",
+    nameMk: "Смоларски водопад",
+    nameEn: "Smolare Waterfall",
+    lat: 41.36527778,
+    lng: 22.89916667,
+    image: {
+      url: "/challenges/smolarski-vodopad.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Smolarski_vodopad_18.JPG",
+      alt: "Смоларскиот водопад на Беласица",
+      author: "Rašo",
+      license: "CC BY-SA 3.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Smolarski_vodopad_18.JPG",
+    },
+    description:
+      "Смоларскиот водопад се наоѓа на планината Беласица, кај селото Смолари во Струмичко. Висок е околу 39 метри и е еден од највпечатливите природни водопади во земјата.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Smolare_Falls",
+      "https://commons.wikimedia.org/wiki/File:Smolarski_vodopad_18.JPG",
+    ],
+  },
+  {
+    id: "manastir-treskavec",
+    nameMk: "Манастир Трескавец",
+    nameEn: "Treskavec Monastery",
+    lat: 41.40401667,
+    lng: 21.53826111,
+    image: {
+      url: "/challenges/manastir-treskavec.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/3/35/Treskavec_Monastery_02.jpg",
+      alt: "Манастирот Трескавец над Прилеп",
+      author: "Geoff Wong",
+      license: "CC BY 2.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Treskavec_Monastery_02.jpg",
+    },
+    description:
+      "Манастирот Трескавец лежи високо на падините на планината Златоврв над Прилеп. Основан е во средниот век, а неговата главна црква е посветена на Успението на Пресвета Богородица и е позната по средновековните фрески.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Treskavec_Monastery",
+      "https://commons.wikimedia.org/wiki/File:Treskavec_Monastery_02.jpg",
+    ],
+  },
+
+  /* ── Ден 17 ────────────────────────────────────────────────────────── */
+  {
+    id: "carevi-kuli-strumica",
+    nameMk: "Цареви кули — Струмица",
+    nameEn: "Tsar's Towers (Strumica Fortress)",
+    lat: 41.4323,
+    lng: 22.6298,
+    image: {
+      url: "/challenges/carevi-kuli-strumica.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Czar%27s_Tower_in_Strumica%2C_Macedonia.JPG",
+      alt: "Царевите кули над Струмица",
+      author: "Тиверополник",
+      license: "CC BY-SA 3.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Czar%27s_Tower_in_Strumica%2C_Macedonia.JPG",
+    },
+    description:
+      "Царевите кули се остатоци од средновековната тврдина на ридот над Струмица. Локалитетот содржи слоеви од доцноантичко време и средниот век, а името се поврзува со царот Самуил.",
+    sources: [
+      "https://en.wikipedia.org/wiki/Strumica_Fortress",
+      "https://commons.wikimedia.org/wiki/File:Czar%27s_Tower_in_Strumica%2C_Macedonia.JPG",
+    ],
+  },
+  {
+    id: "berovsko-ezero",
+    nameMk: "Беровско Езеро",
+    nameEn: "Berovo Lake",
+    lat: 41.669,
+    lng: 22.906,
+    image: {
+      url: "/challenges/berovsko-ezero.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Berovo_Lake.jpg",
+      alt: "Беровското Езеро",
+      author: "Krste Vertigo",
+      license: "CC BY-SA 3.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Berovo_Lake.jpg",
+    },
+    description:
+      "Беровското Езеро е вештачко акумулационо езеро на реката Брегалница над градот Берово. Опкружено со шума, тоа е популарно место за риболов и прошетки.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Беровско_Езеро",
+      "https://commons.wikimedia.org/wiki/File:Berovo_Lake.jpg",
+    ],
+  },
+  {
+    id: "joakim-osogovski",
+    nameMk: "Манастир „Св. Јоаким Осоговски“",
+    nameEn: "Joakim Osogovski Monastery",
+    lat: 42.20861111,
+    lng: 22.36222222,
+    image: {
+      url: "/challenges/joakim-osogovski.jpg",
+      originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fb/Monastery_of_St._Joakim_Osogovski_08.jpg",
+      alt: "Осоговскиот манастир Св. Јоаким",
+      author: "Explorer1940",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Monastery_of_St._Joakim_Osogovski_08.jpg",
+    },
+    description:
+      "Осоговскиот манастир „Св. Јоаким Осоговски“ е сместен на планината Осогово над Крива Паланка. Основан е во средниот век и е познат по средновековната црква и по мирната планинска околина.",
+    sources: [
+      "https://mk.wikipedia.org/wiki/Осоговски_манастир",
+      "https://commons.wikimedia.org/wiki/File:Monastery_of_St._Joakim_Osogovski_08.jpg",
+    ],
+  },
 ];

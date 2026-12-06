@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:logic": "tsx scripts/test-logic.ts",
+    "verify:photos": "node scripts/verify-photos.mjs",
+    "catalog:gen": "npx tsx scripts/gen-catalog.ts",
     "supabase:sync": "tsx scripts/sync-challenges.ts"
   },
   "dependencies": {

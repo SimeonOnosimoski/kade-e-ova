@@ -24,6 +24,9 @@ const NAMES = [
   ["Вевчани", "Плаошник", "Саат Кула"],
   ["Голем Град", "Галичица", "Тиквешко Езеро"],
   ["чаршија", "Дебарско Езеро", "Дојранско Езеро"],
+  ["Антички театар", "Шарена џамија", "Камени Кукли"],
+  ["Св. Софија", "Смоларски водопад", "Трескавец"],
+  ["Цареви кули", "Беровско Езеро", "Јоаким Осоговски"],
 ];
 
 let failures = 0;
@@ -49,7 +52,7 @@ const header = await bodyText();
 const m = header.match(/Ден #(\d+)/);
 const dn = m ? Number(m[1]) : NaN;
 const group = Number.isFinite(dn)
-  ? (((dn - 1) % 14) + 14) % 14
+  ? (((dn - 1) % NAMES.length) + NAMES.length) % NAMES.length
   : NaN;
 const names = Number.isFinite(group) ? NAMES[group] : null;
 console.log(`Active day: #${dn} → round names: ${names ? names.join(" / ") : "unknown"}`);

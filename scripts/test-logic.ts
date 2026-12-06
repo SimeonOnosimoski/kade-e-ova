@@ -5,7 +5,7 @@
  * Sections:
  *  1. Timezone / daily + weekly selection
  *  2. Scoring (distance only — no hints, no bonuses)
- *  3. Challenge content (42 locations, no hint data)
+ *  3. Challenge content (locations, no hint data)
  *  4. No-leak source checks (UI never receives answer data pre-submit)
  *  5. Persistence (simulated localStorage: one attempt, resume, no replay)
  */
@@ -190,9 +190,9 @@ check("distance formatting", () => {
 /* ── 3. Challenge content ──────────────────────────────────────────────── */
 
 console.log("Challenge content");
-check("42 locations = 14 complete daily challenges", () => {
-  assert.equal(CHALLENGES.length, 42);
-  assert.equal(CHALLENGES.length % 3, 0);
+check(`${CHALLENGES.length} locations form complete daily challenges`, () => {
+  assert.equal(CHALLENGES.length % ROUNDS_PER_DAY, 0);
+  assert.ok(CHALLENGES.length >= ROUNDS_PER_DAY, "at least one complete day");
 });
 check("challenge ids are unique", () => {
   assert.equal(new Set(CHALLENGES.map((c) => c.id)).size, CHALLENGES.length);
