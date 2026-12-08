@@ -43,6 +43,11 @@ next-env.d.ts
 
 # logs
 server.log
+devserver.log
+*.log
+
+# supabase CLI local state (project ids, versions)
+supabase/.temp/
 
 # browser-verification artifacts
 scripts/shots/

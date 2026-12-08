@@ -1,5 +1,5 @@
 {
-  "name": "3aaa7f62-6062-45fb-a590-36162a73ea3a",
+  "name": "kade-e-ova",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:logic": "tsx scripts/test-logic.ts",
+    "photos:download": "node scripts/download-photos.mjs",
     "verify:photos": "node scripts/verify-photos.mjs",
     "catalog:gen": "npx tsx scripts/gen-catalog.ts",
     "supabase:sync": "tsx scripts/sync-challenges.ts"

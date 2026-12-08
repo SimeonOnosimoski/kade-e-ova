@@ -8,6 +8,7 @@
 
 ```bash
 npm install
+npm run photos:download   # прв пат: презема фотографии од Wikimedia Commons во public/challenges/
 npm run dev        # развоен сервер на http://localhost:3000
 npm run build      # производствена градба (Turbopack)
 npm run start      # производствен сервер
@@ -44,12 +45,12 @@ npm run test:logic # проверки на логиката (timezone, поен�
    `supabase functions deploy submit-round --project-ref <REF>` (после
    `supabase login`).
 5. Синхронизирај ги предизвиците во базата:
-   `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run supabase:sync`.
-6. Постави `.env.local`:
+   `SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run supabase:sync`.
+6. Копирај `.env.example` во `.env.local` и пополни:
 
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://<REF>.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable key>
    ```
 
 Повеќе детали (безбедносен модел, шема, пријателски предизвици): види
@@ -79,7 +80,6 @@ src/
     backend.ts          ← локален/официјален режим, праќање, ранг-листи
     supabase.ts         ← опционален Supabase клиент (NEXT_PUBLIC_* променливи)
     share.ts            ← текст за споделување (Web Share API / клипборд)
-    shareCard.ts        ← PNG картичка за споделување (canvas)
   components/           ← Game (shell), PlayFlow (3 рунди), GameMap (Leaflet),
                            PhotoPanel, RoundResultPanel,
                            DailyResultsView, LeaderboardView, StatsView,
@@ -91,11 +91,14 @@ supabase/
 scripts/
   test-logic.ts              ← npm run test:logic
   sync-challenges.ts         ← npm run supabase:sync
+  download-photos.mjs        ← npm run photos:download
 ```
 
 Технологии: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
-Leaflet + OpenStreetMap, @supabase/supabase-js. Сликите се hot-link од
-Wikimedia Commons (1920px thumbnails) со наведено авторство и лиценца.
+Leaflet + OpenStreetMap, @supabase/supabase-js. Фотографиите се од Wikimedia
+Commons (1920px) со наведено авторство и лиценца. Се чуваат локално во
+`public/challenges/`; ако недостасуваат, `npm run photos:download` ги презема
+според `src/data/challenges.ts`.
 
 Игра без индиции: играчот гледа само фотографија и мапа. Точната локација
 се прикажува на мапата (маркер + линија + име + растојание) исклучиво по
