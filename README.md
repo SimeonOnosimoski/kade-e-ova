@@ -1,6 +1,6 @@
 # Каде е ова? (Where is this?)
 
-A daily geography game about North Macedonia. Every day all players get the same three photos and
+A daily geography game about Macedonia. Every day all players get the same three photos and
 mark on a map where each one was taken. The closer the guess, the more points. The game UI is in Macedonian.
 
 **Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Leaflet + OpenStreetMap,
