@@ -51,3 +51,7 @@ supabase/.temp/
 
 # browser-verification artifacts
 scripts/shots/
+
+# Next.js generated agent instruction files
+AGENTS.md
+CLAUDE.md

@@ -30,14 +30,70 @@ No configuration is needed. Without Supabase the game runs in local mode, with n
 | --- | --- |
 | `npm run build` / `npm run start` | Production build and server |
 | `npm run lint` | ESLint |
-| `npm run test:logic` | Checks for dates, scoring, content and persistence |
+| `npm run test:logic` | 45 assertions over dates, scoring, content, reveal-after-submit and persistence |
 | `npm run photos:download` | Downloads any missing photos from Wikimedia Commons |
+| `npm run verify:photos` | Checks the downloaded photos against the challenge list |
+| `npm run catalog:gen` | Regenerates `content/PHOTO-CATALOG.md` |
+| `npm run supabase:sync` | Pushes the challenge list and 400 day slots to Supabase |
 
 ## Leaderboards (optional, Supabase)
 
 Copy `.env.example` to `.env.local` and follow [supabase/README.md](supabase/README.md)
 (in Macedonian). In this mode an Edge Function computes the official score, and a database
 constraint allows one submission per player, round and day.
+
+## How it works
+
+```
+  browser
+  ┌───────────────────────────────────────────────────────────────┐
+  │ Game.tsx → PlayFlow.tsx → GameMap.tsx (Leaflet + OSM tiles)   │
+  │   │                                                           │
+  │   ├─ rotation.ts   day number → 3 challenges (deterministic)  │
+  │   ├─ geo.ts        haversine + scoreForDistance               │
+  │   └─ storage.ts    one record per round, official/practice    │
+  └────────┬──────────────────────────────────────┬───────────────┘
+           │ local mode                           │ official mode
+           │ score computed in-browser            │ POST guess only
+           ▼                                      ▼
+      localStorage                    ┌───────────────────────────┐
+                                      │ Edge Function submit-round│
+                                      │  JWT → player id          │
+                                      │  day must be today        │
+                                      │  read coords (service role)│
+                                      │  haversine → score        │
+                                      │  insert round result      │
+                                      │  upsert daily totals      │
+                                      │  upsert streak badges     │
+                                      └────────┬──────────────────┘
+                                               ▼
+                               Postgres  (RLS on every table)
+                                 ├─ challenge_locations  no SELECT policy
+                                 ├─ player_round_results own rows only
+                                 ├─ daily_player_results public read
+                                 └─ daily/weekly_leaderboard views
+                                    (security_invoker = true)
+```
+
+**Why the score is distance-only.** No hints, no time bonus, no partial credit for the right
+region: `score = round(5000 · e^(−km/20))`, so a 0 km guess is 5,000 and the curve halves
+roughly every 14 km. It is one formula the player can learn, and it is identical in local
+mode (`geo.ts`) and on the server (`submit-round`), so a local-mode player is not
+disadvantaged when leaderboards are switched on.
+
+**Why the day boundary is computed, not stored.** `daily.ts` derives the day number from
+`LAUNCH_DATE` and the current date in `Europe/Skopje` using `Intl.DateTimeFormat`, and
+probes candidate UTC instants to find local midnight across DST. Both the client and the
+Edge Function run the same derivation, so a client clock skew cannot move a player into a
+different day — the server rejects any `day_number` that is not today.
+
+**Why rotation is deterministic.** `dailyChallengeForDayNumber` groups the master list into
+triplets (easy → hard) and indexes by `(day − 1) mod groups`. No schedule table, no
+per-player randomness: the same day number yields the same three locations for everyone,
+and appending triplets extends the rotation without touching game code.
+
+**Local mode is not a fake leaderboard.** `backend.ts` returns empty rows and
+`official: false` when Supabase is absent; nothing is fabricated locally.
 
 ## Project structure
 
@@ -48,12 +104,27 @@ src/lib/           Daily rotation, scoring, storage, Supabase client
 src/data/          The challenge list
 supabase/          Database migrations and the submit-round Edge Function
 scripts/           Logic checks and content tools
+content/           Authoring rules and the photo catalog
 ```
 
 ## Known limitations
 
-- Answer coordinates are shipped to the browser in both modes, so a technical player can find them.
-- Player identity is anonymous. Another device or cleared storage counts as a new player.
+- **Answer coordinates are shipped to the browser in both modes**, because local mode and
+  the post-guess reveal both read `src/data/challenges.ts`. A technical player can read them
+  from DevTools before guessing. Supabase RLS keeps the database from being the leak, and
+  the Edge Function computes the official score server-side, but neither hides the answers
+  from the client. Removing this would mean serving the reveal from the server after
+  submission.
+- **Player identity is anonymous.** Another device or cleared storage counts as a new
+  player, so the one-submission-per-round constraint is per identity, not per person.
+- **400-day horizon.** `npm run supabase:sync` writes 400 day slots and the streak query
+  reads at most 400 completed days; re-run the sync before day 400.
+- **`/dev/photos` and `/dev/schedule` exist in the production route table** and are
+  prerendered as 404s. They are enabled by `DEV_TOOLS=1` at build time — never set that in
+  a deployed build.
+- **Verification is assertion-based, not a test framework.** `npm run test:logic` covers
+  the pure logic and greps component source for the reveal-after-submit contract; there are
+  no component or end-to-end tests.
 
 ## Photo credits
 

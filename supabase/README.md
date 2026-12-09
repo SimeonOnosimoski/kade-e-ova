@@ -9,10 +9,12 @@ Supabase е **опционален**: играта целосно функцио
 
 1. **Креирај проект** на [supabase.com](https://supabase.com) (free tier е доволен).
 
-2. **Примени ја шемата** (миграции 0001 + 0002 — 0002 дава table grants на
-   service_role за sync и Edge Function-от):
-   - SQL Editor → вметни `supabase/migrations/0001_init.sql` па
-     `supabase/migrations/0002_fix_service_role_permissions.sql` → Run,
+2. **Примени ја шемата** (миграции 0001 + 0002 + 0003 — 0002 дава table grants
+   на service_role за sync и Edge Function-от, 0003 ги поставува leaderboard
+   view-ата на `security_invoker`):
+   - SQL Editor → вметни `supabase/migrations/0001_init.sql`, па
+     `0002_fix_service_role_permissions.sql`, па
+     `0003_security_invoker_leaderboards.sql` → Run,
    - или со CLI: `supabase link --project-ref <ref>` па `supabase db push`.
 
 3. **Овозможи Anonymous sign-ins**:
@@ -25,7 +27,7 @@ Supabase е **опционален**: играта целосно функцио
    ```
    (Потребен е `supabase login` претходно.)
 
-5. **Синхронизирај ја содржината** (координатите одат само на серверот):
+5. **Синхронизирај ја содржината**:
    ```bash
    cp .env.example .env.local   # пополни SUPABASE_URL + SUPABASE_SECRET_KEY
    npm run supabase:sync
@@ -47,8 +49,13 @@ Supabase е **опционален**: играта целосно функцио
 
 ## Безбедносен модел
 
-- Координатите живеат во `challenge_locations`, на која **нема SELECT RLS
-  policy** — клиентот не може да ги прочита пред да одговори.
+- Координатите постојат и во `challenge_locations` (нема SELECT RLS policy —
+  клиентот не може да ги прочита од базата) **и во `src/data/challenges.ts`,
+  кој се испорачува во браузерот**. Тоа е намерно: локалниот режим и
+  прикажувањето на точната локација по погодувањето ги користат истите
+  податоци. Последица: играч што ќе отвори DevTools може да ги види
+  координатите пред да одговори. RLS ова не го спречува — тоа само значи
+  дека базата не е извор на протекување.
 - `submit-round` Edge Function е единствениот write пат: автентицира играч од
   JWT, валидира дека `day_number` е денешниот ден (Europe/Skopje), ја влече
   локацијата со secret клучот (SUPABASE_SECRET_KEYS → default), ги пресметува растојание/казни/поени на
@@ -59,6 +66,21 @@ Supabase е **опционален**: играта целосно функцио
   server-валидирани редови.
 - Имињата се менуваат само преку `update_display_name()` (security definer);
   `profiles` нема директна UPDATE policy.
+- Двете leaderboard view-а се создадени со `security_invoker = true`
+  (миграција 0003), па RLS полисите важат и за нив.
+
+## Ограничувања
+
+- **Анти-чит**: координатите се во клиентскиот bundle (види погоре). Единствената
+  заштита е тоа што официјалниот score се пресметува на серверот и што базата
+  дозволува еден обид по рунда — не и тоа што играчот не ги знае одговорите.
+- **CORS**: `submit-round` враќа `Access-Control-Allow-Origin: *` освен ако не е
+  поставен `ALLOWED_ORIGIN`. Постави го на доменот на играта.
+- **400-дневен хоризонт**: `supabase:sync` генерира само 400 дневни слотови, а
+  streak пресметката во `submit-round` чита најмногу 400 завршени дена. Следниот
+  ран sync е потребен пред да помине 400-тиот ден.
+- **Анонимен идентитет**: чистење на storage или друг уред = нов играч, па
+  `unique` ограничувањето не го спречува повторниот обид на истиот човек.
 
 ## Пријателски предизвици (архитектура, следен чекор)
 

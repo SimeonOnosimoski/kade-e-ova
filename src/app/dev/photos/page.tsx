@@ -25,10 +25,16 @@ function jpegSize(buf: Buffer): { w: number; h: number } | null {
 
 /**
  * Development-only photo/attribution audit page.
- * Removed entirely from production builds, like /dev/schedule.
+ *
+ * The route is not compiled out: it appears in the production route table and
+ * is prerendered as a 404 because DEV_TOOLS is unset at build time. Setting
+ * DEV_TOOLS=1 later on a running server changes nothing — the static output is
+ * already baked. Set DEV_TOOLS=1 in .env.local, never in a deployed build: the
+ * page reads public/ off disk and lists every answer's attribution and
+ * coordinates.
  */
 export default function DevPhotosPage() {
-  if (process.env.NODE_ENV === "production") notFound();
+  if (process.env.DEV_TOOLS !== "1") notFound();
 
   const entries: PhotoAuditEntry[] = CHALLENGES.map((c, index) => {
     const file = path.join(process.cwd(), "public", c.image.url);

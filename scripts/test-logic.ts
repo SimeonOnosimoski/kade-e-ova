@@ -6,7 +6,12 @@
  *  1. Timezone / daily + weekly selection
  *  2. Scoring (distance only — no hints, no bonuses)
  *  3. Challenge content (locations, no hint data)
- *  4. No-leak source checks (UI never receives answer data pre-submit)
+ *  4. Reveal-after-submit source checks (the UI must not *render* answer data
+ *     before the guess is submitted). These are source-text assertions on the
+ *     components, not a guarantee about the bundle: `src/data/challenges.ts`
+ *     ships every location's coordinates to the browser, so a player who opens
+ *     DevTools can read the answers. What these checks protect is the
+ *     accidental path — a component that draws the marker or the name early.
  *  5. Persistence (simulated localStorage: one attempt, resume, no replay)
  */
 import assert from "node:assert/strict";
@@ -222,9 +227,9 @@ check("HintsPanel component removed", () => {
   assert.ok(!read("src/components/PlayFlow.tsx").includes("HintsPanel"), "PlayFlow still references HintsPanel");
 });
 
-/* ── 4. No-leak source checks (reveal-after-submit contract) ───────────── */
+/* ── 4. Reveal-after-submit source checks ──────────────────────────────── */
 
-console.log("No-leak checks");
+console.log("Reveal-after-submit checks");
 check("play-phase map receives actual={null} and is keyed per round", () => {
   const playflow = read("src/components/PlayFlow.tsx");
   assert.ok(

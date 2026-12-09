@@ -6,7 +6,9 @@
 // constraint on (player_id, day_number, round_index) makes a second official
 // attempt for the same round impossible.
 //
-// Deploy: supabase functions deploy submit-round --no-verify-jwt=false
+// Deploy: supabase functions deploy submit-round
+// The function authenticates the caller itself via auth.getUser(token), so the
+// platform-level JWT gate is left on (the default).
 
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 
