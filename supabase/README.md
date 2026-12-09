@@ -58,7 +58,7 @@ Supabase е **опционален**: играта целосно функцио
   дека базата не е извор на протекување.
 - `submit-round` Edge Function е единствениот write пат: автентицира играч од
   JWT, валидира дека `day_number` е денешниот ден (Europe/Skopje), ја влече
-  локацијата со secret клучот (SUPABASE_SECRET_KEYS → default), ги пресметува растојание/казни/поени на
+  локацијата со secret клучот (SUPABASE_SECRET_KEYS → default), ги пресметува растојание и поени на
   серверот и вметнува во `player_round_results`.
 - `unique (player_id, day_number, round_index)` физички забранува втор
   официјален обид за иста рунда.
