@@ -1,16 +1,23 @@
 export interface ChallengeImage {
   /** Local image path served from /public, e.g. "/challenges/kamen-most.jpg". */
   url: string;
-  /** Original remote image URL (Wikimedia Commons) kept for attribution and restore. */
-  originalUrl: string;
+  /**
+   * Original remote image URL (Wikimedia Commons) kept for attribution and
+   * restore. OPTIONAL: omitted for the author's own photos, which have no
+   * Commons original — the UI must not render a Wikimedia link then.
+   */
+  originalUrl?: string;
   /** Alt text for accessibility. */
   alt: string;
-  /** Author as stated on the Commons file page. */
+  /** Author as stated on the Commons file page (or the photo's author). */
   author: string;
-  /** License as stated on the Commons file page. */
+  /** License as stated on the Commons file page (or "Авторска фотографија"). */
   license: string;
-  /** URL of the Commons file page. */
-  sourceUrl: string;
+  /**
+   * URL of the Commons file page. OPTIONAL: omitted for the author's own
+   * photos — attribution then reads simply "Фото: <author>".
+   */
+  sourceUrl?: string;
 }
 
 /** One location (= one round of a daily challenge). */

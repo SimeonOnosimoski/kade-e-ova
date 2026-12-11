@@ -94,8 +94,12 @@ lines.push("|---|---|---|---|---|---|---|---|---|---|");
 rows.forEach(({ c, index, exists, dims, kb }) => {
   const dimsText = dims ? `${dims.w}×${dims.h}` : "—";
   const status = exists ? `✅ ${kb} KB` : "❌ НЕМА ЛОКАЛНА ДАТОТЕКА";
+  // Author's own photos have no Commons source/original — mark with "—"
+  // instead of emitting a broken "[извор](undefined)" link.
+  const sourceText = c.image.sourceUrl ? `[извор](${c.image.sourceUrl})` : "— (авторска фотографија)";
+  const originalText = c.image.originalUrl ? `[оригинал](${c.image.originalUrl})` : "—";
   lines.push(
-    `| ${index + 1} | ${day(index)}/${round(index)} | ${c.nameMk} | \`${c.id}.jpg\` | ${dimsText} | ${status} | ${c.image.author} | ${c.image.license} | [извор](${c.image.sourceUrl}) | [оригинал](${c.image.originalUrl}) |`,
+    `| ${index + 1} | ${day(index)}/${round(index)} | ${c.nameMk} | \`${c.id}.jpg\` | ${dimsText} | ${status} | ${c.image.author} | ${c.image.license} | ${sourceText} | ${originalText} |`,
   );
 });
 lines.push("");

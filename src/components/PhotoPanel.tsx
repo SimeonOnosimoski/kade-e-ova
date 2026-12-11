@@ -78,9 +78,17 @@ export default function PhotoPanel({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pb-2 pt-8">
         <p className="text-right text-[10px] text-white/70">
           {revealed && author ? (
-            <>
-              📷 {author} · {license}
-            </>
+            sourceUrl ? (
+              <>
+                📷 {author} · {license}
+              </>
+            ) : (
+              // Author's own photo (no Commons page): credit, but no link.
+              <>Фото: {author}</>
+            )
+          ) : license === "Авторска фотографија" ? (
+            // Own photo pre-submit: never claim Wikimedia Commons.
+            <>📷 {license}</>
           ) : (
             <>📷 {license ?? "Wikimedia Commons"} · Wikimedia Commons</>
           )}

@@ -11,7 +11,8 @@ export interface PhotoAuditEntry {
   lng: number;
   author: string;
   license: string;
-  sourceUrl: string;
+  /** Absent for the author's own photos (no Commons page). */
+  sourceUrl?: string;
   imageUrl: string;
   exists: boolean;
   width: number | null;
@@ -167,14 +168,18 @@ export default function PhotosView({ entries }: { entries: PhotoAuditEntry[] }) 
                 <div className="mt-auto space-y-0.5 border-t border-border pt-2 text-[11px] text-fg-muted">
                   <p>📷 {e.author}</p>
                   <p>© {e.license}</p>
-                  <a
-                    href={e.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block break-all text-accent underline underline-offset-2"
-                  >
-                    {e.sourceUrl}
-                  </a>
+                  {e.sourceUrl ? (
+                    <a
+                      href={e.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block break-all text-accent underline underline-offset-2"
+                    >
+                      {e.sourceUrl}
+                    </a>
+                  ) : (
+                    <p>Авторска фотографија — без Commons страница</p>
+                  )}
                 </div>
 
                 {(isLow || isFormer) && (

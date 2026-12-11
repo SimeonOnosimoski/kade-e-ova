@@ -68,7 +68,9 @@ for (let offset = 0; offset < DAYS_TO_GENERATE; offset++) {
       image_alt: c.image.alt,
       image_author: c.image.author,
       image_license: c.image.license,
-      image_source_url: c.image.sourceUrl,
+      // DB column is NOT NULL; "" marks the author's own photos (no Commons
+      // page) — the UI treats an empty source URL as "no link to show".
+      image_source_url: c.image.sourceUrl ?? "",
       sources: c.sources,
     });
   }

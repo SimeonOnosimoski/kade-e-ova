@@ -208,9 +208,16 @@ check("every challenge is complete and inside MK bounds", () => {
     assert.ok(c.lat > 40.3 && c.lat < 42.6, `${c.id}: lat out of MK bounds`);
     assert.ok(c.lng > 20.2 && c.lng < 23.1, `${c.id}: lng out of MK bounds`);
     assert.ok(c.image.url.startsWith("/challenges/"), `${c.id}: image url must be local /challenges/<id>.jpg`);
-    assert.ok(c.image.originalUrl.startsWith("https://upload.wikimedia.org/"), `${c.id}: missing originalUrl`);
+    // Author's own photos have no Commons original/page: originalUrl and
+    // sourceUrl are optional then. When present they must be valid URLs.
+    if (c.image.originalUrl) {
+      assert.ok(c.image.originalUrl.startsWith("https://upload.wikimedia.org/"), `${c.id}: originalUrl must be a Wikimedia URL`);
+    }
+    if (c.image.sourceUrl) {
+      assert.ok(c.image.sourceUrl.startsWith("https://commons.wikimedia.org/"), `${c.id}: sourceUrl must be a Commons page`);
+    }
     assert.ok(fs.existsSync(path.join("public", c.image.url)), `${c.id}: local image file missing`);
-    assert.ok(c.image.author && c.image.license && c.image.sourceUrl);
+    assert.ok(c.image.author && c.image.license, `${c.id}: author and license are always required`);
     assert.ok(c.description.length > 10, `${c.id}: empty description`);
     assert.ok(c.sources.length > 0, `${c.id}: no sources`);
   }

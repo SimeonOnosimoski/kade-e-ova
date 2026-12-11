@@ -75,15 +75,22 @@ export default function RoundResultPanel({
           {challenge.description}
         </p>
         <p className="mt-2 text-[11px] text-fg-muted/80">
-          📷 {challenge.image.author} · {challenge.image.license} ·{" "}
-          <a
-            href={challenge.image.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-fg-muted/40 underline-offset-2 hover:text-fg"
-          >
-            Wikimedia Commons
-          </a>
+          {challenge.image.sourceUrl ? (
+            <>
+              📷 {challenge.image.author} · {challenge.image.license} ·{" "}
+              <a
+                href={challenge.image.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-fg-muted/40 underline-offset-2 hover:text-fg"
+              >
+                Wikimedia Commons
+              </a>
+            </>
+          ) : (
+            // Author's own photo (no Commons page): credit, but no link.
+            <>Фото: {challenge.image.author}</>
+          )}
         </p>
       </div>
 
