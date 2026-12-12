@@ -4,7 +4,7 @@ A daily geography game about Macedonia. Every day all players get the same three
 mark on a map where each one was taken. The closer the guess, the more points.
 
 The game is fully bilingual: Macedonian is the default, English is one click away with the
-`MK | EN` toggle in the header. The toggle covers the whole UI, and all 63 landmark names,
+`MK | EN` toggle in the header. The toggle covers the whole UI, and all 63 landmark names (to be expanded),
 regions and descriptions.
 
 **Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Leaflet + OpenStreetMap,
