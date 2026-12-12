@@ -1,7 +1,11 @@
 # Каде е ова? (Where is this?)
 
 A daily geography game about Macedonia. Every day all players get the same three photos and
-mark on a map where each one was taken. The closer the guess, the more points. The game UI is in Macedonian.
+mark on a map where each one was taken. The closer the guess, the more points.
+
+The game is fully bilingual: Macedonian is the default, English is one click away with the
+`MK | EN` toggle in the header. The toggle covers the whole UI, and all 63 landmark names,
+regions and descriptions.
 
 **Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Leaflet + OpenStreetMap,
 Supabase (optional: Postgres, anonymous auth, Edge Functions)
@@ -10,10 +14,12 @@ Supabase (optional: Postgres, anonymous auth, Edge Functions)
 
 - Three rounds per day, the same for everyone (day boundary in the `Europe/Skopje` timezone)
 - Up to 5,000 points per round, based only on distance: `round(5000 · e^(−km/20))`
+- Full bilingual UI (`MK | EN`): labels, results, stats, achievements and archive, plus all
+  63 landmark names, regions and descriptions in both languages
 - Progress is saved, so a refresh does not give a second attempt on the same device
 - Streaks, achievements, statistics and a practice archive of past days
 - Optional daily and weekly leaderboards, with scores computed on the server
-- 60 locations (20 days before the rotation repeats)
+- 63 locations (21 days before the rotation repeats)
 
 ## Running it locally
 
@@ -30,11 +36,28 @@ No configuration is needed. Without Supabase the game runs in local mode, with n
 | --- | --- |
 | `npm run build` / `npm run start` | Production build and server |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest unit tests for distance, scoring and rotation |
 | `npm run test:logic` | 45 assertions over dates, scoring, content, reveal-after-submit and persistence |
 | `npm run photos:download` | Downloads any missing photos from Wikimedia Commons |
 | `npm run verify:photos` | Checks the downloaded photos against the challenge list |
 | `npm run catalog:gen` | Regenerates `content/PHOTO-CATALOG.md` |
 | `npm run supabase:sync` | Pushes the challenge list and 400 day slots to Supabase |
+
+## Testing & CI
+
+```bash
+npm test             # Vitest unit tests
+npm run test:logic   # dataset and contract checks
+```
+
+- `npm test` — Vitest unit tests for the Haversine distance (`haversineKm`), the exponential
+  scoring curve (`scoreForDistance`) and the deterministic daily rotation
+  (`dailyChallengeForDayNumber`).
+- `npm run test:logic` — dataset integrity checks: 45 assertions over dates, scoring, content
+  fields, reveal-after-submit and persistence.
+- `.github/workflows/ci.yml` — GitHub Actions CI on every push and pull request to `main`. It
+  runs `npm ci`, `npx next typegen`, `npx tsc --noEmit`, `npm run lint`, `npm run test:logic`
+  and `npm test`.
 
 ## Leaderboards (optional, Supabase)
 
@@ -92,6 +115,11 @@ triplets (easy → hard) and indexes by `(day − 1) mod groups`. No schedule ta
 per-player randomness: the same day number yields the same three locations for everyone,
 and appending triplets extends the rotation without touching game code.
 
+**Why the language lives in one place.** `src/lib/i18n.ts` holds every player-facing string
+for both languages. `src/lib/useLanguage.tsx` provides the current language and saves the
+choice in `localStorage` under `kade-e-ova:language:v1`. Data fields are paired:
+`nameMk`/`nameEn`, `regionMk`/`regionEn` and `descriptionMk`/`descriptionEn`.
+
 **Local mode is not a fake leaderboard.** `backend.ts` returns empty rows and
 `official: false` when Supabase is absent; nothing is fabricated locally.
 
@@ -100,11 +128,13 @@ and appending triplets extends the rotation without touching game code.
 ```
 src/app/           Next.js pages and layout
 src/components/    Game screens, map, photo panel, leaderboard, stats, archive
-src/lib/           Daily rotation, scoring, storage, Supabase client
+src/lib/           Daily rotation, scoring, storage, Supabase client, i18n
+src/lib/__tests__/ Vitest unit tests
 src/data/          The challenge list
 supabase/          Database migrations and the submit-round Edge Function
 scripts/           Logic checks and content tools
 content/           Authoring rules and the photo catalog
+.github/workflows/ CI workflow
 ```
 
 ## Known limitations
@@ -122,9 +152,9 @@ content/           Authoring rules and the photo catalog
 - **`/dev/photos` and `/dev/schedule` exist in the production route table** and are
   prerendered as 404s. They are enabled by `DEV_TOOLS=1` at build time — never set that in
   a deployed build.
-- **Verification is assertion-based, not a test framework.** `npm run test:logic` covers
-  the pure logic and greps component source for the reveal-after-submit contract; there are
-  no component or end-to-end tests.
+- **Tests cover the pure logic only.** `npm test` covers distance, scoring and rotation;
+  `npm run test:logic` covers the dataset and checks component source text for the
+  reveal-after-submit contract. There are no component or end-to-end tests.
 
 ## Photo credits
 
