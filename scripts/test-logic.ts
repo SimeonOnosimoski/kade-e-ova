@@ -218,7 +218,9 @@ check("every challenge is complete and inside MK bounds", () => {
     }
     assert.ok(fs.existsSync(path.join("public", c.image.url)), `${c.id}: local image file missing`);
     assert.ok(c.image.author && c.image.license, `${c.id}: author and license are always required`);
-    assert.ok(c.description.length > 10, `${c.id}: empty description`);
+    assert.ok(c.descriptionMk.length > 10, `${c.id}: empty Macedonian description`);
+    assert.ok(c.descriptionEn.length > 10, `${c.id}: empty English description`);
+    assert.ok(c.regionMk && c.regionEn, `${c.id}: region labels are required`);
     assert.ok(c.sources.length > 0, `${c.id}: no sources`);
   }
 });
@@ -252,7 +254,8 @@ check("correct coords are passed to a map only in the reveal branch", () => {
 });
 check("pre-submission photo is sanitized (neutral alt, no name/source link)", () => {
   const playflow = read("src/components/PlayFlow.tsx");
-  assert.ok(playflow.includes('alt="Загадочна локација во Македонија"'), "neutral alt pre-submit");
+  assert.ok(playflow.includes("alt={t.play.mysteryAlt}"), "neutral alt pre-submit");
+  assert.ok(read("src/lib/i18n.ts").includes("mysteryAlt:"), "neutral alt text lives in i18n");
   const playCall = playflow.split("PLAY PHASE")[1] ?? "";
   assert.ok(!playCall.includes("sourceUrl"), "pre-submit photo must not link the Commons file page");
   assert.ok(!playCall.includes("nameMk"), "pre-submit tree must not render the location name");

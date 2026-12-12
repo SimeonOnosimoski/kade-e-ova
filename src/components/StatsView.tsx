@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { computeStats, getAchievements, ALL_ACHIEVEMENTS, getIdentity } from "@/lib/storage";
 import { formatScore } from "@/lib/geo";
 import { backendMode, updatePlayerName } from "@/lib/backend";
+import { pickLang, useLanguage } from "@/lib/useLanguage";
 
 /** Statistics + achievements + display name. */
 export default function StatsView() {
+  const { t, lang } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [stats, setStats] = useState<ReturnType<typeof computeStats> | null>(null);
   const [unlocked, setUnlocked] = useState<string[]>([]);
@@ -31,22 +33,22 @@ export default function StatsView() {
   }
 
   const onSaveName = async () => {
-    await updatePlayerName(name.trim() || "Играч");
+    await updatePlayerName(name.trim() || t.stats.defaultName);
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
   };
 
   const items: Array<[string, string]> = [
-    ["Одиграни денови", String(stats.gamesPlayed)],
-    ["Просечен дневен резултат", formatScore(stats.averageScore)],
-    ["Најдобар ден", formatScore(stats.bestScore)],
-    ["Вкупно поени", formatScore(stats.totalPoints)],
-    ["Тековна серија", `${stats.currentStreak} 🔥`],
-    ["Најдолга серија", `${stats.longestStreak} 🔥`],
-    ["Прецизни погодоци", String(stats.perfectCount)],
+    [t.stats.gamesPlayed, String(stats.gamesPlayed)],
+    [t.stats.averageScore, formatScore(stats.averageScore)],
+    [t.stats.bestDay, formatScore(stats.bestScore)],
+    [t.stats.totalPoints, formatScore(stats.totalPoints)],
+    [t.stats.currentStreak, `${stats.currentStreak} 🔥`],
+    [t.stats.longestStreak, `${stats.longestStreak} 🔥`],
+    [t.stats.perfectHits, String(stats.perfectCount)],
     [
-      "Режим",
-      backendMode === "official" ? "официјален 🌐" : "локален 💾",
+      t.stats.mode,
+      backendMode === "official" ? t.mode.officialShort : t.mode.localShort,
     ],
   ];
 
@@ -68,7 +70,7 @@ export default function StatsView() {
 
       <div>
         <h3 className="mb-3 text-center text-sm font-semibold uppercase tracking-widest text-fg-muted">
-          Постигнувања
+          {t.stats.achievements}
         </h3>
         <div className="space-y-2">
           {ALL_ACHIEVEMENTS.map((a) => {
@@ -86,9 +88,11 @@ export default function StatsView() {
                   {a.emoji}
                 </span>
                 <div className="flex-1">
-                  <div className="font-bold text-fg">{a.name}</div>
+                  <div className="font-bold text-fg">
+                    {pickLang(lang, a.nameMk, a.nameEn)}
+                  </div>
                   <div className="text-xs text-fg-muted">
-                    {a.days} дена по ред
+                    {t.stats.daysInRow(a.days)}
                   </div>
                 </div>
                 {isUnlocked && <span className="text-accent">✓</span>}
@@ -100,14 +104,14 @@ export default function StatsView() {
 
       <div className="rounded-2xl bg-surface p-4 ring-1 ring-border">
         <label className="text-sm font-semibold text-fg" htmlFor="display-name">
-          Твоето име (за ранг-листата)
+          {t.stats.nameLabel}
         </label>
         <div className="mt-2 flex gap-2">
           <input
             id="display-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="напр. GeoMaster"
+            placeholder={t.stats.namePlaceholder}
             maxLength={24}
             className="min-w-0 flex-1 rounded-xl bg-surface2 px-3.5 py-2.5 text-sm text-fg ring-1 ring-border outline-none transition focus:ring-accent/60"
           />
@@ -115,7 +119,7 @@ export default function StatsView() {
             onClick={onSaveName}
             className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-bg transition hover:brightness-110"
           >
-            {saved ? "Зачувано ✓" : "Зачувај"}
+            {saved ? t.stats.saved : t.stats.save}
           </button>
         </div>
       </div>

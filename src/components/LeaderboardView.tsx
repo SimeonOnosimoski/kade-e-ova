@@ -10,8 +10,10 @@ import {
 import { formatScore, MAX_DAILY_SCORE } from "@/lib/geo";
 import { currentWeekStart, todayDayNumber } from "@/lib/daily";
 import { computeWeeklySummary } from "@/lib/storage";
+import { useLanguage } from "@/lib/useLanguage";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
+const WEEKLY_MAX_SCORE = 105_000;
 
 function Position({ index }: { index: number }) {
   return <span>{index < 3 ? MEDALS[index] : `${index + 1}.`}</span>;
@@ -19,6 +21,7 @@ function Position({ index }: { index: number }) {
 
 /** Daily + weekly leaderboards. In local mode: own results only. */
 export default function LeaderboardView() {
+  const { t } = useLanguage();
   const [tab, setTab] = useState<"daily" | "weekly">("daily");
   const [dailyRows, setDailyRows] = useState<DailyLeaderboardRow[]>([]);
   const [weeklyRows, setWeeklyRows] = useState<WeeklyLeaderboardRow[]>([]);
@@ -53,8 +56,8 @@ export default function LeaderboardView() {
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface p-1 ring-1 ring-border">
         {(
           [
-            ["daily", "ДНЕВНА"],
-            ["weekly", "НЕДЕЛНА"],
+            ["daily", t.leaderboard.dailyTab],
+            ["weekly", t.leaderboard.weeklyTab],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -91,15 +94,15 @@ function DailyBoard({
   me: string | null;
   dayNumber: number;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="space-y-2">
       <h2 className="text-center text-sm font-semibold text-fg-muted">
-        Ден #{String(dayNumber).padStart(3, "0")} · максимум{" "}
-        {formatScore(MAX_DAILY_SCORE)} поени
+        {t.leaderboard.dayHeading(dayNumber, formatScore(MAX_DAILY_SCORE))}
       </h2>
       {rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-fg-muted">
-          Сè уште нема завршени предизвици денес. Биди прв! 🚀
+          {t.leaderboard.emptyDaily}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -140,6 +143,7 @@ function WeeklyBoard({
   rows: WeeklyLeaderboardRow[];
   me: string | null;
 }) {
+  const { t } = useLanguage();
   const summary = computeWeeklySummary();
   return (
     <div className="space-y-3">
@@ -150,7 +154,7 @@ function WeeklyBoard({
               {formatScore(summary.totalScore)}
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              Твој неделен збир
+              {t.leaderboard.weeklyTotal}
             </div>
           </div>
           <div>
@@ -158,7 +162,9 @@ function WeeklyBoard({
               {summary.daysCompleted}/7
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              {summary.daysCompleted === 1 ? "Ден завршен" : "Дена завршени"}
+              {summary.daysCompleted === 1
+                ? t.leaderboard.daysCompletedOne
+                : t.leaderboard.daysCompleted}
             </div>
           </div>
           <div>
@@ -166,17 +172,19 @@ function WeeklyBoard({
               {summary.daysRemaining}
             </div>
             <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-              {summary.daysRemaining === 1 ? "Ден до крај" : "Дена до крај"}
+              {summary.daysRemaining === 1
+                ? t.leaderboard.daysLeftOne
+                : t.leaderboard.daysLeft}
             </div>
           </div>
         </div>
       </div>
       <h2 className="text-center text-sm font-semibold text-fg-muted">
-        Неделата почнува на {summary.weekStart} · максимум 105.000 поени
+        {t.leaderboard.weekStarts(summary.weekStart, formatScore(WEEKLY_MAX_SCORE))}
       </h2>
       {rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-fg-muted">
-          Сè уште нема завршени денови оваа недела.
+          {t.leaderboard.emptyWeekly}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -198,7 +206,7 @@ function WeeklyBoard({
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-3 text-sm">
-                <span className="text-fg-muted">{row.daysCompleted}/7 дена</span>
+                <span className="text-fg-muted">{t.leaderboard.rowDays(row.daysCompleted)}</span>
                 <span className="font-bold text-accent">
                   {formatScore(row.totalScore)}
                 </span>

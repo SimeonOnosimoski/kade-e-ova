@@ -10,17 +10,23 @@ import {
   saveRoundResult,
 } from "@/lib/storage";
 import { submitRoundLocal, submitRoundOfficial, backendMode } from "@/lib/backend";
+import { pickLang, useLanguage } from "@/lib/useLanguage";
 import PhotoPanel from "./PhotoPanel";
 import RoundResultPanel from "./RoundResultPanel";
 import DailyResultsView from "./DailyResultsView";
 
+function MapLoading() {
+  const { t } = useLanguage();
+  return (
+    <div className="flex h-full items-center justify-center rounded-2xl bg-surface2 text-sm text-fg-muted">
+      {t.map.loading}
+    </div>
+  );
+}
+
 const GameMap = dynamic(() => import("./GameMap"), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center rounded-2xl bg-surface2 text-sm text-fg-muted">
-      Се вчитува мапата…
-    </div>
-  ),
+  loading: () => <MapLoading />,
 });
 
 interface PlayFlowProps {
@@ -43,10 +49,11 @@ export default function PlayFlow({
   isPractice,
   onOfficialChange,
 }: PlayFlowProps) {
+  const { t, lang } = useLanguage();
   const [result, setResult] = useState<DailyResult | null>(officialResult);
   const [guess, setGuess] = useState<Guess | null>(null);
   const [lastRecord, setLastRecord] = useState<RoundResult | null>(null);
-  /** challengeId of the result screen the player has dismissed ("Следна локација"). */
+  /** challengeId of the result screen the player has dismissed ("Next location"). */
   const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -135,8 +142,8 @@ export default function PlayFlow({
     } catch (err) {
       setSubmitError(
         err instanceof Error
-          ? `Грешка при праќање: ${err.message.slice(0, 120)}`
-          : "Грешка при праќање на одговорот."
+          ? t.play.submitError(err.message.slice(0, 120))
+          : t.play.submitErrorShort
       );
     } finally {
       setSubmitting(false);
@@ -160,15 +167,19 @@ export default function PlayFlow({
         <div className="space-y-4">
           <div className="flex items-baseline justify-between">
             <h2 className="text-lg font-bold text-fg sm:text-xl">
-              {shownChallenge.nameMk}
+              {pickLang(lang, shownChallenge.nameMk, shownChallenge.nameEn)}
             </h2>
             <span className="text-sm font-semibold text-fg-muted">
-              Локација {shownRecord!.roundIndex + 1} / {daily.rounds.length}
+              {t.play.locationProgress(shownRecord!.roundIndex + 1, daily.rounds.length)}
             </span>
           </div>
           <PhotoPanel
             photoUrl={shownChallenge.image.url}
-            alt={shownChallenge.image.alt}
+            alt={pickLang(
+              lang,
+              shownChallenge.image.alt,
+              `${shownChallenge.nameEn} — ${shownChallenge.regionEn}`
+            )}
             revealed
             author={shownChallenge.image.author}
             license={shownChallenge.image.license}
@@ -215,10 +226,10 @@ export default function PlayFlow({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-              Денешен предизвик · Локација {playIndex + 1} / {daily.rounds.length}
+              {t.play.todayLabel} · {t.play.locationProgress(playIndex + 1, daily.rounds.length)}
             </p>
             <h1 className="text-lg font-bold text-fg sm:text-xl">
-              Каде е ова во Македонија?
+              {t.play.question}
             </h1>
           </div>
           {/* Round progress dots */}
@@ -233,7 +244,7 @@ export default function PlayFlow({
                       ? "bg-accent/50 ring-2 ring-accent"
                       : "bg-surface2 ring-1 ring-border"
                 }`}
-                title={`Локација ${i + 1}`}
+                title={t.play.locationProgress(i + 1, daily.rounds.length)}
               />
             ))}
           </div>
@@ -242,7 +253,7 @@ export default function PlayFlow({
             no description, no source link. The photo is the only clue. */}
         <PhotoPanel
           photoUrl={playChallenge.image.url}
-          alt="Загадочна локација во Македонија"
+          alt={t.play.mysteryAlt}
           revealed={false}
           license={playChallenge.image.license}
         />
@@ -265,16 +276,13 @@ export default function PlayFlow({
           disabled={!guess || submitting}
           className="w-full rounded-xl bg-accent px-6 py-4 text-lg font-bold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
         >
-          {submitting
-            ? "Се праќа…"
-            : `Потврди го одговорот (Локација ${playIndex + 1})`}
+          {submitting ? t.play.submitting : t.play.submit(playIndex + 1)}
         </button>
         {submitError && (
           <p className="text-center text-sm text-danger">{submitError}</p>
         )}
         <p className="text-center text-xs text-fg-muted">
-          Имаш само еден обид по локација. Ознаката може слободно да се поместува
-          пред потврда; потоа е конечна.
+          {t.play.oneTryHint}
         </p>
       </div>
     </div>

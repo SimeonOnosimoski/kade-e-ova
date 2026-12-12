@@ -24,15 +24,21 @@ export interface ChallengeImage {
 export interface Challenge {
   /** Stable unique id, e.g. "skopsko-kale". */
   id: string;
-  /** Name shown after the answer is revealed. */
+  /** Macedonian name, shown after the answer is revealed. */
   nameMk: string;
-  /** English name, used for reference / sources. */
+  /** English name, shown when the UI language is English. */
   nameEn: string;
+  /** Macedonian region label, shown after the reveal. */
+  regionMk: string;
+  /** English region label. */
+  regionEn: string;
   lat: number;
   lng: number;
   image: ChallengeImage;
-  /** Short description shown after the reveal. */
-  description: string;
+  /** Macedonian description, shown after the reveal. */
+  descriptionMk: string;
+  /** English description. */
+  descriptionEn: string;
   /** Reference URLs backing the coordinates and facts. */
   sources: string[];
 }

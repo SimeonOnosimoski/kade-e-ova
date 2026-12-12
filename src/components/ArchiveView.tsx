@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { loadState, totalScoreFor } from "@/lib/storage";
 import { todayDayNumber } from "@/lib/daily";
 import { formatScore } from "@/lib/geo";
+import { dailyChallengeForDayNumber } from "@/lib/rotation";
+import { pickLang, useLanguage } from "@/lib/useLanguage";
 
 interface ArchiveViewProps {
   /** Opens the selected past day in practice mode. */
@@ -12,6 +14,7 @@ interface ArchiveViewProps {
 
 /** List of past daily challenges; each can be replayed as practice. */
 export default function ArchiveView({ onSelectDay }: ArchiveViewProps) {
+  const { t, lang } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [rows, setRows] = useState<Array<{ day: number; official: boolean; practice: boolean; score: number | null }>>([]);
 
@@ -46,25 +49,33 @@ export default function ArchiveView({ onSelectDay }: ArchiveViewProps) {
   return (
     <div className="mx-auto max-w-xl space-y-3">
       <p className="text-center text-xs text-fg-muted">
-        Претходните предизвици се достапни за вежбање. Тие не го менуваат
-        официјалниот резултат ниту рангирањето.
+        {t.archive.intro}
       </p>
       {rows.length === 0 ? (
         <p className="py-10 text-center text-sm text-fg-muted">
-          Архивата ќе се пополни по првиот ден од играта.
+          {t.archive.empty}
         </p>
       ) : (
         <ul className="space-y-2">
-          {rows.map(({ day, practice, score }) => (
+          {rows.map(({ day, practice, score }) => {
+            const names = dailyChallengeForDayNumber(day).rounds.map((c) =>
+              pickLang(lang, c.nameMk, c.nameEn)
+            );
+            return (
             <li key={day}>
               <button
                 onClick={() => onSelectDay(day)}
-                className="flex w-full items-center justify-between rounded-xl bg-surface2 px-4 py-3 text-left ring-1 ring-border transition hover:ring-accent/50"
+                className="flex w-full items-center justify-between gap-3 rounded-xl bg-surface2 px-4 py-3 text-left ring-1 ring-border transition hover:ring-accent/50"
               >
-                <span className="font-semibold text-fg">
-                  Ден #{String(day).padStart(3, "0")}
+                <span className="min-w-0">
+                  <span className="block font-semibold text-fg">
+                    {t.header.day(day)}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] text-fg-muted">
+                    {names.join(" · ")}
+                  </span>
                 </span>
-                <span className="flex items-center gap-2 text-xs">
+                <span className="flex shrink-0 items-center gap-2 text-xs">
                   {score !== null ? (
                     <span className="rounded-full bg-accent/15 px-2.5 py-1 font-semibold text-accent">
                       {formatScore(score)} ⭐
@@ -72,14 +83,15 @@ export default function ArchiveView({ onSelectDay }: ArchiveViewProps) {
                   ) : null}
                   {practice ? (
                     <span className="rounded-full bg-fg-muted/15 px-2.5 py-1 font-semibold text-fg-muted">
-                      вежбано
+                      {t.archive.practiced}
                     </span>
                   ) : null}
                   <span className="text-fg-muted">→</span>
                 </span>
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </div>

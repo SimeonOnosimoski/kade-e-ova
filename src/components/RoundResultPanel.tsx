@@ -7,6 +7,7 @@ import {
   formatScore,
   roundResultMessage,
 } from "@/lib/geo";
+import { pickLang, useLanguage } from "@/lib/useLanguage";
 
 interface RoundResultPanelProps {
   record: RoundResult;
@@ -26,6 +27,7 @@ export default function RoundResultPanel({
   isPractice,
   onNext,
 }: RoundResultPanelProps) {
+  const { t, lang } = useLanguage();
   const isLast = roundNumber === totalRounds;
   const scorePct = Math.round((record.score / MAX_ROUND_SCORE) * 100);
 
@@ -33,7 +35,7 @@ export default function RoundResultPanel({
     <div className="animate-rise space-y-5">
       <div className="text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-          Локација {roundNumber} / {totalRounds}
+          {t.play.locationProgress(roundNumber, totalRounds)}
         </p>
         <div className="mt-2 text-4xl font-extrabold tracking-tight text-accent sm:text-5xl">
           {formatScore(record.score)}
@@ -43,11 +45,11 @@ export default function RoundResultPanel({
           </span>
         </div>
         <p className="mt-2 text-base font-medium text-fg">
-          {roundResultMessage(record.score)}
+          {roundResultMessage(record.score, lang)}
         </p>
         {isPractice && (
           <p className="mt-1 text-xs text-fg-muted">
-            Практика — ова не влијае врз официјалната статистика.
+            {t.result.practiceNote}
           </p>
         )}
       </div>
@@ -55,7 +57,7 @@ export default function RoundResultPanel({
       <div className="grid grid-cols-2 gap-2 text-center">
         <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
           <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-            Растојание
+            {t.result.distance}
           </div>
           <div className="mt-0.5 text-lg font-bold text-fg">
             {formatDistance(record.distanceKm)}
@@ -63,16 +65,21 @@ export default function RoundResultPanel({
         </div>
         <div className="rounded-xl bg-surface2 px-2 py-3 ring-1 ring-border">
           <div className="text-[11px] uppercase tracking-wider text-fg-muted">
-            Прецизност
+            {t.result.accuracy}
           </div>
           <div className="mt-0.5 text-lg font-bold text-fg">{scorePct}%</div>
         </div>
       </div>
 
       <div className="rounded-xl bg-surface2 px-4 py-3 text-center ring-1 ring-border">
-        <p className="text-sm font-semibold text-fg">{challenge.nameMk}</p>
+        <p className="text-sm font-semibold text-fg">
+          {pickLang(lang, challenge.nameMk, challenge.nameEn)}
+        </p>
+        <p className="mt-0.5 text-[11px] uppercase tracking-wider text-fg-muted">
+          {t.result.region}: {pickLang(lang, challenge.regionMk, challenge.regionEn)}
+        </p>
         <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
-          {challenge.description}
+          {pickLang(lang, challenge.descriptionMk, challenge.descriptionEn)}
         </p>
         <p className="mt-2 text-[11px] text-fg-muted/80">
           {challenge.image.sourceUrl ? (
@@ -89,7 +96,7 @@ export default function RoundResultPanel({
             </>
           ) : (
             // Author's own photo (no Commons page): credit, but no link.
-            <>Фото: {challenge.image.author}</>
+            <>{t.photo.creditPrefix} {challenge.image.author}</>
           )}
         </p>
       </div>
@@ -98,7 +105,7 @@ export default function RoundResultPanel({
         onClick={onNext}
         className="w-full rounded-xl bg-accent px-6 py-4 text-lg font-bold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-[0.99]"
       >
-        {isLast ? "Види го финалниот резултат →" : "Следна локација →"}
+        {isLast ? t.result.seeFinal : t.result.next}
       </button>
     </div>
   );

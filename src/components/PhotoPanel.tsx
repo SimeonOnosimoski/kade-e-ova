@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { OWN_PHOTO_LICENSE } from "@/lib/i18n";
+import { useLanguage } from "@/lib/useLanguage";
 
 interface PhotoPanelProps {
   /** Direct image URL (Wikimedia Commons thumbnail). */
@@ -30,6 +32,7 @@ export default function PhotoPanel({
   author,
   sourceUrl,
 }: PhotoPanelProps) {
+  const { t } = useLanguage();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -58,7 +61,7 @@ export default function PhotoPanel({
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center">
             <span className="text-3xl">🖼️</span>
             <p className="text-sm text-fg-muted">
-              Сликата не може да се вчита.
+              {t.photo.failed}
             </p>
             {/* The Commons file page is linked only after submission — the
                 file name itself would reveal the location. */}
@@ -69,7 +72,7 @@ export default function PhotoPanel({
                 rel="noopener noreferrer"
                 className="text-xs text-accent underline underline-offset-2"
               >
-                Отвори на Wikimedia Commons
+                {t.photo.openOnCommons}
               </a>
             )}
           </div>
@@ -84,13 +87,13 @@ export default function PhotoPanel({
               </>
             ) : (
               // Author's own photo (no Commons page): credit, but no link.
-              <>Фото: {author}</>
+              <>{t.photo.creditPrefix} {author}</>
             )
-          ) : license === "Авторска фотографија" ? (
+          ) : license === OWN_PHOTO_LICENSE ? (
             // Own photo pre-submit: never claim Wikimedia Commons.
-            <>📷 {license}</>
+            <>📷 {t.photo.ownPhoto}</>
           ) : (
-            <>📷 {license ?? "Wikimedia Commons"} · Wikimedia Commons</>
+            <>📷 {license ?? t.photo.commons} · {t.photo.commons}</>
           )}
         </p>
       </div>

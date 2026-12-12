@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import type * as LeafletNS from "leaflet";
 import type { Guess } from "@/lib/types";
+import { useLanguage } from "@/lib/useLanguage";
 
 interface GameMapProps {
   /** The player's current marker position (null until placed). */
@@ -39,6 +40,7 @@ export default function GameMap({
   onGuessChange,
   className,
 }: GameMapProps) {
+  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LeafletNS.Map | null>(null);
   const leafletRef = useRef<typeof LeafletNS | null>(null);
@@ -169,13 +171,13 @@ export default function GameMap({
       <div ref={containerRef} className="h-full w-full rounded-2xl" />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/80 text-sm text-fg-muted">
-          Се вчитува мапата…
+          {t.map.loading}
         </div>
       )}
       {ready && interactive && !guess && (
         <div className="pointer-events-none absolute inset-x-0 bottom-4 z-[500] flex justify-center">
           <div className="rounded-full bg-bg/85 px-4 py-2 text-xs font-medium text-fg-muted shadow-lg ring-1 ring-border backdrop-blur">
-            Кликни на мапата за да ја обележиш локацијата
+            {t.map.hint}
           </div>
         </div>
       )}

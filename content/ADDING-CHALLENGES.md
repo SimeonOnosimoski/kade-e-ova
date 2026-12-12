@@ -58,6 +58,8 @@
   id: "unikatno-ime",            // стабилен id (латиница, цртички)
   nameMk: "Име на локацијата",
   nameEn: "English name",
+  regionMk: "Регион",
+  regionEn: "Region",
   lat: 41.9973, lng: 21.428,     // проверени координати
   image: {
     url: "/challenges/unikatno-ime.jpg", // ЛОКАЛНА датотека
@@ -67,7 +69,8 @@
     license: "CC BY-SA 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:...",
   },
-  description: "2-3 реченици за локацијата.",
+  descriptionMk: "2-3 реченици за локацијата.",
+  descriptionEn: "2-3 sentences about the location.",
   sources: ["https://mk.wikipedia.org/wiki/..."],
 }
 ```

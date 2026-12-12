@@ -63,7 +63,7 @@ for (let offset = 0; offset < DAYS_TO_GENERATE; offset++) {
       name_en: c.nameEn,
       lat: c.lat,
       lng: c.lng,
-      description: c.description,
+      description: c.descriptionMk,
       image_url: c.image.url,
       image_alt: c.image.alt,
       image_author: c.image.author,

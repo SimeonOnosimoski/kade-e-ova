@@ -1,4 +1,5 @@
 import type { Challenge, Guess } from "./types";
+import { translations, type Language } from "./i18n";
 
 export const MAX_ROUND_SCORE = 5000;
 export const MAX_DAILY_SCORE = 15000;
@@ -26,14 +27,10 @@ export function scoreForDistance(distanceKm: number): number {
   return Math.max(0, Math.round(MAX_ROUND_SCORE * Math.exp(-distanceKm / SCORE_SCALE_KM)));
 }
 
-export function roundResultMessage(score: number): string {
-  if (score >= 4900) return "Перфектно! Точно сте на местото! 🎯";
-  if (score >= 4000) return "Феноменално! Речиси совршено! 🌟";
-  if (score >= 3000) return "Многу добро! Отлично познавање! 👏";
-  if (score >= 2000) return "Не е лошо! На добар пат сте! 🙂";
-  if (score >= 1000) return "Погодок, но доста далеку! 🤔";
-  if (score > 0) return "Далечен погодок — следната е поблиску! 😅";
-  return "Целосно промашено! Македонија е поголема отколку што изгледа! 😄";
+/** Short praise line for a round score, in the current UI language. */
+export function roundResultMessage(score: number, lang: Language = "mk"): string {
+  const tiers = translations[lang].result.messages;
+  return tiers.find((tier) => score >= tier.min)?.text ?? tiers[tiers.length - 1].text;
 }
 
 /**
@@ -81,13 +78,13 @@ export function totalDailyDistance(result: { rounds: Array<{ distanceKm: number 
   return result.rounds.reduce((sum, r) => sum + r.distanceKm, 0);
 }
 
-/** Streak achievement tiers (name shown, days required). */
-export const ACHIEVEMENTS: Array<{ id: string; name: string; days: number; emoji: string }> = [
-  { id: "streak-3", name: "Почетник", days: 3, emoji: "🌱" },
-  { id: "streak-7", name: "Истражувач", days: 7, emoji: "🧭" },
-  { id: "streak-30", name: "Познавач на Македонија", days: 30, emoji: "🏅" },
-  { id: "streak-100", name: "Легенда", days: 100, emoji: "👑" },
-  { id: "streak-365", name: "Македонија во мал прст", days: 365, emoji: "💎" },
+/** Streak achievement tiers (days required, name in each language). */
+export const ACHIEVEMENTS: Array<{ id: string; nameMk: string; nameEn: string; days: number; emoji: string }> = [
+  { id: "streak-3", nameMk: "Почетник", nameEn: "Beginner", days: 3, emoji: "🌱" },
+  { id: "streak-7", nameMk: "Истражувач", nameEn: "Explorer", days: 7, emoji: "🧭" },
+  { id: "streak-30", nameMk: "Познавач на Македонија", nameEn: "Knows Macedonia", days: 30, emoji: "🏅" },
+  { id: "streak-100", nameMk: "Легенда", nameEn: "Legend", days: 100, emoji: "👑" },
+  { id: "streak-365", nameMk: "Македонија во мал прст", nameEn: "Macedonia in a Nutshell", days: 365, emoji: "💎" },
 ];
 
 export function achievementsForStreak(streak: number): string[] {
