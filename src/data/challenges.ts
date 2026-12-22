@@ -218,7 +218,7 @@ export const CHALLENGES: Challenge[] = [
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Stobi.jpg",
     },
     descriptionMk:
-      "Стоби е древен град чиј урбан дел се наоѓа на три тераси што се спуштаат кон Црна Река, на устието меѓу Црна Река и Вардар. Археолошкото наоѓалиште е едно од најзначајните во земјата.",
+      "Стоби е древен град чиј урбан дел се наоѓа на три тераси што се спуштаат кон Црна Река, на устието на Црна Река во Вардар. Археолошкото наоѓалиште е едно од најзначајните во земјата.",
     descriptionEn:
       "Stobi is an ancient town whose urban area sits on three terraces above the Crna River, near its confluence with the Vardar. The site is one of the most important archaeological sites in the country.",
     sources: [
@@ -748,7 +748,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Ancient_observatory_Kokino%2C_Macedonia.jpg",
     },
     descriptionMk:
-      "Кокино е бронзено време археолошко наоѓалиште и древна опсерваторија во североисточниот дел на земјата, старо околу 3.800 години. Откриено е во 2001 година и е меѓу најстарите мегалитски опсерватории во светот.",
+      "Кокино е археолошко наоѓалиште од бронзеното време и древна опсерваторија во североисточниот дел на земјата, старо околу 3.800 години. Откриено е во 2001 година и е меѓу најстарите мегалитски опсерватории во светот.",
     descriptionEn:
       "Kokino is a Bronze Age archaeological site and ancient observatory in the north-east of the country, about 3,800 years old. It was discovered in 2001 and is among the oldest megalithic observatories in the world.",
     sources: [
@@ -812,7 +812,7 @@ export const CHALLENGES: Challenge[] = [
   /* ── Day 11 ────────────────────────────────────────────────────────── */
   {
     id: "sv-nikole-park",
-    nameMk: "Свети Николе парк",
+    nameMk: "Градски парк — Свети Николе",
     nameEn: "Sveti Nikole Park",
     regionMk: "Свети Николе, Овче Поле",
     regionEn: "Sveti Nikole, Ovče Pole",
@@ -825,7 +825,7 @@ export const CHALLENGES: Challenge[] = [
       license: "Авторска фотографија",
     },
     descriptionMk:
-      "Градскиот парк во Свети Николе, во средишниот дел на областа Овче Поле. Со уредени патеки, клупи и зелени површини, тој е омилено место за средба, одмор и прошетка на граѓаните.",
+      "Градскиот парк во Свети Николе се наоѓа во средишниот дел на областа Овче Поле. Со уредени патеки, клупи и зелени површини, тој е омилено место за средба, одмор и прошетка на граѓаните.",
     descriptionEn:
       "The town park of Sveti Nikole lies in the middle of the Ovče Pole area. With its paths, benches and green spaces, it is a favourite place for people to meet, rest and walk.",
     sources: [
@@ -868,7 +868,7 @@ export const CHALLENGES: Challenge[] = [
       license: "Авторска фотографија",
     },
     descriptionMk:
-      "Езерото Младост, познато и како Велешко Езеро, е вештачко езеро северно од Велес. Мостот кај езерото е омилено место за прошетки и поглед кон водата и околните ридови.",
+      "Езерото Младост, познато и како Велешко Езеро, е вештачко езеро северно од Велес. Мостот кај езерото е омилено место за прошетки со поглед кон водата и околните ридови.",
     descriptionEn:
       "Lake Mladost, also called Veles Lake, is an artificial lake north of Veles. The bridge by the lake is a favourite spot for walks and views over the water and the hills.",
     sources: ["https://mk.wikipedia.org/wiki/Младост_(езеро)"],
@@ -918,7 +918,7 @@ export const CHALLENGES: Challenge[] = [
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Drim_01.JPG",
     },
     descriptionMk:
-      "Црн Дрим е реката што истекува од Охридското Езеро. Струга лежи на двата нејзини брега, а градскиот центар е изграден крај самата река.",
+      "Црн Дрим е реката што истекува од Охридското Езеро. Струга лежи на двата брега на реката, а градскиот центар е изграден покрај самата река.",
     descriptionEn:
       "The Crn Drim is the river that flows out of Lake Ohrid. Struga lies on both of its banks, and the town centre stands right beside the river.",
     sources: [
@@ -1007,7 +1007,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: "saat-kula-prilep",
-    nameMk: "Саат Кула — Прилеп",
+    nameMk: "Саат-кула — Прилеп",
     nameEn: "Clock Tower (Prilep)",
     regionMk: "Прилеп",
     regionEn: "Prilep",
@@ -1016,14 +1016,14 @@ export const CHALLENGES: Challenge[] = [
     image: {
       url: "/challenges/saat-kula-prilep.jpg",
       originalUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg/1920px-Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg",
-      alt: "Саат Кулата во Прилеп",
+      alt: "Саат-кулата во Прилеп",
       author: "Делфина",
       license: "CC BY-SA 4.0",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Clock_Tower_%2C_Saat_Kula_Prilep_1.jpg",
     },
     descriptionMk:
-      "Саат Кулата во Прилеп е споменик на културата. Градена е во 1825/26 година од Саид-ага, а висока е околу 40 метри (55 м со столбовите и конусот).",
+      "Саат-кулата во Прилеп е споменик на културата. Градена е во 1825/26 година од Саид-ага, а висока е околу 40 метри (55 м со столбовите и конусот).",
     descriptionEn:
       "The Clock Tower of Prilep is a monument of culture. Said Aga built it in 1825/26 and it is about 40 metres tall, or 55 metres with the pillars and cone.",
     sources: [
@@ -1181,7 +1181,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Dojran_Lake_14.jpg",
     },
     descriptionMk:
-      "Дојранското Езеро е мало природно езеро на југоисточниот дел од земјата, на границата со Грција, кај градот Дојран.",
+      "Дојранското Езеро е мало природно езеро во југоисточниот дел на земјата, на границата со Грција, кај градот Дојран.",
     descriptionEn:
       "Dojran Lake is a small natural lake in the south-east of the country, on the border with Greece, by the town of Dojran.",
     sources: [
@@ -1261,7 +1261,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Stone_dolls_(Kuklica%2C_Kratovo)_12.jpg",
     },
     descriptionMk:
-      "Камените кукли кај Куклица се природни карпести столбови настанати со ерозија на вулкански туф. Според месната легенда тие се скаменета свадба, а локалитетот е меѓу најпознатите природни знаменитости во Кратовско.",
+      "Камените кукли кај Куклица се природни карпести столбови настанати со ерозија на вулкански туф. Според месната легенда, тие се скаменета свадба, а локалитетот е меѓу најпознатите природни знаменитости во Кратовско.",
     descriptionEn:
       "The stone dolls of Kuklica are natural rock pillars formed by erosion of volcanic tuff. Local legend calls them a petrified wedding, and the site is one of the best-known natural sights near Kratovo.",
     sources: [
@@ -1289,7 +1289,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Ohrid%2C_Church_of_Saint_Sophia_101_8204.jpg",
     },
     descriptionMk:
-      "Црквата „Св. Софија“ во Охрид е изградена во XI век како катедрала, а подоцна била претворена во џамија во време на османлиското владеење. Позната е по средновековните фрески и по архитектурата со три кораби.",
+      "Црквата „Св. Софија“ во Охрид е изградена во XI век како катедрала, а подоцна била претворена во џамија за време на османлиското владеење. Позната е по средновековните фрески и по архитектурата со три кораби.",
     descriptionEn:
       "The Church of Saint Sophia in Ohrid was built in the 11th century as a cathedral and was later turned into a mosque during Ottoman rule. It is known for its medieval frescoes and its three-aisle architecture.",
     sources: [
@@ -1367,7 +1367,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Czar%27s_Tower_in_Strumica%2C_Macedonia.JPG",
     },
     descriptionMk:
-      "Царевите кули се остатоци од средновековната тврдина на ридот над Струмица. Локалитетот содржи слоеви од доцноантичко време и средниот век, а името се поврзува со царот Самуил.",
+      "Царевите кули се остатоци од средновековната тврдина на ридот над Струмица. Локалитетот содржи слоеви од доцноантичко време и од средниот век, а името се поврзува со царот Самуил.",
     descriptionEn:
       "Tsar's Towers are the remains of the medieval fortress on the hill above Strumica. The site has layers from late antiquity and the Middle Ages, and its name is linked to Tsar Samuil.",
     sources: [
@@ -1411,7 +1411,7 @@ export const CHALLENGES: Challenge[] = [
     image: {
       url: "/challenges/joakim-osogovski.jpg",
       originalUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fb/Monastery_of_St._Joakim_Osogovski_08.jpg",
-      alt: "Осоговскиот манастир Св. Јоаким",
+      alt: "Манастирот „Св. Јоаким Осоговски“",
       author: "Explorer1940",
       license: "CC BY-SA 4.0",
       sourceUrl:
@@ -1472,7 +1472,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Kole%C5%A1ino_Waterfall_2018_(1).jpg",
     },
     descriptionMk:
-      "Колешинскиот водопад се наоѓа на планината Беласица, кај селото Колешино во Струмичко. Водата паѓа по карпести тераси во шумска околина и е омилена излетничка цел во југоисточниот дел на земјата.",
+      "Колешинскиот водопад се наоѓа на планината Беласица, кај селото Колешино во Струмичко. Водата паѓа по карпести тераси во шумска околина, а водопадот е омилена излетничка цел во југоисточниот дел на земјата.",
     descriptionEn:
       "Kolešino Waterfall lies on the Belasica mountain near the village of Kolešino in the Strumica area. The water falls over rock terraces in a wooded setting and it is a favourite outing in the south-east.",
     sources: [
@@ -1630,7 +1630,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Monument_to_Freedom_in_Kocani_05.JPG",
     },
     descriptionMk:
-      "Споменикот на слободата во Кочани е подигнат во спомен на борците од овој крај. Сместен е во централното градско подрачје и е еден од препознатливите обележја на Кочани.",
+      "Споменикот на слободата во Кочани е подигнат во спомен на борците од овој крај. Сместен е во централното градско подрачје и е едно од препознатливите обележја на Кочани.",
     descriptionEn:
       "The Freedom Monument in Kočani was raised in memory of the fighters of this region. It stands in the town centre and is one of the best-known landmarks of Kočani.",
     sources: [
@@ -1740,7 +1740,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D1%82%D0%BE%D0%B2_%D0%92%D1%80%D0%B2_(%D0%A8%D0%B0%D1%80)_03.jpg",
     },
     descriptionMk:
-      "Титов Врв, познат и како Голем Турчин, е највисокиот врв на Шар Планина со 2.747 метри и втор највисок врв во Македонија. Се наоѓа во масивот Рудока, на околу 20 километри северозападно од Тетово, блиску до границата со Косово.",
+      "Титов Врв, познат и како Голем Турчин, е највисокиот врв на Шар Планина со 2.747 метри и вториот највисок врв во Македонија. Се наоѓа во масивот Рудока, на околу 20 километри северозападно од Тетово, блиску до границата со Косово.",
     descriptionEn:
       "Titov Vrv, also called Golem Turčin, is the highest peak of the Šar Mountains at 2,747 metres and the second-highest peak in Macedonia. It stands in the Rudoka massif, about 20 kilometres north-west of Tetovo, near the Kosovo border.",
     sources: [
@@ -1848,14 +1848,14 @@ export const CHALLENGES: Challenge[] = [
       url: "/challenges/muzej-na-grad-skopje.jpg",
       originalUrl:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Museum_of_the_City_of_Skopje_20180223.jpg/1920px-Museum_of_the_City_of_Skopje_20180223.jpg",
-      alt: "Старата железничка станица во Скопје со запрениот саат",
+      alt: "Старата железничка станица во Скопје со запрениот часовник",
       author: "Suicasmo",
       license: "CC BY-SA 4.0",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Museum_of_the_City_of_Skopje_20180223.jpg",
     },
     descriptionMk:
-      "Старата железничка станица во Скопје е тешко оштетена во земјотресот на 26 јули 1963 година, во 5 и 17 минути изутрина. Зачуваниот дел од зградата од 1970 година го вдомува Музејот на град Скопје, а саатот на фасадата е оставен запрен на 5:17 во спомен на катастрофата.",
+      "Старата железничка станица во Скопје е тешко оштетена во земјотресот на 26 јули 1963 година, во 5:17 часот изутрина. Во зачуваниот дел од зградата од 1970 година е сместен Музејот на град Скопје, а часовникот на фасадата е оставен запрен на 5:17 во спомен на катастрофата.",
     descriptionEn:
       "The old railway station of Skopje was badly damaged in the earthquake of 26 July 1963, at 17 minutes past five in the morning. Since 1970 the preserved part of the building houses the Museum of the City of Skopje, and the clock on the facade is left stopped at 5:17 in memory of the disaster.",
     sources: [
@@ -1909,7 +1909,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2._%D0%83%D0%BE%D1%80%D1%93%D0%B8.JPG",
     },
     descriptionMk:
-      "Црквата „Св. Георги“ во селото Курбиново, на источниот брег на Преспанското Езеро, е мала еднокорабна црква изградена во 1191 година. Позната е по фреските од крајот на XII век, меѓу највредните споменици на средновековното сликарство во Македонија.",
+      "Црквата „Св. Георги“ во селото Курбиново, на источниот брег на Преспанското Езеро, е мала еднокорабна црква изградена во 1191 година. Позната е по фреските од крајот на XII век, кои се меѓу највредните споменици на средновековното сликарство во Македонија.",
     descriptionEn:
       "St. George's Church in the village of Kurbinovo, on the eastern shore of Lake Prespa, is a small single-nave church built in 1191. It is known for its late 12th-century frescoes, among the finest monuments of medieval painting in Macedonia.",
     sources: [
@@ -1938,7 +1938,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Kru%C5%A1evo_south-eastern_view.jpg",
     },
     descriptionMk:
-      "Крушево е највисокиот град во Македонија и еден од највисоките на Балканот, сместен на над 1.350 метри надморска височина над Пелагонија. Градот е познат по Крушевската република од 1903 година, за време на Илинденското востание, и по старата архитектура.",
+      "Крушево е највисокиот град во Македонија и еден од највисоките на Балканот, сместен на надморска височина од над 1.350 метри, над Пелагонија. Градот е познат по Крушевската република од 1903 година, за време на Илинденското востание, и по старата архитектура.",
     descriptionEn:
       "Kruševo is the highest town in Macedonia and one of the highest in the Balkans, standing at over 1,350 metres above sea level above the Pelagonia plain. The town is known for the Kruševo Republic of 1903, during the Ilinden uprising, and for its old architecture.",
     sources: [
@@ -2052,7 +2052,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:Memorial_House_of_Mother_Teresa,_2026.jpg",
     },
     descriptionMk:
-      "Спомен-куќата на Мајка Тереза е музеј во Скопје, посветен на нобеловата лауреатка родена во овој град. Отворен е на 30 јануари 2009 година на улицата Македонија, на местото на поранешната католичка црква „Пресвето Срце Исусово“, во која таа била крстена.",
+      "Спомен-куќата на Мајка Тереза е музеј во Скопје, посветен на нобеловата лауреатка родена во овој град. Отворена е на 30 јануари 2009 година на улицата Македонија, на местото на поранешната католичка црква „Пресвето Срце Исусово“, во која таа била крстена.",
     descriptionEn:
       "The Memorial House of Mother Teresa is a museum in Skopje dedicated to the Nobel Peace Prize laureate born in the city. It opened on 30 January 2009 on Macedonia Street, on the site of the former Sacred Heart Catholic Church, where she was baptised.",
     sources: [
@@ -2221,7 +2221,7 @@ export const CHALLENGES: Challenge[] = [
         "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%80%D0%BA%D0%B2%D0%B0_%E2%80%9E%D0%A1%D0%B2._%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D0%B8%D1%98%E2%80%9C_-_%D0%92%D0%BE%D0%B4%D0%BE%D1%87%D0%B0.jpg",
     },
     descriptionMk:
-      "Водочкиот манастир е средновековен манастир во струмичкото село Водоча, на неколку километри западно од Струмица. Неговата главна манастирска црква е посветена на Свети Леонтиј, а денешната црква е изградена на темели на постара средновековна црква.",
+      "Водочкиот манастир е средновековен манастир во струмичкото село Водоча, на неколку километри западно од Струмица. Неговата главна манастирска црква е посветена на Свети Леонтиј, а денешната црква е изградена на темелите на постара средновековна црква.",
     descriptionEn:
       "Vodoča Monastery is a medieval monastery in the village of Vodoča near Strumica, a few kilometres west of the town. Its main monastery church is dedicated to St. Leontius, and the present church was built on the foundations of an older medieval church.",
     sources: [
